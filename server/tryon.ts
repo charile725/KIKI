@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
 import type { Product, Profile } from "../shared/types.js";
+import { GeminiTryonAdapter } from "./gemini-tryon.js";
 
 export interface TryonInput {
   photo: Buffer;
@@ -110,7 +111,8 @@ export async function boundedResponse(
   return Buffer.concat(chunks).toString("utf8");
 }
 export function getTryonAdapter(): TryonAdapter {
-  return process.env.TRYON_MODE === "ai"
-    ? new HttpTryonAdapter()
-    : new DemoTryonAdapter();
+  if (process.env.TRYON_MODE !== "ai") return new DemoTryonAdapter();
+  return process.env.AI_TRYON_PROVIDER === "gemini"
+    ? new GeminiTryonAdapter()
+    : new HttpTryonAdapter();
 }

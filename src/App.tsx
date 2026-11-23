@@ -40,6 +40,7 @@ const ProductPage = lazy(() =>
   import("./pages/Catalog").then((module) => ({ default: module.ProductPage })),
 );
 const FittingPage = lazy(() => import("./pages/Fitting"));
+const TryOnPage = lazy(() => import("./pages/TryOn"));
 const WardrobePage = lazy(() => import("./pages/Wardrobe"));
 
 export function RequireAuth({ children }: { children: ReactNode }) {
@@ -84,6 +85,7 @@ function Header() {
         </Link>
         <nav className={open ? "nav open" : "nav"} aria-label="主選單">
           <NavLink to="/products">探索商品</NavLink>
+          <NavLink to="/try-on">虛擬試穿間</NavLink>
           <NavLink to="/avatar">
             AI 分身工作室 <span className="tiny-new">NEW</span>
           </NavLink>
@@ -162,6 +164,9 @@ function Home() {
             </Link>
             <Link className="text-link" to="/products">
               先逛逛商品 <ArrowRight size={17} />
+            </Link>
+            <Link className="text-link" to="/try-on">
+              立即體驗虛擬換裝 <Sparkles size={17} />
             </Link>
           </div>
           <div className="hero-proof">
@@ -314,6 +319,7 @@ function Footer() {
           </p>
         </div>
         <div className="footer-links">
+          <Link to="/try-on">虛擬試穿間</Link>
           <Link to="/products">探索商品</Link>
           <Link to="/avatar">分身工作室</Link>
           <Link to="/wardrobe">我的衣櫃</Link>
@@ -383,6 +389,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/products" element={<CatalogPage />} />
+            <Route path="/try-on" element={<TryOnPage />} />
             <Route path="/products/:id" element={<ProductPage />} />
             <Route
               path="/avatar"

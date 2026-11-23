@@ -1,0 +1,192 @@
+{
+  "generator": "Built-in image_gen; generated fashion photographs and multi-reference edits. Not Nano Banana API inference or model training.",
+  "trainingPerformed": false,
+  "output": {
+    "outfits": 18,
+    "portraitSize": [
+      576,
+      1024
+    ],
+    "format": "JPEG"
+  },
+  "modelBrief": "One fictional adult East Asian female model, full-body front view, dark shoulder-length hair, neutral expression, hands naturally down, white studio backdrop, black ballet flats. Head and shoes fully inside the same 9:16 composition. No accessories or text.",
+  "productBrief": "Nine independent photorealistic single-item white-background flat-lay catalog photos; no logos, people, hangers, other accessories or text.",
+  "products": {
+    "T01": "Ivory fine-rib cotton short-sleeve crewneck tee",
+    "T02": "Sage linen short-sleeve camp-collar button-front blouse",
+    "T03": "Terracotta fine-gauge square-neck short-sleeve knit",
+    "S01": "Charcoal wool-blend high-waisted straight midi skirt",
+    "S02": "Olive cotton-twill high-waisted A-line midi skirt",
+    "S03": "Champagne satin high-waisted bias-cut slip midi skirt",
+    "B01": "Cognac leather compact top-handle satchel with brass clasp",
+    "B02": "Black leather compact half-moon top-handle bag with silver clasp",
+    "B03": "Ivory woven leather compact basket bag with tan short handles"
+  },
+  "prototype": {
+    "file": "T01_S02_00.jpg",
+    "checkedBeforeBatch": true,
+    "headOffsetPixels": [
+      0,
+      0
+    ],
+    "shoeOffsetPixels": [
+      0,
+      0
+    ]
+  },
+  "outfits": [
+    {
+      "file": "T01_S01_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T01-reference.png",
+        "S01-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the ivory fine-rib fitted short-sleeve crewneck tee from image 2, tucked into the charcoal-black high-waisted straight midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T01_S02_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T01-reference.png",
+        "S02-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1 (the adult full-body woman) using image 2 as the top reference and image 3 as the skirt reference. Output a single 9:16 full-body catalog photo matching image 1's exact canvas/framing. Dress her in the ivory fine-rib short-sleeve crewneck top from image 2, tucked into the olive green A-line midi skirt from image 3. Faithfully preserve garment colors, textures, cut and construction; skirt should hang naturally below the knees. CRITICAL INVARIANTS: keep the original woman's face identity, expression, hair, skin, body shape, limb positions, hands hanging down, stance, shoes, camera, body size, body center, head top and shoe-bottom coordinates, lighting, and white background unchanged. Do not scale, shift, crop, zoom, restyle or re-pose the woman. Only alter clothing pixels and the tiny necessary occlusion boundaries. Preserve all background and uncovered body pixels as closely as possible. Hands remain relaxed down at sides, no bag, no jewelry, no text, no watermark, no added elements. This is a precise clothing edit of image 1, not a newly composed person."
+    },
+    {
+      "file": "T01_S03_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T01-reference.png",
+        "S03-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the ivory fine-rib fitted short-sleeve crewneck tee from image 2, tucked into the champagne cream high-waisted bias-cut satin midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T02_S01_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T02-reference.png",
+        "S01-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the sage green linen short-sleeve camp-collar button-front blouse from image 2, tucked into the charcoal-black high-waisted straight midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T02_S02_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T02-reference.png",
+        "S02-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the sage green linen short-sleeve camp-collar button-front blouse from image 2, tucked into the olive green high-waisted A-line cotton-twill midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T02_S03_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T02-reference.png",
+        "S03-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the sage green linen short-sleeve camp-collar button-front blouse from image 2, tucked into the champagne cream high-waisted bias-cut satin midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T03_S01_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T03-reference.png",
+        "S01-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the terracotta dusty-rose fine-rib short-sleeve square-neck knit top from image 2, tucked into the charcoal-black high-waisted straight midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T03_S02_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T03-reference.png",
+        "S02-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the terracotta dusty-rose fine-rib short-sleeve square-neck knit top from image 2, tucked into the olive green high-waisted A-line cotton-twill midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T03_S03_00.jpg",
+      "references": [
+        "model-reference.png",
+        "T03-reference.png",
+        "S03-reference.png"
+      ],
+      "prompt": "Use case: identity-preserve virtual try-on. EDIT image 1, the full-body adult woman. Image 2 is the exact top product reference; image 3 is the exact skirt product reference. Dress her in the terracotta dusty-rose fine-rib short-sleeve square-neck knit top from image 2, tucked into the champagne cream high-waisted bias-cut satin midi skirt from image 3. Match garment reference construction, neckline/collar, sleeves, color, fabric and silhouette. Single full-body 9:16 studio photo. CRITICAL: preserve the original person's face identity, hair, expression, body shape, head position, shoulders, feet, both arms and relaxed hanging hands, stance, exact person scale and canvas placement, camera, neutral white background and lighting. Head-top and shoe-bottom coordinates MUST stay exactly fixed. Do not zoom, crop, scale, shift, change pose, edit uncovered skin or shoes, add bag, jewelry, text, logo, graphics or watermark. Only clothing pixels and necessary occlusion boundaries may change. Keep the original framing exactly, no new person composition."
+    },
+    {
+      "file": "T01_S01_B01.jpg",
+      "references": [
+        "T01_S01_00.png",
+        "B01-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T01_S01_B02.jpg",
+      "references": [
+        "T01_S01_00.png",
+        "B02-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T01_S01_B03.jpg",
+      "references": [
+        "T01_S01_00.png",
+        "B03-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T02_S02_B01.jpg",
+      "references": [
+        "T02_S02_00.png",
+        "B01-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T02_S02_B02.jpg",
+      "references": [
+        "T02_S02_00.png",
+        "B02-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T02_S02_B03.jpg",
+      "references": [
+        "T02_S02_00.png",
+        "B03-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T03_S03_B01.jpg",
+      "references": [
+        "T03_S03_00.png",
+        "B01-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T03_S03_B02.jpg",
+      "references": [
+        "T03_S03_00.png",
+        "B02-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    },
+    {
+      "file": "T03_S03_B03.jpg",
+      "references": [
+        "T03_S03_00.png",
+        "B03-reference.png"
+      ],
+      "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the finished 9:16 full-body outfit photo and is the edit target. Image 2 is the exact handbag product reference. Add ONLY this handbag held naturally by the woman's hand on the LEFT SIDE OF THE IMAGE (her anatomical right hand). The arm remains relaxed and down, with the bag hanging next to that thigh. The hand may close its fingers naturally around the short handle, with the handle physically passing through her grip. Bag body around 24-25 cm wide, realistic relative to her body, not oversized. Faithfully reproduce the reference bag shape, material, handle, color and clasp. Preserve the whole rest of image 1: identical face, hair, expression, body proportions, pose, clothing including fabric folds, shoes, head/foot positions, scale, image framing, background and lighting. No person scaling, camera change, background change, other accessories, jewelry, text or watermark. Do not put the bag on the image-right side or on a shoulder. Keep the bag and tiny hand-grip change localized; ALL OTHER PIXELS AND GARMENTS UNCHANGED. Single full-frame 9:16 photo matching original composition."
+    }
+  ]
+}

@@ -438,6 +438,7 @@ input[type="range"] {
 }
 .hero-ctas {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 28px;
   margin-top: 32px;
@@ -1735,18 +1736,18 @@ label > input:focus,
   min-height: 44px;
 }
 .camera-stage {
-  aspect-ratio: 4/5;
-  max-height: 470px;
+  aspect-ratio: 9/16;
+  width: min(100%, 264px);
   position: relative;
-  margin: 20px 0;
-  background: #e9eddf;
+  margin: 20px auto;
+  background: #fff;
   border-radius: 5px;
   overflow: hidden;
 }
 .camera-stage video {
   height: 100%;
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .camera-stage .human-guide {
   color: #d4e8ac;

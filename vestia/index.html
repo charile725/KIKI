@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeeae2">
+  <meta name="description" content="VESTIA. A considered wardrobe, an effortless way to make it yours. Explore an interactive virtual fitting room.">
+  <title>VESTIA — The Virtual Fitting Room</title>
+  <style>
+    :root{color-scheme:light;--paper:#eeeae2;--ink:#282923;--muted:#77786e;--line:#d6d2c8;--olive:#777f62;--gold:#b4a37a;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:4px}button{border:0;background:none}button[hidden],[hidden]{display:none!important}img{display:block}h1,h2,h3,p{margin:0}button:disabled{cursor:wait}button svg{pointer-events:none}
+    #canvas{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;background:var(--paper);overflow:hidden}
+    .header{position:absolute;left:64px;right:64px;top:30px;height:83px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:52px var(--serif);letter-spacing:10px;font-weight:normal}.brand-sub{font-size:12px;letter-spacing:3px;margin:4px 0 0 3px;color:var(--muted)}.header-center{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:3px;color:var(--muted)}.header-actions{display:flex;align-items:center;gap:28px}.text-button{padding:12px 0;font-size:14px;border-bottom:1px solid var(--ink)}.watch{border:1px solid #a9aa9d;padding:13px 20px;display:flex;align-items:center;gap:10px;font-size:14px}.play-symbol{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--ink)}
+    .layout{position:absolute;left:64px;right:64px;top:142px;bottom:62px;display:grid;grid-template-columns:600px 660px 452px;gap:40px}.wardrobe{min-width:0}.eyebrow{font-size:12px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}.section-title{font:36px var(--serif);line-height:1.18;margin:9px 0 16px}.search{height:44px;border:1px solid #ccc9bd;display:flex;align-items:center;gap:12px;padding:0 14px;background:#f4f1eb}.search svg{width:18px;height:18px;stroke:#727468;fill:none;stroke-width:1.5}.search input{min-width:0;flex:1;border:0;outline:0;background:none;font-size:14px}.search input::placeholder{color:#929286}.search-clear{font-size:20px;padding:0 4px}.tabs{display:flex;gap:30px;border-bottom:1px solid var(--line);margin-top:9px;height:40px}.tabs button{padding:9px 0;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}.tabs button.active{color:var(--ink);border-color:var(--ink)}.categories{margin-top:15px}.category{margin-bottom:17px}.category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}.category-head h3{font-size:14px;font-weight:500;letter-spacing:1px}.category-head span{font-size:12px;color:#8b8c80}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.product{position:relative;width:100%;text-align:left;height:180px;padding:7px 10px 9px;border:1px solid #dad7cf;background:#f9f7f2}.product.worn{border:1px solid var(--ink);background:#faf9f5}.product:hover{border-color:#8e927d}.product-photo{height:109px;display:flex;align-items:center;justify-content:center;background:#fff;margin-bottom:8px;overflow:hidden}.product img{width:100%;height:100%;object-fit:contain}.product-name{font-size:14px;line-height:18px;white-space:nowrap}.product-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:5px}.product-price{font-size:14px;color:var(--ink)}.wearing-tag{position:absolute;top:9px;right:9px;background:var(--ink);color:white;padding:4px 6px;font-size:10px;letter-spacing:1px;z-index:2}.product:not(.worn) .wearing-tag{display:none}.empty-search{border:1px solid var(--line);padding:35px 20px;font-size:16px;line-height:1.7;color:var(--muted);margin-top:25px}.wardrobe-note{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px}.wardrobe-note em{font:italic 15px var(--serif);color:#7c8169}
+    .stage{height:100%;background:#fff;position:relative;overflow:hidden;border:1px solid #e4e1d8}.stage-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:4}.stage-caption{font-size:12px;letter-spacing:1.3px;color:#77796d}.stage-pill{font-size:12px;border:1px solid #d8dace;color:#646b55;padding:7px 10px;background:rgba(255,255,255,.92)}.model-frame{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:458px;height:814px;isolation:isolate}.outfit{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:0;pointer-events:none}.floor-shadow{position:absolute;left:50%;bottom:31px;width:135px;height:13px;border-radius:50%;transform:translateX(-50%);background:#a9a99c;opacity:.17;filter:blur(7px);z-index:0}.scan-line{position:absolute;height:3px;background:#fff;box-shadow:0 0 8px 3px #fff,0 0 22px 7px #e4eddf;z-index:3;pointer-events:none}.wearing-thumbs{position:absolute;left:19px;top:98px;z-index:5;display:flex;flex-direction:column;gap:11px}.wearing-thumb{width:59px;height:66px;background:#fff;border:1px solid #dfdfd5;padding:4px;position:relative}.wearing-thumb img{width:100%;height:100%;object-fit:contain}.wearing-thumb:hover{border-color:var(--ink)}.thumb-bag-remove{position:absolute;right:-5px;top:-6px;background:var(--ink);color:#fff;border-radius:50%;width:17px;height:17px;font-size:13px;line-height:17px;text-align:center}.stage-footer{position:absolute;bottom:9px;left:15px;right:15px;text-align:center;font-size:11px;color:#92968b;letter-spacing:.3px;background:rgba(255,255,255,.85);z-index:4}.trying{position:absolute;left:50%;top:59px;transform:translateX(-50%);padding:8px 14px;border-radius:30px;background:rgba(247,247,241,.95);color:#666e55;font-size:12px;white-space:nowrap;z-index:6;box-shadow:0 2px 12px #2221}.stage-label{position:absolute;bottom:53px;right:18px;font:italic 13px var(--serif);color:#9a9b92;z-index:4}
+    .look{min-width:0}.look-title{font:36px var(--serif);margin-bottom:7px}.look-sub{font-size:14px;color:var(--muted);margin-bottom:19px}.look-items{min-height:224px}.look-item{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;height:75px}.look-item>img{width:56px;height:54px;object-fit:contain;background:#fff}.look-name{font-size:14px;line-height:1.45}.look-brand{font-size:12px;color:var(--muted);letter-spacing:.6px;margin-top:4px}.look-price{font-size:15px}.bag-placeholder{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;color:#8a8c7e;font-size:13px}.placeholder-icon{width:56px;height:54px;display:grid;place-items:center;border:1px dashed #c4c7b6;font:25px var(--serif)}.total{display:flex;align-items:center;justify-content:space-between;margin-top:18px;margin-bottom:23px}.total span{font-size:14px;color:var(--muted)}.total strong{font:29px var(--serif);font-weight:normal}.total small{font-size:12px;font-family:var(--sans);color:var(--muted);margin-left:7px}.fit-title{font-size:15px;font-weight:500;margin-bottom:17px}.fit-metric{display:grid;grid-template-columns:130px 1fr 37px;gap:12px;align-items:center;font-size:13px;margin-bottom:14px}.fit-track{height:4px;background:#d9ddce}.fit-track i{display:block;background:#7f896b;height:100%;width:90%}.fit-value{font-size:12px;text-align:right;color:#7f856f}.fit-note{font-size:11px;color:#94968c;margin-top:-2px;margin-bottom:22px}.shop{height:53px;width:100%;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;gap:13px;font-size:15px;letter-spacing:1px}.shop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}.looks-head{display:flex;justify-content:space-between;align-items:center;margin-top:25px;margin-bottom:12px}.looks-head h3{font:23px var(--serif);font-weight:normal}.looks-head span{font-size:12px;color:var(--muted)}.complete-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.complete-look{text-align:left;border:1px solid #d8d5ca;background:#f7f4ee;padding:5px 5px 8px;height:157px}.complete-look.active{border-color:var(--ink)}.complete-look img{height:115px;width:100%;object-fit:contain;background:#fff}.complete-look span{display:block;text-align:center;font-size:12px;margin-top:8px}.right-footer{margin-top:18px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;color:#96998c}
+    .footer{position:absolute;left:64px;right:64px;bottom:23px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1px;color:#8c8d82}.footer em{font:italic 16px var(--serif);letter-spacing:0;color:#7c816a}.toast{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;font-size:14px;z-index:15;max-width:740px;line-height:1.5;text-align:center;box-shadow:0 8px 30px #0002}.checkout-shade{position:absolute;inset:113px 0 0;background:#1f221a25;z-index:20}.checkout-panel{position:absolute;right:0;top:113px;bottom:0;width:530px;background:#f8f5ed;z-index:21;padding:51px 39px;box-shadow:-12px 0 55px #292c2312}.checkout-close{position:absolute;top:20px;right:27px;font-size:25px}.checkout-panel h2{font:40px/1.15 var(--serif);margin:15px 0 18px}.checkout-panel>p{color:var(--muted);font-size:15px;line-height:1.65}.checkout-preview{margin:24px auto 20px;height:270px;width:172px;object-fit:contain;background:#fff}.checkout-list .look-item{height:65px;grid-template-columns:43px 1fr auto}.checkout-list .look-item>img{width:43px;height:44px}.checkout-note{font-size:12px!important;margin:23px 0;line-height:1.6!important}.checkout-back{height:49px;width:100%;background:var(--ink);color:#fff;font-size:14px}.checkout-total{margin-bottom:0}.demo-cursor{position:absolute;left:0;top:0;width:28px;height:35px;z-index:60;filter:drop-shadow(0 2px 3px #0005);pointer-events:none}.demo-cursor svg{width:100%;height:100%}.demo-ripple{position:absolute;width:50px;height:50px;left:0;top:0;margin:-25px 0 0 -25px;border:2px solid #777e5b;border-radius:50%;pointer-events:none;z-index:59;background:#d3dac535}.demo-mode *, .demo-mode *::before, .demo-mode *::after{transition:none!important;animation:none!important;caret-color:transparent!important}.loading{position:absolute;inset:0;z-index:100;background:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;font:33px var(--serif);letter-spacing:4px}.loading small{font:13px var(--sans);letter-spacing:1px;color:var(--muted)}
+  </style>
+  <style>
+    .fit-metric{grid-template-columns:130px 1fr 60px}.fit-value{white-space:nowrap}.wearing-tag,.stage-footer,.fit-note,.right-footer{font-size:12px}
+  </style>
+</head>
+<body>
+<main id="canvas" aria-label="VESTIA virtual fitting room">
+  <header class="header">
+    <div><h1 class="brand">VESTIA</h1><p class="brand-sub">DRESS FOR YOURSELF.</p></div>
+    <p class="header-center">THE VIRTUAL FITTING ROOM</p>
+    <div class="header-actions"><button class="text-button" id="reset">Reset look</button><button class="watch" id="watch"><i class="play-symbol" aria-hidden="true"></i><span>Watch the edit</span></button></div>
+  </header>
+  <div class="layout">
+    <section class="wardrobe" aria-labelledby="wardrobe-title">
+      <p class="eyebrow">THE EVERYDAY EDIT</p><h2 class="section-title" id="wardrobe-title">Find your next favorite.</h2>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search the collection" aria-label="Search products"><button class="search-clear" type="button" aria-label="Clear search" id="search-clear" hidden>×</button></label>
+      <nav class="tabs" aria-label="Product categories"><button class="active" data-category="all" aria-pressed="true">All pieces</button><button data-category="top" aria-pressed="false">Tops</button><button data-category="skirt" aria-pressed="false">Skirts</button><button data-category="bag" aria-pressed="false">Bags</button></nav>
+      <div class="categories" id="categories"></div><p class="empty-search" id="empty-search" hidden>No pieces found.<br>Try “linen”, “satin” or “bag”.</p>
+      <p class="wardrobe-note"><span>9 considered pieces. Yours to combine.</span><em>Less, but better.</em></p>
+    </section>
+    <section class="stage" aria-label="Model and outfit preview">
+      <div class="stage-top"><span class="stage-caption">YOUR PERSONAL EDIT</span><span class="stage-pill">The fitting room</span></div>
+      <div class="trying" id="trying" role="status">Your everyday, reimagined.</div>
+      <div class="floor-shadow"></div><div class="model-frame" id="model-frame"><div class="scan-line" id="scan-line" hidden></div></div>
+      <div class="wearing-thumbs" id="wearing-thumbs" aria-label="Currently wearing"></div>
+      <span class="stage-label">a little more you.</span><p class="stage-footer">AI-styled imagery · styling preview, not a size or fit simulation</p>
+    </section>
+    <aside class="look" aria-labelledby="look-title">
+      <h2 class="look-title" id="look-title">Your Look</h2><p class="look-sub">Good pieces. Better together.</p>
+      <div class="look-items" id="look-items"></div><div class="total"><span>Your edit, total</span><strong><span id="total" style="font:inherit;color:inherit">$216</span><small>USD</small></strong></div>
+      <h3 class="fit-title">Style &amp; Fit</h3><div id="fit-metrics"></div><p class="fit-note">Illustrative styling scores, not body measurements.</p>
+      <button class="shop" id="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>Shop the look</button>
+      <div class="looks-head"><h3>Complete looks</h3><span>One click. All yours.</span></div><div class="complete-looks" id="complete-looks"></div>
+      <p class="right-footer"><span>A CONSIDERED WARDROBE</span><span>VESTIA STUDIO</span></p>
+    </aside>
+  </div>
+  <footer class="footer"><span>CURATED TO MIX. MADE TO FEEL LIKE YOU.</span><em>Change a piece. Find a feeling.</em><span>THE VESTIA EDIT · FICTIONAL COLLECTION</span></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="checkout-shade" id="checkout-shade" hidden></div><section class="checkout-panel" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden><button class="checkout-close" id="checkout-close" aria-label="Close your look">×</button><p class="eyebrow">YOUR VESTIA EDIT</p><h2 id="checkout-title">A look,<br>entirely yours.</h2><p>A few good pieces. A whole new possibility.</p><img class="checkout-preview" id="checkout-preview" src="img/T01_S01_00.jpg" alt="Your selected complete outfit"><div class="checkout-list" id="checkout-list"></div><div class="total checkout-total"><span>Your complete look</span><strong id="checkout-total">$216</strong></div><p class="checkout-note">VESTIA is a fictional fashion experience.<br>No order is placed and no payment is collected.</p><button class="checkout-back" id="checkout-back">Keep exploring</button></section>
+  <div class="demo-ripple" id="demo-ripple" hidden></div><div class="demo-cursor" id="demo-cursor" hidden><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M3 2v29l7-7 6 12 5-3-6-11h11L3 2Z" fill="#252822" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div class="loading" id="loading">VESTIA<small>Preparing your fitting room</small></div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const products = [
+    {id:'T01',category:'top',name:'The Rib Tee',detail:'Ivory · fine-rib cotton',price:68},
+    {id:'T02',category:'top',name:'The Linen Shirt',detail:'Sage · washed linen',price:118},
+    {id:'T03',category:'top',name:'The Square Knit',detail:'Clay · fine-gauge knit',price:96},
+    {id:'S01',category:'skirt',name:'The Column Skirt',detail:'Charcoal · wool blend',price:148},
+    {id:'S02',category:'skirt',name:'The A-Line Skirt',detail:'Olive · cotton twill',price:138},
+    {id:'S03',category:'skirt',name:'The Satin Slip',detail:'Champagne · satin',price:158},
+    {id:'B01',category:'bag',name:'The Everyday Bag',detail:'Cognac · leather',price:228},
+    {id:'B02',category:'bag',name:'The Crescent Bag',detail:'Black · leather',price:248},
+    {id:'B03',category:'bag',name:'The Woven Tote',detail:'Ecru · woven leather',price:198}
+  ];
+  const byId = Object.fromEntries(products.map(item => [item.id,item]));
+  const completeLooks = [
+    {name:'City Poise',top:'T01',skirt:'S01',bag:'B01'},
+    {name:'Soft Structure',top:'T02',skirt:'S02',bag:'B02'},
+    {name:'Golden Hour',top:'T03',skirt:'S03',bag:'B03'}
+  ];
+  const initial = {top:'T01',skirt:'S01',bag:'00'};
+  const file = look => `${look.top}_${look.skirt}_${look.bag}.jpg`;
+  const available = new Set();
+  for(const top of ['T01','T02','T03']) for(const skirt of ['S01','S02','S03']) available.add(`${top}_${skirt}_00.jpg`);
+  for(const look of completeLooks) for(const bag of ['B01','B02','B03']) available.add(`${look.top}_${look.skirt}_${bag}.jpg`);
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), frame = $('model-frame'), scan = $('scan-line');
+  const imageMap = new Map();
+  for(const name of available){const image=new Image();image.className='outfit';image.alt='VESTIA virtual model wearing a selected outfit';image.src=`img/${name}`;image.dataset.outfit=name;frame.insertBefore(image,scan);imageMap.set(name,image);}
+  $('categories').innerHTML = ['top','skirt','bag'].map(category => `<section class="category" data-section="${category}"><div class="category-head"><h3>${{top:'Tops',skirt:'Skirts',bag:'Bags'}[category]}</h3><span>03 PIECES</span></div><div class="products">${products.filter(item=>item.category===category).map(item=>`<button class="product" data-id="${item.id}" aria-label="Try ${item.name}" aria-pressed="false"><span class="wearing-tag">WEARING</span><span class="product-photo"><img src="img/${item.id}.jpg" alt="${item.detail} ${item.name}"></span><span class="product-name">${item.name}</span><span class="product-meta"><span>VESTIA STUDIO</span><span class="product-price">$${item.price}</span></span></button>`).join('')}</div></section>`).join('');
+  $('complete-looks').innerHTML=completeLooks.map((look,index)=>`<button class="complete-look" data-look="${index}" aria-label="Wear ${look.name}"><img src="img/${file(look)}" alt="${look.name} complete outfit"><span>${look.name}</span></button>`).join('');
+  $('fit-metrics').innerHTML=['Style harmony','Silhouette','Everyday ease'].map((name,index)=>`<div class="fit-metric"><span>${name}</span><span class="fit-track"><i id="fit-bar-${index}"></i></span><span class="fit-value" id="fit-value-${index}"></span></div>`).join('');
+  let current={...initial}, change=null, manualToast=null, category='all', animation=0, autoplay=false, autoplayStart=0, lastTime=0;
+  const duration=850, params=new URLSearchParams(location.search), capture=params.has('capture');
+  const demoMode=params.has('demo');
+  const actions=[
+    {time:2000,kind:'skirt',target:'S02',look:{top:'T01',skirt:'S02',bag:'00'},label:'The A-Line Skirt'},
+    {time:4000,kind:'top',target:'T02',look:{top:'T02',skirt:'S02',bag:'00'},label:'The Linen Shirt'},
+    {time:6000,kind:'bag',target:'B01',look:{top:'T02',skirt:'S02',bag:'B01'},label:'The Everyday Bag'},
+    {time:8000,kind:'bag',target:'B02',look:{top:'T02',skirt:'S02',bag:'B02'},label:'The Crescent Bag'},
+    {time:10000,kind:'full',target:'look-2',look:{top:'T03',skirt:'S03',bag:'B03'},label:'Golden Hour'},
+    {time:12000,kind:'bag',target:'B01',look:{top:'T03',skirt:'S03',bag:'B01'},label:'The Everyday Bag'},
+    {time:14000,kind:'shop',target:'shop',look:{top:'T03',skirt:'S03',bag:'B01'},label:'Your complete look'}
+  ];
+  const ease=t=>t*t*(3-2*t), clamp=x=>Math.max(0,Math.min(1,x));
+  function scale(){canvas.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));}
+  addEventListener('resize',scale);scale();
+  function selectedProducts(look){return [byId[look.top],byId[look.skirt],byId[look.bag]].filter(Boolean);}
+  function row(item){return `<div class="look-item"><img src="img/${item.id}.jpg" alt=""><div><div class="look-name">${item.name}</div><div class="look-brand">VESTIA STUDIO</div></div><span class="look-price">$${item.price}</span></div>`;}
+  let lastSelection='';
+  function selection(look){
+    current={...look};const key=file(look);if(key===lastSelection)return;lastSelection=key;
+    document.querySelectorAll('.product').forEach(button=>{const worn=[look.top,look.skirt,look.bag].includes(button.dataset.id);button.classList.toggle('worn',worn);button.setAttribute('aria-pressed',String(worn));});
+    document.querySelectorAll('.complete-look').forEach((button,index)=>button.classList.toggle('active',look.top===completeLooks[index].top&&look.skirt===completeLooks[index].skirt&&look.bag===completeLooks[index].bag));
+    const items=selectedProducts(look), total=items.reduce((sum,item)=>sum+item.price,0);
+    $('look-items').innerHTML=items.map(row).join('')+(look.bag==='00'?'<div class="bag-placeholder"><span class="placeholder-icon">+</span><span>Add your finishing touch.</span></div>':'');
+    $('total').textContent=`$${total}`;$('checkout-total').textContent=`$${total}`;$('checkout-list').innerHTML=items.map(row).join('');$('checkout-preview').src=`img/${key}`;
+    $('wearing-thumbs').innerHTML=items.map(item=>`<button class="wearing-thumb" data-thumb="${item.id}" aria-label="${item.category==='bag'?'Remove':'Show'} ${item.name}"><img src="img/${item.id}.jpg" alt="${item.name}">${item.category==='bag'?'<span class="thumb-bag-remove">×</span>':''}</button>`).join('');
+    const matching=look.top.slice(1)===look.skirt.slice(1), scores=[matching?96:89,look.skirt==='S03'?94:91,look.top==='T02'?95:90];
+    for(let i=0;i<3;i++){$(`fit-bar-${i}`).style.width=`${scores[i]}%`;$(`fit-value-${i}`).textContent=`${scores[i]} / 100`;}
+  }
+  function stage(from,to,kind,progress){
+    for(const image of imageMap.values()){image.style.opacity='0';image.style.zIndex='0';image.style.clipPath='none';}
+    const base=imageMap.get(file(from)), overlay=imageMap.get(file(to));
+    if(!base||!overlay)throw new Error(`Unavailable outfit: ${file(to)}`);
+    base.style.opacity='1';base.style.zIndex='1';scan.hidden=true;
+    if(progress>=1||file(from)===file(to)){base.style.opacity='0';overlay.style.opacity='1';overlay.style.zIndex='2';return;}
+    overlay.style.opacity='1';overlay.style.zIndex='2';
+    const rects={top:[22,17,78,42],skirt:[22,35,78,82],bag:[4,44,38,84],full:[0,0,100,100]};
+    const rect=rects[kind]||rects.full;let [left,top,right,bottom]=rect;
+    if(progress<.78){bottom=top+(bottom-top)*ease(progress/.78);}else{const rest=ease((progress-.78)/.22);left*=1-rest;top*=1-rest;right+=(100-right)*rest;bottom+=(100-bottom)*rest;}
+    overlay.style.clipPath=`polygon(${left}% ${top}%,${right}% ${top}%,${right}% ${bottom}%,${left}% ${bottom}%)`;
+    scan.hidden=false;scan.style.left=`${left}%`;scan.style.width=`${right-left}%`;scan.style.top=`${bottom}%`;scan.style.opacity=String(progress>.78?1-(progress-.78)/.22:1);
+  }
+  function checkout(open){$('checkout').hidden=!open;$('checkout-shade').hidden=!open;}
+  function toast(message){$('toast').textContent=message||'';$('toast').hidden=!message;}
+  function targetPoint(target){
+    const element=target==='shop'?$('shop'):target.startsWith('look-')?document.querySelector(`[data-look="${target.slice(5)}"]`):document.querySelector(`[data-id="${target}"]`);
+    const rect=element.getBoundingClientRect(), root=canvas.getBoundingClientRect(), ratio=root.width/1920;
+    return {x:(rect.left-root.left+rect.width*.53)/ratio,y:(rect.top-root.top+rect.height*.48)/ratio};
+  }
+  function cursorAt(time){
+    const last=[...actions].reverse().find(action=>action.time<=time), next=actions.find(action=>action.time>time);
+    let point=last?targetPoint(last.target):{x:1070,y:682};
+    if(next&&time>=next.time-650){const nextPoint=targetPoint(next.target), progress=ease(clamp((time-(next.time-650))/650));point={x:point.x+(nextPoint.x-point.x)*progress,y:point.y+(nextPoint.y-point.y)*progress};}
+    $('demo-cursor').hidden=false;$('demo-cursor').style.transform=`translate(${point.x}px,${point.y}px)`;
+    const age=last?time-last.time:10000;$('demo-ripple').hidden=age>550;
+    if(age<=550){const at=targetPoint(last.target);$('demo-ripple').style.transform=`translate(${at.x}px,${at.y}px) scale(${.25+age/550})`;$('demo-ripple').style.opacity=String(1-age/550);}
+  }
+  function renderAt(milliseconds){
+    if(!autoplay)cancelAnimationFrame(animation);change=null;manualToast=null;
+    const time=Math.max(0,Math.min(15999.99,Number(milliseconds)||0));lastTime=time;document.body.classList.add('demo-mode');
+    if(category!=='all'||$('search').value){category='all';$('search').value='';filter();}
+    let look={...initial}, from={...initial}, active=null;
+    for(const action of actions){if(action.time>time)break;from={...look};look={...action.look};active=action;}
+    selection(look);const age=active?time-active.time:10000;
+    stage(from,look,active?.kind||'full',active?.kind==='shop'?1:clamp(age/duration));
+    $('trying').textContent=active&&age<duration&&active.kind!=='shop'?`Trying on · ${active.label}`:'Your everyday, reimagined.';
+    checkout(time>=14000);toast('');cursorAt(time);
+    return {time,look:{...look},file:file(look),transition:active&&age<duration?active.kind:null,checkout:time>=14000};
+  }
+  function stopDemo(){autoplay=false;cancelAnimationFrame(animation);$('watch').querySelector('span').textContent='Watch the edit';$('demo-cursor').hidden=true;$('demo-ripple').hidden=true;document.body.classList.remove('demo-mode');}
+  function animate(now){
+    if(autoplay){renderAt((now-autoplayStart)%16000);animation=requestAnimationFrame(animate);return;}
+    if(change){const progress=clamp((now-change.start)/duration);stage(change.from,change.to,change.kind,progress);$('trying').textContent=progress<1?`Trying on · ${change.label}`:'Your everyday, reimagined.';if(progress>=1)change=null;}
+    if(manualToast&&now-manualToast.start>3100){manualToast=null;toast('');}
+    if(change||manualToast)animation=requestAnimationFrame(animate);
+  }
+  function choose(id){
+    if(!byId[id])return;stopDemo();checkout(false);const item=byId[id], next={...current};
+    if(item.category==='bag'){
+      next.bag=current.bag===id?'00':id;
+      if(!available.has(file(next))){toast('This bag is available with our three Complete looks. Choose one below, then add a bag.');manualToast={start:performance.now()};animation=requestAnimationFrame(animate);return;}
+    }else{next[item.category]=id;next.bag='00';}
+    begin(next,item.category,item.name);
+  }
+  function begin(look,kind,label){
+    if(!available.has(file(look)))return false;
+    const previous={...current};selection(look);toast('');manualToast=null;change={from:previous,to:{...look},kind,label,start:performance.now()};animation=requestAnimationFrame(animate);return true;
+  }
+  function filter(){
+    const query=$('search').value.trim().toLowerCase();let count=0;
+    document.querySelectorAll('.product').forEach(button=>{const item=byId[button.dataset.id], visible=(category==='all'||item.category===category)&&`${item.name} ${item.detail} VESTIA`.toLowerCase().includes(query);button.hidden=!visible;if(visible)count++;});
+    document.querySelectorAll('.category').forEach(section=>section.hidden=![...section.querySelectorAll('.product')].some(button=>!button.hidden));
+    document.querySelectorAll('[data-category]').forEach(button=>{const active=button.dataset.category===category;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+    $('empty-search').hidden=count>0;$('search-clear').hidden=!query;
+  }
+  document.querySelectorAll('.product').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.id)));
+  document.querySelectorAll('[data-look]').forEach(button=>button.addEventListener('click',()=>{stopDemo();checkout(false);const look=completeLooks[Number(button.dataset.look)];begin(look,'full',look.name);}));
+  document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{stopDemo();category=button.dataset.category;filter();}));
+  $('search').addEventListener('input',()=>{stopDemo();filter();});$('search-clear').addEventListener('click',()=>{$('search').value='';filter();});
+  $('wearing-thumbs').addEventListener('click',event=>{const button=event.target.closest('[data-thumb]');if(!button)return;if(byId[button.dataset.thumb].category==='bag')choose(button.dataset.thumb);else{category=byId[button.dataset.thumb].category;filter();}});
+  $('reset').addEventListener('click',()=>{stopDemo();checkout(false);category='all';$('search').value='';filter();begin(initial,'full','Your everyday edit');});
+  $('shop').addEventListener('click',()=>{stopDemo();checkout(true);$('checkout-close').focus();});
+  for(const id of ['checkout-close','checkout-back','checkout-shade'])$(id).addEventListener('click',()=>{stopDemo();checkout(false);$('shop').focus();});
+  addEventListener('keydown',event=>{if(event.key==='Escape'){stopDemo();checkout(false);}});
+  $('watch').addEventListener('click',()=>{if(autoplay){stopDemo();return;}stopDemo();autoplay=true;autoplayStart=performance.now();$('watch').querySelector('span').textContent='Pause the edit';animation=requestAnimationFrame(animate);});
+  window.VESTIA={renderAt,getState:()=>({look:{...current},file:file(current),available:[...available],time:lastTime}),choose,completeLooks,actions};
+  window.VESTIA_READY=Promise.all([...document.images].map(image=>image.decode().catch(()=>{throw new Error(`Missing asset: ${image.getAttribute('src')}`);}))).then(()=>{
+    selection(initial);stage(initial,initial,'full',1);$('loading').hidden=true;
+    if(demoMode){renderAt(0);if(!capture){autoplay=true;autoplayStart=performance.now();$('watch').querySelector('span').textContent='Pause the edit';animation=requestAnimationFrame(animate);}}
+    return {outfits:available.size,products:products.length};
+  }).catch(error=>{$('loading').innerHTML='VESTIA<small>Image assets could not load. Please reload the fitting room.</small>';console.error(error);throw error;});
+})();
+</script>
+</body>
+</html>

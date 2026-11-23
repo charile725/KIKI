@@ -1,0 +1,352 @@
+{
+  "resolution": [
+    576,
+    1024
+  ],
+  "thresholdPixels": 3,
+  "method": "Dark-pixel bounding anchors for head/hair and shoes; 50% overlays retained for visual review. Checks frame geometry, not biometric identity or garment accuracy.",
+  "referenceAnchors": {
+    "head": {
+      "x": 289.5,
+      "y": 103.5,
+      "left": 230,
+      "right": 349,
+      "top": 25,
+      "bottom": 182
+    },
+    "shoes": {
+      "x": 287,
+      "y": 961,
+      "left": 226,
+      "right": 348,
+      "top": 937,
+      "bottom": 985
+    }
+  },
+  "results": [
+    {
+      "file": "T01_S01_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 1,
+          "widthDelta": 2,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T01_S01_B01.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 1,
+          "widthDelta": 2,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -1,
+          "widthDelta": 1,
+          "heightDelta": 2
+        }
+      }
+    },
+    {
+      "file": "T01_S01_B02.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 1,
+          "widthDelta": 2,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T01_S01_B03.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 1,
+          "widthDelta": 2,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T01_S02_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        }
+      }
+    },
+    {
+      "file": "T01_S03_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 0,
+          "widthDelta": 1,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        }
+      }
+    },
+    {
+      "file": "T02_S01_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": -1,
+          "dy": 0,
+          "widthDelta": 2,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0,
+          "dy": -1,
+          "widthDelta": 0,
+          "heightDelta": 2
+        }
+      }
+    },
+    {
+      "file": "T02_S02_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0,
+          "dy": 0.5,
+          "widthDelta": 0,
+          "heightDelta": -1
+        }
+      }
+    },
+    {
+      "file": "T02_S02_B01.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 0.5,
+          "widthDelta": 0,
+          "heightDelta": -1
+        },
+        "shoes": {
+          "dx": 1,
+          "dy": -0.5,
+          "widthDelta": 0,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T02_S02_B02.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": -1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T02_S02_B03.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 0,
+          "widthDelta": -1,
+          "heightDelta": 0
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": 0.5,
+          "widthDelta": -1,
+          "heightDelta": -1
+        }
+      }
+    },
+    {
+      "file": "T02_S03_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 0.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        },
+        "shoes": {
+          "dx": 0,
+          "dy": 0,
+          "widthDelta": 0,
+          "heightDelta": 0
+        }
+      }
+    },
+    {
+      "file": "T03_S01_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 1,
+          "dy": 1,
+          "widthDelta": 2,
+          "heightDelta": 2
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -1,
+          "widthDelta": 1,
+          "heightDelta": 2
+        }
+      }
+    },
+    {
+      "file": "T03_S02_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 1,
+          "widthDelta": 1,
+          "heightDelta": 2
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": -1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T03_S03_00.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 1.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": -0.5,
+          "widthDelta": -3,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T03_S03_B01.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 1.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        },
+        "shoes": {
+          "dx": 1.5,
+          "dy": 0.5,
+          "widthDelta": -1,
+          "heightDelta": -1
+        }
+      }
+    },
+    {
+      "file": "T03_S03_B02.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0.5,
+          "dy": 1.5,
+          "widthDelta": 1,
+          "heightDelta": 1
+        },
+        "shoes": {
+          "dx": 1.5,
+          "dy": -0.5,
+          "widthDelta": -1,
+          "heightDelta": 1
+        }
+      }
+    },
+    {
+      "file": "T03_S03_B03.jpg",
+      "passed": true,
+      "offsets": {
+        "head": {
+          "dx": 0,
+          "dy": 1.5,
+          "widthDelta": 0,
+          "heightDelta": 1
+        },
+        "shoes": {
+          "dx": 0.5,
+          "dy": 0.5,
+          "widthDelta": -3,
+          "heightDelta": -1
+        }
+      }
+    }
+  ]
+}

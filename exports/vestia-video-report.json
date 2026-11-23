@@ -1,0 +1,23 @@
+{
+  "video": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\vestia-demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "frames": 480,
+  "fps": 30,
+  "duration": 16,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "music": "Original synthesized six-bar 90 BPM instrumental; no sampled or third-party recordings.",
+  "rendering": "480 independent renderAt(t) samples, PNG pipe to ffmpeg; no screen recording.",
+  "actionTimesMs": [
+    2000,
+    4000,
+    6000,
+    8000,
+    10000,
+    12000,
+    14000
+  ],
+  "pageErrors": [],
+  "failedAssets": []
+}

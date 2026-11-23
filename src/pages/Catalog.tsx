@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useApp } from "../context";
 import FitAnalysis from "../components/FitAnalysis";
+import StudioCollection from "../components/StudioCollection";
 import { api } from "../lib/api";
 import type { RecommendationResult } from "../../shared/types";
 import { errorText, recommendationSchema } from "../../shared/validation";
@@ -254,6 +255,7 @@ export default function CatalogPage() {
       <div ref={agent} className="agent-anchor" hidden={!showAgent}>
         <StyleAgent />
       </div>
+      <StudioCollection />
       <div className="catalog-toolbar">
         <div className="category-tabs" aria-label="商品分類">
           {["全部", ...new Set(products.map((p) => p.category))].map((c) => (

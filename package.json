@@ -24,7 +24,10 @@
     "test:e2e": "playwright test",
     "test:build": "node tests/build-smoke.mjs",
     "test:live": "tsx --test tests/live/*.test.ts",
-    "test:live:signup": "node --env-file=.env --import tsx --test tests/live/registration.test.ts"
+    "test:live:signup": "node --env-file=.env --import tsx --test tests/live/registration.test.ts",
+    "vestia:check": "node scripts/check-vestia.mjs",
+    "vestia:video": "node scripts/render-vestia-video.mjs",
+    "vestia:alignment": "node scripts/check-vestia-alignment.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.95.3",

@@ -207,6 +207,7 @@ function FittingStudio({ product }: { product: Product }) {
           </Link>
           <div className="eyebrow">YOUR PERSONAL FITTING ROOM</div>
           <h1>讓喜歡，先穿上身。</h1>
+          <Link className="text-link" to="/try-on">先用示範模特兒探索整套穿搭 <ArrowUpRight size={14} /></Link>
         </div>
         <ModeBadge mode={job?.mode || config?.tryonMode} />
       </div>
@@ -242,7 +243,7 @@ function FittingStudio({ product }: { product: Product }) {
                   <figcaption>
                     {job.mode === "demo"
                       ? "DEMO / 照片與商品示意疊合"
-                      : "AI 生成試穿 · 僅供視覺參考"}
+                      : "AI 款式試穿預覽 · 僅供視覺參考"}
                   </figcaption>
                 </>
               ) : (

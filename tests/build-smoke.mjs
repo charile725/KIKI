@@ -52,6 +52,18 @@ try {
     .getByRole("heading", { name: "雲感落肩西裝外套", exact: true })
     .waitFor();
   assert.equal(await page.locator("table tbody tr").count(), 3);
+  await page.goto(origin + "/try-on?top=T02&skirt=S02&bag=B01");
+  await page.getByRole("heading", { name: "你的風格，現在試穿。" }).waitFor();
+  await page.getByRole("button", { name: "試穿奶油白羅紋上衣", exact: true }).waitFor({ state: "visible" });
+  await page.waitForFunction(() => !document.querySelector('.studio-product')?.hasAttribute('disabled'));
+  assert.equal(await page.locator(".studio-outfit").count(), 18);
+  assert.equal(await page.locator(".studio-model-frame").getAttribute("data-outfit"), "T02_S02_B01.jpg");
+  await page.getByRole("button", { name: "換上慢一點的日常", exact: true }).click();
+  await page.getByRole("button", { name: "換上慢一點的日常", exact: true }).click();
+  assert.equal(await page.locator(".studio-scan").count(), 0);
+  const studioAsset = await fetch(origin + "/try-on/T02_S02_B01.jpg");
+  assert.equal(studioAsset.status, 200);
+  assert.match(studioAsset.headers.get("content-type"), /image\/jpeg/);
   await page.goto(origin + "/wardrobe");
   await page.waitForURL(/\/auth/);
   await page

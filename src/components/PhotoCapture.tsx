@@ -12,7 +12,7 @@ function PoseGuide() {
       strokeWidth="1.4"
     >
       <ellipse cx="80" cy="30" rx="20" ry="25" />
-      <path d="M69 53V64L42 74L12 159L24 166L51 109L54 181L43 321Q51 329 64 323L80 211L96 323Q109 329 117 321L106 181L109 109L136 166L148 159L118 74L91 64V53" />
+      <path d="M69 53V64L44 74L35 160L37 205L47 205L55 116L57 181L43 321Q51 329 64 323L80 211L96 323Q109 329 117 321L103 181L105 116L113 205L123 205L125 160L116 74L91 64V53" />
       <path d="M4 4H23M4 4V23M156 4H137M156 4V23M4 336H23M4 336V317M156 336H137M156 336V317" />
     </svg>
   );
@@ -102,7 +102,8 @@ function CameraModal({
         const stream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: "user",
-            width: { ideal: 1280 },
+            aspectRatio: { ideal: 9 / 16 },
+            width: { ideal: 900 },
             height: { ideal: 1600 },
           },
           audio: false,
@@ -177,8 +178,8 @@ function CameraModal({
       <p className="muted">
         {side
           ? "身體向側面轉 90°，手臂自然垂下。"
-          : "面向鏡頭站直，手臂稍微離開身體。"}
-        讓全身落在人形框內。
+          : "面向鏡頭站直，雙手自然下垂，與大腿留一點空間。"}
+        背景盡量使用白牆；頭頂與鞋底都要完整入鏡。
       </p>
       {error && <ErrorBox message={error} />}
       <div className="camera-stage">
@@ -270,7 +271,7 @@ export default function PhotoCapture({
               <strong>{label}全身照</strong>
               <span>
                 {kind === "front"
-                  ? "面向鏡頭，手臂微張"
+                  ? "面向鏡頭，雙手自然下垂"
                   : "轉向側面，保持自然站姿"}
               </span>
             </div>

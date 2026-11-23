@@ -51,6 +51,39 @@ KIKI 會驗證格式、商品 ID、重複項與現有庫存。為避免模型自
 
 ## 試穿 HTTP Adapter
 
+### Gemini / Nano Banana 多圖改圖（2026-11-23）
+
+已新增 `GeminiTryonAdapter`，可直接呼叫 Google Gemini Interactions API，以人物照與服裝參考圖進行身份保留改圖。啟用方式：
+
+```dotenv
+TRYON_MODE=ai
+AI_TRYON_PROVIDER=gemini
+GEMINI_API_KEY=你的後端金鑰
+GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
+```
+
+金鑰只放後端 `.env`／部署平台環境變數；仍需使用者明確授權照片傳送至外部服務。SDK 以外的原始 REST 回應由 `steps[].content[]` 解析，不能把 SDK 的 `output_image` 輔助屬性當成 REST 欄位。請求使用 `store:false`、人物 JPEG＋服裝 PNG、9:16／1K，並驗證回傳圖片格式、像素、大小與比例。SVG 商品素材先轉 PNG；沒有對應圖片的其他顏色會拒絕生成，不宣稱色票已套用。供應商錯誤不會改用 Demo。
+
+這是現成模型的推論串接，不是自有模型訓練。已完成模擬 HTTP 契約測試，尚無實際 API 金鑰，因此未發送真實使用者照片、未驗收真人身份與服裝還原品質，也未產生任何訓練權重。現有本機為 Intel Iris Xe；沒有配對訓練資料或可用訓練 GPU。自有模型訓練仍需要經授權的人物／服裝／實際穿搭配對資料、選定基礎模型、GPU 執行資源，以及保留人物、商品細節和跨人泛化的驗證集。
+
+來源：[Google 圖片生成與多圖編輯](https://aistudio.google.com/docs/image-generation)、[Interactions REST API](https://aistudio.google.com/api-reference/interactions-api/create-interaction)。
+
+### VESTIA 固定圖庫展示
+
+`vestia/index.html` 是獨立單一 HTML，搭配 `vestia/img` 的 28 張 JPEG（1 張模特、9 件單品、18 張穿搭）。由內建 image_gen 生成，不是 Gemini API 的即時推論，也不是新訓練的模型。九套上衣×裙子皆可切換；只有 T01/S01、T02/S02、T03/S03 三套各有三張包包圖，其他搭配點包包時提示使用 Complete looks。換上衣／裙子會移除包包。價格、品牌與款式均為虛構。
+
+第一張 `T01_S02_00.jpg` 先做疊圖驗證後才批次生成；18 張的頭部與鞋子定位檢查都通過，中心最大位移 1.5 px（576×1024 圖片），設定容差 3 px。這是構圖定位與目視檢查，不是生物身份或精準服裝尺寸驗證。提示詞與報告存於 `vestia/qa/prompts.json`、`vestia/qa/alignment-report.json`。
+
+```powershell
+npm.cmd run vestia:check
+npm.cmd run vestia:alignment
+npm.cmd run vestia:video
+```
+
+影片透過 `window.VESTIA.renderAt(ms)` 純時間函式逐格截取 480 張畫面，30fps／16 秒，搭配以程式合成的原創配樂，輸出 `exports/vestia-demo.mp4`。全程不是螢幕錄影，沒有手動操作或 CSS transition 計時。
+
+### 自訂 HTTP 轉接服務
+
 1. 選定真實 virtual try-on 供應商，於自有後端轉接它的圖片格式、非同步工作 API 或 webhook。把轉接服務包裝為以下同步契約，或新增 `TryonAdapter`。
 2. `.env` 設定 `AI_TRYON_URL`、`AI_TRYON_KEY`、`TRYON_MODE=ai`，並在衣櫃授權外部 AI 傳送照片。
 3. KIKI POST：

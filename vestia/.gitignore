@@ -1,0 +1,6 @@
+dist/
+exports/
+qa/generated/
+qa/*-original.png
+qa/*-overlay.png
+img/*-reference.png

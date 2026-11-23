@@ -1424,7 +1424,7 @@
   }
   .camera-stage {
     border-radius: 16px;
-    max-height: 55dvh;
+    width: min(100%, calc(55dvh * 9 / 16));
   }
   .camera-caption {
     font-size: 12px;
