@@ -1,0 +1,44 @@
+{
+  "pixelsMatch": false,
+  "stateMatches": true,
+  "differentPixels": 79,
+  "maxChannelDelta": 7,
+  "tolerance": {
+    "differentPixels": 8,
+    "maxChannelDelta": 1
+  },
+  "firstState": {
+    "time": 28500,
+    "phase": "studio",
+    "look": {
+      "top": "T01",
+      "skirt": "S01",
+      "bag": "00"
+    },
+    "change": null,
+    "photoCount": 3,
+    "generation": 100,
+    "chatOpen": false,
+    "chatInput": "",
+    "chatThinking": false,
+    "chatSent": false,
+    "chatReply": false
+  },
+  "repeatedState": {
+    "time": 28500,
+    "phase": "studio",
+    "look": {
+      "top": "T01",
+      "skirt": "S01",
+      "bag": "00"
+    },
+    "change": null,
+    "photoCount": 3,
+    "generation": 100,
+    "chatOpen": false,
+    "chatInput": "",
+    "chatThinking": false,
+    "chatSent": false,
+    "chatReply": false
+  }
+}

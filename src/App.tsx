@@ -41,6 +41,7 @@ const ProductPage = lazy(() =>
 );
 const FittingPage = lazy(() => import("./pages/Fitting"));
 const TryOnPage = lazy(() => import("./pages/TryOn"));
+const ExperiencePage = lazy(() => import("./pages/Experience"));
 const WardrobePage = lazy(() => import("./pages/Wardrobe"));
 
 export function RequireAuth({ children }: { children: ReactNode }) {
@@ -168,6 +169,7 @@ function Home() {
             <Link className="text-link" to="/try-on">
               立即體驗虛擬換裝 <Sparkles size={17} />
             </Link>
+            <Link className="text-link" to="/experience">從註冊開始完整體驗</Link>
           </div>
           <div className="hero-proof">
             <div className="mini-avatars">
@@ -348,12 +350,13 @@ export default function App() {
   const onboarding =
     location.pathname === "/avatar" || location.pathname === "/auth";
   const fitting = location.pathname.startsWith("/fitting/");
+  const experienceFilm = location.pathname === "/experience" && (new URLSearchParams(location.search).has("film") || new URLSearchParams(location.search).has("capture"));
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
   return (
     <div
-      className={`app-shell${onboarding ? " is-onboarding" : ""}${fitting ? " is-fitting" : ""}`}
+      className={`app-shell${onboarding ? " is-onboarding" : ""}${fitting ? " is-fitting" : ""}${experienceFilm ? " is-experience-film" : ""}`}
     >
       <a className="skip-link" href="#main">
         跳至主要內容
@@ -390,6 +393,7 @@ export default function App() {
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/products" element={<CatalogPage />} />
             <Route path="/try-on" element={<TryOnPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/products/:id" element={<ProductPage />} />
             <Route
               path="/avatar"

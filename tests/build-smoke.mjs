@@ -64,6 +64,13 @@ try {
   const studioAsset = await fetch(origin + "/try-on/T02_S02_B01.jpg");
   assert.equal(studioAsset.status, 200);
   assert.match(studioAsset.headers.get("content-type"), /image\/jpeg/);
+  await page.goto(origin + "/experience?capture=1");
+  await page.waitForFunction(() => window.KIKI_EXPERIENCE?.renderAt && window.KIKI_EXPERIENCE_READY);
+  await page.evaluate(async () => { await window.KIKI_EXPERIENCE_READY; await window.KIKI_EXPERIENCE.renderAt(46500); });
+  assert.equal(await page.locator(".studio-model-frame").getAttribute("data-outfit"), "T03_S03_B01.jpg");
+  assert.equal(await page.getByRole("meter", { name: "造型完整度", exact: true }).getAttribute("aria-valuenow"), "95");
+  assert.equal(await page.getByRole("dialog", { name: "KIKI 穿搭助理", exact: true }).isVisible(), true);
+  assert.equal((await fetch(origin + "/demo-model/side.jpg")).status, 200);
   await page.goto(origin + "/wardrobe");
   await page.waitForURL(/\/auth/);
   await page

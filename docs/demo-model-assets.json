@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-24",
+  "purpose": "Synthetic three-view photos of the existing adult AI demo model, for the KIKI registration → photo upload → model creation demonstration.",
+  "generationMode": "built-in image_gen, one separate reference-image edit for each generated view",
+  "trainingPerformed": false,
+  "realUserPhotosUsed": false,
+  "identityReference": "public/try-on/model.jpg",
+  "outfitReferenceChecked": "public/try-on/T01_S01_00.jpg",
+  "assets": [
+    {
+      "view": "front",
+      "path": "public/demo-model/front.jpg",
+      "method": "copied-unchanged",
+      "source": "public/try-on/model.jpg",
+      "prompt": null,
+      "width": 576,
+      "height": 1024,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "view": "side",
+      "path": "public/demo-model/side.jpg",
+      "method": "built-in-image_gen-reference-edit",
+      "source": "C:/Users/linei/.codex/generated_images/01a2088c-99f0-77f1-9c04-2c448d42370e/exec-e06af1cd-8fed-4500-a02a-6e0160b57562.png",
+      "references": [
+        "public/try-on/model.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: single full-body side-profile reference photo for a virtual fitting room.\nInput image: edit target and identity/clothing reference. It is an already AI-generated adult woman.\nPrimary request: create ONE SIDE VIEW photograph of exactly this same adult woman. Rotate her entire body ninety degrees to a true side profile facing the LEFT edge of the image. Her head, torso, hips and feet all face image-left. Do not make a front view or a three-quarter view.\nPreserve her identity, age, natural face, shoulder-length dark brown straight hair, skin tone, height, body proportions and build. Keep the same ivory short-sleeve round-neck T-shirt tucked into the same dark charcoal calf-length straight pencil skirt, and the same black closed-toe ballet flats. Arms hang naturally straight down at her sides; legs straight, feet together. No fashion pose, no walking, no hand on hip.\nStudio full-body catalog photograph, seamless pure white background, soft neutral lighting, unobtrusive ground shadow. Portrait 9:16, 1K. Center the whole person at the same approximate scale as the reference: head near the top with a little margin and both shoes completely visible near the bottom. Fixed eye-level camera, no wide-angle distortion.\nNo text, captions, logos, borders, collage, extra people, jewelry, bag or other accessories. Do not change clothes or colors. One standalone photo only.",
+      "width": 576,
+      "height": 1024,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "view": "back",
+      "path": "public/demo-model/back.jpg",
+      "method": "built-in-image_gen-reference-edit",
+      "source": "C:/Users/linei/.codex/generated_images/01a2088c-99f0-77f1-9c04-2c448d42370e/exec-0c2638c9-6fb6-49a5-b4c2-5fbb471b65c5.png",
+      "references": [
+        "public/try-on/model.jpg",
+        "public/demo-model/side.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: single full-body back-view reference photo for a virtual fitting room.\nInput image 1: front-view AI adult woman, the edit target and primary identity/clothing reference. Input image 2: the same woman's side-profile photo, supporting reference for hair, body proportions and outfit.\nPrimary request: create ONE photograph of exactly this same adult woman from directly BEHIND. She is facing away from the camera, entire body rotated 180 degrees, showing the back of her head, torso, legs and shoes. Her head stays straight; do not turn her face toward the camera. Do not create front or three-quarter views.\nPreserve the woman's height, build, body proportions, skin tone and shoulder-length straight dark brown hair. Keep exactly the same ivory short-sleeve crew-neck T-shirt tucked into the same dark charcoal calf-length straight pencil skirt, and the same black closed-toe ballet flats. Plain unembellished rear of skirt, natural seams, no invented belt or decorative slit. Both arms naturally hang straight down, legs straight, feet together. No walking, no fashion pose, no hands on hips.\nPhotorealistic full-body studio catalog image on seamless pure white background with soft neutral lighting and a subtle shadow under shoes. Vertical 9:16, 1K. Center the full person at the same approximate scale as the references, a little head margin and both shoes fully visible near bottom, fixed eye-level camera, no perspective distortion.\nNo text, captions, logos, border, collage, extra people, jewelry, handbag or other accessories. One standalone back-view photo only.",
+      "width": 576,
+      "height": 1024,
+      "mimeType": "image/jpeg"
+    }
+  ],
+  "normalization": {
+    "front": "Byte-for-byte copy of the existing model.jpg.",
+    "sideAndBack": "Sharp resize to 576 × 1024 with fit:contain on white, JPEG quality 94, chroma 4:4:4; no crop, warping, face/body retouch or compositing."
+  },
+  "visualReview": {
+    "front": "Existing front-facing adult woman; full body, natural arms, ivory T-shirt, charcoal calf-length straight skirt, black ballet flats.",
+    "side": "Full-body true side profile facing image-left; same intended AI model identity, shoulder-length dark hair, outfit and natural arms. Head and shoes are fully visible.",
+    "back": "Full-body directly rear-facing view; same intended AI model, shoulder-length dark hair, outfit and natural arms. Head and shoes are fully visible."
+  },
+  "limitations": [
+    "The side and back views are AI-inferred from an existing synthetic front image, not photographs captured from a real person or calibrated multi-view reconstruction.",
+    "Identity, unseen garment seams and body geometry have been checked for visual consistency only; exact biometric identity and 3D dimensions are not guaranteed.",
+    "These are demonstration assets. No new model was trained, no live try-on inference API was exercised, and no private user photographs were read."
+  ]
+}

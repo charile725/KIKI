@@ -1,0 +1,221 @@
+.studio-explore-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.studio-explore-actions .studio-explore {
+  flex: 1;
+  margin-top: 0;
+}
+.studio-agent-inline {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e2ebd5;
+  display: grid;
+  place-items: center;
+}
+.studio-agent-launcher {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 0 18px;
+  border-radius: 30px;
+  background: #293927;
+  color: white;
+  box-shadow: 0 6px 24px #24352240;
+  font-size: 14px;
+}
+.studio-agent-launcher > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d7e8b4;
+  color: #293927;
+}
+.studio-agent-panel {
+  position: fixed;
+  bottom: 96px;
+  right: 26px;
+  z-index: 55;
+  width: min(410px, calc(100vw - 32px));
+  max-height: min(680px, calc(100dvh - 190px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dce2d3;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 16px 60px #15230e30;
+  overflow: hidden;
+}
+.studio-agent-panel > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 19px;
+  background: #eff3e8;
+  flex-shrink: 0;
+}
+.studio-agent-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #dae6c6;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.studio-agent-panel h2 {
+  font-size: 17px;
+}
+.studio-agent-panel header p {
+  font-size: 12px;
+  color: #68725e;
+  margin-top: 3px;
+}
+.studio-agent-panel header > button {
+  margin-left: auto;
+  padding: 8px;
+}
+.studio-agent-log {
+  padding: 18px;
+  overflow: auto;
+  min-height: 120px;
+}
+.studio-agent-message {
+  padding: 13px 15px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.studio-agent-message p {
+  line-height: 1.75;
+}
+.studio-agent-message.assistant {
+  background: #f0f3e9;
+  margin-right: 10px;
+}
+.studio-agent-message.user {
+  background: #293927;
+  color: white;
+  margin-left: 28px;
+}
+.studio-agent-result {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #dce3d2;
+}
+.studio-agent-result > strong {
+  font-size: 15px;
+}
+.studio-agent-result > div {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.studio-agent-result > div > span {
+  flex: 1;
+  min-width: 0;
+}
+.studio-agent-result img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.studio-agent-result small {
+  font-size: 11px;
+  line-height: 1.5;
+  display: block;
+  margin-top: 5px;
+}
+.studio-agent-result > span {
+  font-size: 12px;
+}
+.studio-agent-result > button {
+  background: #fffefa;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.studio-agent-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 5px 0;
+  color: #59694a;
+}
+.studio-agent-prompts {
+  padding: 0 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.studio-agent-prompts button {
+  border: 1px solid #dbe2d2;
+  border-radius: 18px;
+  padding: 8px 11px;
+  font-size: 12px;
+  text-align: left;
+}
+.studio-agent-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e4e8de;
+  padding: 13px 15px;
+  flex-shrink: 0;
+  background: #fffefa;
+}
+.studio-agent-form input {
+  border: 0;
+  box-shadow: none;
+  padding: 9px 5px;
+  width: 100%;
+  background: transparent;
+  font-size: 16px;
+}
+.studio-agent-form button {
+  display: grid;
+  place-items: center;
+  background: #293927;
+  color: white;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .studio-agent-launcher {
+    bottom: calc(90px + env(safe-area-inset-bottom));
+    right: 16px;
+    min-height: 48px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .studio-agent-panel {
+    right: 12px;
+    width: calc(100% - 24px);
+    bottom: calc(148px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 235px);
+  }
+  .is-keyboard-open .studio-agent-panel {
+    bottom: 10px;
+    max-height: calc(100dvh - 85px);
+  }
+  .is-keyboard-open .studio-agent-launcher {
+    display: none;
+  }
+}

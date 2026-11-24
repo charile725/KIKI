@@ -7,6 +7,8 @@ import {
   RotateCcw,
   Search,
   ShoppingBag,
+  Sparkles,
+  MessageCircle,
   Square,
   X,
 } from "lucide-react";
@@ -22,6 +24,8 @@ import {
   type StudioLook,
 } from "../../shared/studio";
 import { useApp } from "../context";
+import StudioAgent from "../components/StudioAgent";
+import { experienceFrame, studioMetrics } from "../../shared/experience";
 import "./TryOn.css";
 
 type Change = {
@@ -63,7 +67,7 @@ function reveal(kind: Change["kind"], p: number) {
     bottom,
   };
 }
-export default function TryOnPage() {
+export default function TryOnPage({ filmTime }: { filmTime?: number }) {
   const { avatar } = useApp();
   const [params, setParams] = useSearchParams();
   const requested = {
@@ -71,7 +75,11 @@ export default function TryOnPage() {
     skirt: params.get("skirt") || "S01",
     bag: params.get("bag") || "00",
   };
-  const look = validStudioLook(requested) ? requested : initialStudioLook;
+  const scripted =
+    filmTime === undefined ? null : experienceFrame(filmTime + 26000);
+  const isScripted = filmTime !== undefined;
+  const [localLook, setLocalLook] = useState<StudioLook>(() => validStudioLook(requested) ? requested : initialStudioLook);
+  const look = scripted?.look || localLook;
   const [category, setCategory] = useState<StudioCategory | "all">("all");
   const [search, setSearch] = useState("");
   const [assetState, setAssetState] = useState<"loading" | "ready" | "error">(
@@ -82,6 +90,9 @@ export default function TryOnPage() {
   const [progress, setProgress] = useState(1);
   const [notice, setNotice] = useState("");
   const [playing, setPlaying] = useState(false);
+  const [agentOpen, setAgentOpen] = useState(false);
+  const agentTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const agentLauncher = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const shop = useRef<HTMLButtonElement>(null);
   const lookRef = useRef(look);
@@ -89,6 +100,20 @@ export default function TryOnPage() {
     () => {},
   );
   lookRef.current = look;
+  useEffect(() => {
+    if (isScripted) return;
+    const fromUrl = { top: params.get("top") || "T01", skirt: params.get("skirt") || "S01", bag: params.get("bag") || "00" };
+    setLocalLook(validStudioLook(fromUrl) ? fromUrl : initialStudioLook);
+  }, [params, isScripted]);
+  useEffect(() => () => agentTimers.current.forEach(clearTimeout), []);
+  function stopAgentChanges() {
+    agentTimers.current.forEach(clearTimeout);
+    agentTimers.current = [];
+  }
+  function openAgent() {
+    setPlaying(false);
+    setAgentOpen(true);
+  }
   useEffect(() => {
     let live = true;
     setAssetState("loading");
@@ -127,9 +152,15 @@ export default function TryOnPage() {
     return () => clearTimeout(timer);
   }, [notice]);
   function update(next: StudioLook, kind: Change["kind"]) {
+    if (scripted) return;
     if (!validStudioLook(next)) return;
     const previous = lookRef.current;
-    if (studioFile(previous) !== studioFile(next) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    lookRef.current = next;
+    setLocalLook(next);
+    if (
+      studioFile(previous) !== studioFile(next) &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setProgress(0);
       setChange({ from: previous, to: next, kind, start: performance.now() });
     } else setChange(null);
@@ -161,11 +192,13 @@ export default function TryOnPage() {
     };
   }, [playing]);
   function choose(id: string) {
+    stopAgentChanges();
     setPlaying(false);
     const item = studioItems.find((i) => i.id === id)!;
+    const currentLook = lookRef.current;
     const next = {
-      ...look,
-      [item.category]: item.category === "bag" && look.bag === id ? "00" : id,
+      ...currentLook,
+      [item.category]: item.category === "bag" && currentLook.bag === id ? "00" : id,
     };
     if (item.category !== "bag") next.bag = "00";
     if (!validStudioLook(next)) {
@@ -179,8 +212,29 @@ export default function TryOnPage() {
   );
   const total = selected.reduce((sum, item) => sum + item.price, 0);
   const file = studioFile(look);
-  const activeChange = change && studioFile(change.to) === file ? change : null;
-  const mask = activeChange ? reveal(activeChange.kind, progress) : null;
+  const activeChange =
+    scripted?.change ||
+    (change && studioFile(change.to) === file ? change : null);
+  const renderProgress = scripted?.change?.progress ?? progress;
+  const mask = activeChange ? reveal(activeChange.kind, renderProgress) : null;
+  function applyAgentLook(next: StudioLook) {
+    if (!validStudioLook(next) || assetState !== "ready" || scripted) return;
+    setPlaying(false);
+    stopAgentChanges();
+    const stages: { look: StudioLook; kind: Change["kind"] }[] = [
+      { look: { ...lookRef.current, top: next.top, bag: "00" }, kind: "top" },
+      { look: { top: next.top, skirt: next.skirt, bag: "00" }, kind: "skirt" },
+      { look: next, kind: "bag" },
+    ];
+    stages.forEach((stage, index) => {
+      agentTimers.current.push(
+        setTimeout(
+          () => updateRef.current(stage.look, stage.kind),
+          index * 1100,
+        ),
+      );
+    });
+  }
   const filtered = studioItems.filter(
     (item) =>
       (category === "all" || item.category === category) &&
@@ -211,6 +265,9 @@ export default function TryOnPage() {
         <Link className="text-link" to={avatar ? "/products" : "/avatar"}>
           {avatar ? "使用我的分身試穿" : "建立我的照片分身"}
           <ArrowUpRight size={16} />
+        </Link>
+        <Link className="text-link" to="/experience">
+          從註冊開始完整體驗
         </Link>
       </header>
       <div className="studio-mode">
@@ -323,7 +380,8 @@ export default function TryOnPage() {
                     left: `${mask.left}%`,
                     width: `${mask.right - mask.left}%`,
                     top: `${mask.bottom}%`,
-                    opacity: progress > 0.78 ? (1 - progress) / 0.22 : 1,
+                    opacity:
+                      renderProgress > 0.78 ? (1 - renderProgress) / 0.22 : 1,
                   }}
                 />
               )}
@@ -372,6 +430,7 @@ export default function TryOnPage() {
             <button
               disabled={assetState !== "ready"}
               onClick={() => {
+                stopAgentChanges();
                 if (playing) setPlaying(false);
                 else {
                   setSearch("");
@@ -387,6 +446,7 @@ export default function TryOnPage() {
             <button
               disabled={assetState !== "ready"}
               onClick={() => {
+                stopAgentChanges();
                 setPlaying(false);
                 update(initialStudioLook, "full");
               }}
@@ -414,36 +474,26 @@ export default function TryOnPage() {
           </div>
           <div className="studio-character">
             <h3>Style & Details</h3>
-            {[
-              [
-                "上身輪廓",
-                look.top === "T02" ? "寬版・輕鬆" : "俐落・貼近線條",
-                look.top === "T02" ? 85 : 55,
-              ],
-              [
-                "裙身線條",
-                look.skirt === "S02"
-                  ? "自然 A 字"
-                  : look.skirt === "S03"
-                    ? "柔和垂墜"
-                    : "簡潔直筒",
-                look.skirt === "S02" ? 85 : 60,
-              ],
-              [
-                "配件層次",
-                look.bag === "00" ? "輕簡日常" : "完整搭配",
-                look.bag === "00" ? 40 : 90,
-              ],
-            ].map(([name, text, width]) => (
-              <div key={name}>
-                <span>{name}</span>
-                <i>
-                  <b style={{ width: `${width}%` }} />
+            {studioMetrics(look).map((metric) => (
+              <div className="studio-metric" key={metric.name}>
+                <span>{metric.name}</span>
+                <i
+                  role="meter"
+                  aria-label={metric.name}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={metric.score}
+                >
+                  <b style={{ width: `${metric.score}%` }} />
                 </i>
-                <small>{text}</small>
+                <strong>
+                  {metric.score}
+                  <small> / 100</small>
+                </strong>
+                <em>{metric.text}</em>
               </div>
             ))}
-            <p>依展示款式描述，非身形評分或合身度測量。</p>
+            <p>示範搭配分數 · 非個人身形量測或實際合身保證。</p>
           </div>
           <button
             ref={shop}
@@ -470,6 +520,7 @@ export default function TryOnPage() {
                   aria-label={`換上${complete.name}`}
                   aria-pressed={file === studioFile(complete)}
                   onClick={() => {
+                    stopAgentChanges();
                     setPlaying(false);
                     update(complete, "full");
                   }}
@@ -481,12 +532,53 @@ export default function TryOnPage() {
               ))}
             </div>
           </div>
-          <Link className="text-link studio-explore" to="/products">
-            探索更多 KIKI 商品
-            <ArrowUpRight size={14} />
-          </Link>
+          <div className="studio-explore-actions">
+            <Link className="text-link studio-explore" to="/products">
+              探索更多 KIKI 商品
+              <ArrowUpRight size={14} />
+            </Link>
+            <button
+              className="studio-agent-inline"
+              onClick={openAgent}
+              aria-label="詢問 AI 穿搭助理"
+            >
+              <MessageCircle size={21} />
+            </button>
+          </div>
         </aside>
       </div>
+      <button
+        ref={agentLauncher}
+        className="studio-agent-launcher"
+        aria-label="開啟 AI 穿搭助理"
+        aria-expanded={scripted?.chatOpen ?? agentOpen}
+        onClick={() => (agentOpen ? setAgentOpen(false) : openAgent())}
+        data-film-target="agent-open"
+      >
+        <span>
+          <Sparkles size={19} />
+        </span>
+        AI 穿搭助理
+      </button>
+      <StudioAgent
+        open={scripted?.chatOpen ?? agentOpen}
+        onClose={() => {
+          setAgentOpen(false);
+          agentLauncher.current?.focus();
+        }}
+        onApply={applyAgentLook}
+        disabled={assetState !== "ready"}
+        script={
+          scripted
+            ? {
+                input: scripted.chatInput,
+                thinking: scripted.chatThinking,
+                sent: scripted.chatSent,
+                reply: scripted.chatReply,
+              }
+            : undefined
+        }
+      />
       {notice && (
         <div className="studio-notice" role="status">
           {notice}
