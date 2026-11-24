@@ -6,7 +6,8 @@
   "duration": 48,
   "fps": 30,
   "frames": 1440,
-  "renderedBy": "KIKI_EXPERIENCE.renderAt(t), independent PNG samples; not screen recording or a replacement website.",
+  "renderedBy": "KIKI_EXPERIENCE.renderAt(t), independently sampled native React frames; not screen recording or a replacement website.",
+  "reviewImageFormat": "Lossless PNG",
   "determinism": [
     {
       "timeMs": 3500,
@@ -39,8 +40,8 @@
     {
       "timeMs": 28500,
       "phase": "studio",
-      "sha256": "d1b9cbe84d5af835b6cd96662d69376b9e7750958f8278970ca97d4b856033d7",
-      "repeatedSha256": "d1b9cbe84d5af835b6cd96662d69376b9e7750958f8278970ca97d4b856033d7",
+      "sha256": "b948fd608b0b4254c5f72939fbac747e565718b5fa04f48f6204690dd9aadc12",
+      "repeatedSha256": "b948fd608b0b4254c5f72939fbac747e565718b5fa04f48f6204690dd9aadc12",
       "exactPixels": true,
       "exactState": true,
       "differentPixels": 0,
@@ -53,8 +54,8 @@
     {
       "timeMs": 34500,
       "phase": "studio",
-      "sha256": "8360eba759365c0e45290a60c296bb38a323189e9f0c128965448e150d2114ec",
-      "repeatedSha256": "8360eba759365c0e45290a60c296bb38a323189e9f0c128965448e150d2114ec",
+      "sha256": "b41a362f09a777302eaae0b3e204d352618c04597811470198e83d1c0cc824e5",
+      "repeatedSha256": "b41a362f09a777302eaae0b3e204d352618c04597811470198e83d1c0cc824e5",
       "exactPixels": true,
       "exactState": true,
       "differentPixels": 0,
@@ -67,8 +68,8 @@
     {
       "timeMs": 40500,
       "phase": "studio",
-      "sha256": "3957895c429c1aaf7e41156bc0eb6180e065df36e428dc2274a8160261d0af34",
-      "repeatedSha256": "3957895c429c1aaf7e41156bc0eb6180e065df36e428dc2274a8160261d0af34",
+      "sha256": "b19c8cf0b6a16de2b01025bdf6cfb87b39368fe3423ad51bebd80086bfd0a328",
+      "repeatedSha256": "b19c8cf0b6a16de2b01025bdf6cfb87b39368fe3423ad51bebd80086bfd0a328",
       "exactPixels": true,
       "exactState": true,
       "differentPixels": 0,
@@ -81,8 +82,8 @@
     {
       "timeMs": 46500,
       "phase": "studio",
-      "sha256": "f42fc2e316de728a9bf3bdfdf584183e3276fd67bf296d590bc7f6f0e8de5531",
-      "repeatedSha256": "f42fc2e316de728a9bf3bdfdf584183e3276fd67bf296d590bc7f6f0e8de5531",
+      "sha256": "197c58d248dfaf19932f0dc518972210b4ebbdfea18c01b14a1c8b423814ea3b",
+      "repeatedSha256": "197c58d248dfaf19932f0dc518972210b4ebbdfea18c01b14a1c8b423814ea3b",
       "exactPixels": true,
       "exactState": true,
       "differentPixels": 0,

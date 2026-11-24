@@ -16,6 +16,7 @@ const FPS = 30;
 const DURATION = 48;
 const FRAMES = FPS * DURATION;
 const SAMPLE_RATE = 44_100;
+const VIDEO_JPEG_QUALITY = 98;
 const REVIEW_TIMES = [0, 3500, 6500, 8000, 10_500, 13_500, 17_000, 20_000, 23_000, 27_000, 31_000, 34_500, 37_500, 39_500, 41_500, 46_500];
 const KEYFRAMES = new Map([[3500, "registration"], [13_500, "photos"], [17_000, "model"], [23_000, "complete"], [37_500, "assistant"], [46_500, "final"]]);
 // Chromium can round a handful of antialiased corner pixels by one 8-bit level.
@@ -103,6 +104,14 @@ async function render(page, milliseconds) {
   }, milliseconds);
   const png = await page.screenshot({ type: "png", animations: "disabled", caret: "hide", scale: "css" });
   return { png, state };
+}
+
+async function renderVideoFrame(page, milliseconds) {
+  // The native bridge already commits React and awaits newly inserted image.decode().
+  // Lossless PNG is retained for QA; high-quality JPEG avoids redundant PNG compression
+  // across 1440 video samples without omitting frames or changing the timeline.
+  await page.evaluate((time) => window.KIKI_EXPERIENCE.renderAt(time), milliseconds);
+  return page.screenshot({ type: "jpeg", quality: VIDEO_JPEG_QUALITY, animations: "disabled", caret: "hide", scale: "css" });
 }
 
 async function verifyDeterminism(page, paths) {
@@ -221,7 +230,8 @@ async function main() {
     assertClean();
     const baseReport = {
       source: url.href, nativeReactPage: true, width: WIDTH, height: HEIGHT, duration: DURATION, fps: FPS, frames: FRAMES,
-      renderedBy: "KIKI_EXPERIENCE.renderAt(t), independent PNG samples; not screen recording or a replacement website.",
+      renderedBy: "KIKI_EXPERIENCE.renderAt(t), independently sampled native React frames; not screen recording or a replacement website.",
+      reviewImageFormat: "Lossless PNG",
       determinism, snapshots, errors, files: paths,
     };
     await writeFile(paths.check, JSON.stringify({ ...baseReport, mode: "check", verified: true }, null, 2) + "\n");
@@ -233,8 +243,8 @@ async function main() {
     let encoderLog = "";
     let inputError;
     encoder = spawn("ffmpeg", [
-      "-hide_banner", "-loglevel", "warning", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-vcodec", "png", "-i", "pipe:0",
-      "-i", paths.score, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-hide_banner", "-loglevel", "warning", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-vcodec", "mjpeg", "-i", "pipe:0",
+      "-i", paths.score, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
       "-r", String(FPS), "-frames:v", String(FRAMES), "-c:a", "aac", "-b:a", "192k", "-t", String(DURATION), "-movflags", "+faststart", paths.video,
     ], { stdio: ["pipe", "ignore", "pipe"], windowsHide: true });
     encoder.stderr.on("data", (data) => { encoderLog = (encoderLog + data.toString()).slice(-16_000); });
@@ -247,8 +257,8 @@ async function main() {
     for (let frame = 0; frame < FRAMES; frame++) {
       if (inputError || encoder.exitCode !== null)
         throw new Error(`ffmpeg input ended before capture finished: ${inputError?.message || encoderLog}`);
-      const { png } = await render(page, frame * 1000 / FPS);
-      if (!encoder.stdin.write(png)) await Promise.race([
+      const frameBytes = await renderVideoFrame(page, frame * 1000 / FPS);
+      if (!encoder.stdin.write(frameBytes)) await Promise.race([
         once(encoder.stdin, "drain"),
         encoderDone.then(() => { throw new Error("ffmpeg ended before all frames were submitted."); }),
       ]);
@@ -264,6 +274,8 @@ async function main() {
       throw new Error(`Unexpected MP4 metadata: ${JSON.stringify(probe)}`);
     const report = {
       ...baseReport, mode: "export", verified: true, probe,
+      frameInput: { format: "JPEG", quality: VIDEO_JPEG_QUALITY, ffmpegCodec: "mjpeg", independentlySampledFrames: FRAMES },
+      videoEncoding: { codec: "libx264", preset: "veryfast", crf: 18, pixelFormat: "yuv420p" },
       videoBytes: (await stat(paths.video)).size,
       music: "Original 90 BPM synthesized instrumental reused in three 16-second sections, with final fade-out; no third-party samples.",
     };

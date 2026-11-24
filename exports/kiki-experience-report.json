@@ -1,0 +1,604 @@
+{
+  "source": "http://127.0.0.1:5173/experience?capture=1",
+  "nativeReactPage": true,
+  "width": 1920,
+  "height": 1080,
+  "duration": 48,
+  "fps": 30,
+  "frames": 1440,
+  "renderedBy": "KIKI_EXPERIENCE.renderAt(t), independently sampled native React frames; not screen recording or a replacement website.",
+  "reviewImageFormat": "Lossless PNG",
+  "determinism": [
+    {
+      "timeMs": 3500,
+      "phase": "register",
+      "sha256": "eed94e65c5b77089339038335191dc2ca1d90ed3a980afdeff68fd3bc45f8541",
+      "repeatedSha256": "eed94e65c5b77089339038335191dc2ca1d90ed3a980afdeff68fd3bc45f8541",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    },
+    {
+      "timeMs": 11500,
+      "phase": "photos",
+      "sha256": "aca4a7fbe7eaeed8a3bfaee4f6bca7a6a2e3f0f7f044337370ec93e03cac3730",
+      "repeatedSha256": "aca4a7fbe7eaeed8a3bfaee4f6bca7a6a2e3f0f7f044337370ec93e03cac3730",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    },
+    {
+      "timeMs": 28500,
+      "phase": "studio",
+      "sha256": "b948fd608b0b4254c5f72939fbac747e565718b5fa04f48f6204690dd9aadc12",
+      "repeatedSha256": "b948fd608b0b4254c5f72939fbac747e565718b5fa04f48f6204690dd9aadc12",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    },
+    {
+      "timeMs": 34500,
+      "phase": "studio",
+      "sha256": "b41a362f09a777302eaae0b3e204d352618c04597811470198e83d1c0cc824e5",
+      "repeatedSha256": "b41a362f09a777302eaae0b3e204d352618c04597811470198e83d1c0cc824e5",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    },
+    {
+      "timeMs": 40500,
+      "phase": "studio",
+      "sha256": "b19c8cf0b6a16de2b01025bdf6cfb87b39368fe3423ad51bebd80086bfd0a328",
+      "repeatedSha256": "b19c8cf0b6a16de2b01025bdf6cfb87b39368fe3423ad51bebd80086bfd0a328",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    },
+    {
+      "timeMs": 46500,
+      "phase": "studio",
+      "sha256": "197c58d248dfaf19932f0dc518972210b4ebbdfea18c01b14a1c8b423814ea3b",
+      "repeatedSha256": "197c58d248dfaf19932f0dc518972210b4ebbdfea18c01b14a1c8b423814ea3b",
+      "exactPixels": true,
+      "exactState": true,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "tolerance": {
+        "differentPixels": 8,
+        "maxChannelDelta": 1
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "timeMs": 0,
+      "state": {
+        "time": 0,
+        "phase": "register",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 0,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 3500,
+      "state": {
+        "time": 3500,
+        "phase": "register",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 0,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 6500,
+      "state": {
+        "time": 6500,
+        "phase": "register",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 0,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 8000,
+      "state": {
+        "time": 8000,
+        "phase": "photos",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 0,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 10500,
+      "state": {
+        "time": 10500,
+        "phase": "photos",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 1,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 13500,
+      "state": {
+        "time": 13500,
+        "phase": "photos",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 0,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 17000,
+      "state": {
+        "time": 17000,
+        "phase": "generating",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 33,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 20000,
+      "state": {
+        "time": 20000,
+        "phase": "generating",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 83,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 23000,
+      "state": {
+        "time": 23000,
+        "phase": "ready",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 27000,
+      "state": {
+        "time": 27000,
+        "phase": "studio",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": false,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 31000,
+      "state": {
+        "time": 31000,
+        "phase": "studio",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 34500,
+      "state": {
+        "time": 34500,
+        "phase": "studio",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "幫我搭一套適合約會的氣質套裝",
+        "chatThinking": false,
+        "chatSent": false,
+        "chatReply": false
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 37500,
+      "state": {
+        "time": 37500,
+        "phase": "studio",
+        "look": {
+          "top": "T01",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": true,
+        "chatReply": true
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 39500,
+      "state": {
+        "time": 39500,
+        "phase": "studio",
+        "look": {
+          "top": "T03",
+          "skirt": "S01",
+          "bag": "00"
+        },
+        "change": {
+          "from": {
+            "top": "T01",
+            "skirt": "S01",
+            "bag": "00"
+          },
+          "to": {
+            "top": "T03",
+            "skirt": "S01",
+            "bag": "00"
+          },
+          "kind": "top",
+          "progress": 0.5882352941176471
+        },
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": true,
+        "chatReply": true
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 41500,
+      "state": {
+        "time": 41500,
+        "phase": "studio",
+        "look": {
+          "top": "T03",
+          "skirt": "S03",
+          "bag": "B01"
+        },
+        "change": {
+          "from": {
+            "top": "T03",
+            "skirt": "S03",
+            "bag": "00"
+          },
+          "to": {
+            "top": "T03",
+            "skirt": "S03",
+            "bag": "B01"
+          },
+          "kind": "bag",
+          "progress": 0.35294117647058826
+        },
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": true,
+        "chatReply": true
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    },
+    {
+      "timeMs": 46500,
+      "state": {
+        "time": 46500,
+        "phase": "studio",
+        "look": {
+          "top": "T03",
+          "skirt": "S03",
+          "bag": "B01"
+        },
+        "change": null,
+        "photoCount": 3,
+        "generation": 100,
+        "chatOpen": true,
+        "chatInput": "",
+        "chatThinking": false,
+        "chatSent": true,
+        "chatReply": true
+      },
+      "layout": {
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080
+      }
+    }
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "assets": [],
+    "requests": [],
+    "blockedMutations": []
+  },
+  "files": {
+    "prefix": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience",
+    "video": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience.mp4",
+    "score": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience-score.wav",
+    "poster": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience-poster.png",
+    "contactSheet": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience-contact-sheet.png",
+    "report": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience-report.json",
+    "check": "C:\\Users\\linei\\Desktop\\coding\\kiki\\exports\\kiki-experience-check.json"
+  },
+  "mode": "export",
+  "verified": true,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "48.000000",
+        "nb_read_frames": "1440",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "48.000000",
+        "nb_read_frames": "2068"
+      }
+    ],
+    "format": {
+      "duration": "48.000000",
+      "size": "2392495"
+    }
+  },
+  "frameInput": {
+    "format": "JPEG",
+    "quality": 98,
+    "ffmpegCodec": "mjpeg",
+    "independentlySampledFrames": 1440
+  },
+  "videoEncoding": {
+    "codec": "libx264",
+    "preset": "veryfast",
+    "crf": 18,
+    "pixelFormat": "yuv420p"
+  },
+  "videoBytes": 2392495,
+  "music": "Original 90 BPM synthesized instrumental reused in three 16-second sections, with final fade-out; no third-party samples."
+}
