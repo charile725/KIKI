@@ -18,7 +18,7 @@ export default function AuthPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [mode, setMode] = useState<"register" | "login" | "reset" | "recovery">(
-    params.get("recovery") === "1" ? "recovery" : "register",
+    params.get("recovery") === "1" ? "recovery" : params.get("mode") === "register" ? "register" : "login",
   );
   const [name, setName] = useState(""),
     [email, setEmail] = useState(""),
@@ -34,7 +34,7 @@ export default function AuthPage() {
     !redirect.startsWith("//") &&
     !redirect.startsWith("/auth")
       ? redirect
-      : "/products";
+      : mode === "register" ? "/products" : "/model";
   useEffect(() => {
     if (
       session &&
@@ -152,14 +152,14 @@ export default function AuthPage() {
           {mode === "register"
             ? "建立你的風格帳號"
             : mode === "login"
-              ? "歡迎回到你的衣櫃"
+              ? "登入，建立你的專屬模特"
               : mode === "reset"
                 ? "找回你的帳號"
                 : "設定新密碼"}
         </h2>
         <p>{mode === "register"
           ? config?.instantSignup ? "Email 和密碼就能開始，註冊後直接登入。" : "填寫 Email 和密碼，輕鬆開始探索。"
-          : "登入後，繼續你的風格旅程。"}</p>
+          : "使用已設定的帳密登入，拍照或輸入身形，建立你的專屬模特。"}</p>
         {(mode === "login" || mode === "register") && (
           <div className="auth-tabs">
             <button

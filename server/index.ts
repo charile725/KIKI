@@ -12,6 +12,8 @@ import type { Avatar, Product, Profile, Tryon } from "../shared/types.js";
 import { recommendationSchema, registrationSchema, tryonSchema } from "../shared/validation.js";
 import { recommend } from "./recommend.js";
 import { getTryonAdapter } from "./tryon.js";
+import { generateModel, modelMode, modelSchema } from "./model.js";
+import { randomUUID } from "node:crypto";
 
 class HttpError extends Error {
   constructor(
@@ -136,6 +138,7 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
         return send(res, 200, {
           configured: configured(),
           instantSignup: instantSignup(),
+          modelMode: modelMode(),
           supabaseUrl: process.env.SUPABASE_URL || "",
           supabaseKey: configured() ? process.env.SUPABASE_PUBLISHABLE_KEY : "",
           recommendationMode:
@@ -188,6 +191,52 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
           .order("price");
         check(error);
         return send(res, 200, { products: data, source: "supabase" });
+      }
+      if (req.method === "POST" && pathname === "/api/models") {
+        const { db, user } = await authenticated(req);
+        rate(user.id);
+        const parsed = modelSchema.safeParse(await json(req));
+        if (!parsed.success) throw new HttpError(400, parsed.error.issues[0].message);
+        const { body, source_path, consent } = parsed.data;
+        if (source_path && (!source_path.startsWith(`${user.id}/photos/`) ||
+          !/^[a-zA-Z0-9-]+\/photos\/[a-zA-Z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(source_path)))
+          throw new HttpError(400, "請使用自己上傳的照片。");
+        if (modelMode() === "ai" && !consent) throw new HttpError(400, "請先同意將照片或身形資料傳送至 AI 服務。");
+        if (modelMode() === "ai" && !process.env.GEMINI_API_KEY?.trim())
+          throw new HttpError(503, "尚未設定模特生成服務，請設定後端 GEMINI_API_KEY。");
+        const lock = `model:${user.id}`;
+        if (active.has(lock)) throw new HttpError(409, "模特正在建立中，請稍候。");
+        active.add(lock);
+        let resultPath: string | null = null;
+        try {
+          let photo: Buffer | null = null;
+          if (source_path) {
+            const { data, error } = await db.storage.from("kiki-private").download(source_path);
+            check(error);
+            if (!data) throw new HttpError(400, "照片不存在，請重新上傳。");
+            photo = Buffer.from(await data.arrayBuffer());
+          }
+          const image = await generateModel(body, photo, consent);
+          resultPath = `${user.id}/results/${randomUUID()}-model-${modelMode()}.webp`;
+          const { error: uploadError } = await db.storage.from("kiki-private").upload(resultPath, image, { contentType: "image/webp" });
+          check(uploadError);
+          const { data: avatar, error: saveError } = await db.from("kiki_avatars").upsert({
+            user_id: user.id,
+            ...body,
+            shoulder: body.shoulder ?? null, chest: body.chest ?? null,
+            waist: body.waist ?? null, hip: body.hip ?? null,
+            front_path: resultPath, side_path: resultPath,
+          }, { onConflict: "user_id" }).select().single();
+          if (saveError) {
+            // Check whether the write committed before removing the new image.
+            const { data: current, error: readError } = await db.from("kiki_avatars").select("front_path").eq("user_id", user.id).maybeSingle();
+            if (!readError && current?.front_path !== resultPath) await db.storage.from("kiki-private").remove([resultPath]);
+            check(saveError);
+          }
+          return send(res, 201, { avatar, mode: modelMode() });
+        } finally {
+          active.delete(lock);
+        }
       }
       if (
         req.method !== "POST" ||

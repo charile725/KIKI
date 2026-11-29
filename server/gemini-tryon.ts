@@ -103,6 +103,21 @@ export class GeminiTryonAdapter implements TryonAdapter {
       `Saved size label: ${size}. This is a styling preview, not a calibrated size simulation. Do not alter the person's body or invent exact fit measurements from the label.`,
     ].join("\n");
 
+    return generateGeminiImage(prompt, [
+      { type: "image", mime_type: "image/jpeg", data: person.toString("base64") },
+      { type: "image", mime_type: "image/png", data: garment.toString("base64") },
+    ]);
+  }
+}
+
+export async function generateGeminiImage(
+  prompt: string,
+  images: Array<{ type: "image"; mime_type: string; data: string }> = [],
+): Promise<Buffer> {
+    const key = process.env.GEMINI_API_KEY?.trim();
+    if (!key) throw new Error("尚未設定模特生成服務，請設定後端 GEMINI_API_KEY。");
+    const model = process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-2.1";
+    if (!/^[a-z][a-z0-9.-]{1,100}$/.test(model)) throw new Error("Gemini 圖片模型名稱格式不正確。");
     let response: Response;
     try {
       response = await fetch(endpoint, {
@@ -118,8 +133,7 @@ export class GeminiTryonAdapter implements TryonAdapter {
           store: false,
           input: [
             { type: "text", text: prompt },
-            { type: "image", mime_type: "image/jpeg", data: person.toString("base64") },
-            { type: "image", mime_type: "image/png", data: garment.toString("base64") },
+            ...images,
           ],
           response_format: { type: "image", mime_type: "image/png", aspect_ratio: "9:16", image_size: "1K" },
         }),
@@ -162,5 +176,4 @@ export class GeminiTryonAdapter implements TryonAdapter {
     } catch {
       throw new Error("AI 回傳的試穿圖片無法讀取或比例不正確，請重試。");
     }
-  }
 }

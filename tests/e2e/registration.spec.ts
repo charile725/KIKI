@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("簡單註冊與登入：暱稱選填、不重複輸入密碼、不強制建立分身", async ({ page }, info) => {
-  await page.goto("/auth");
+  await page.goto("/auth?mode=register");
   await expect(page.getByLabel("你的暱稱（選填）")).not.toHaveAttribute("required");
   await expect(page.getByLabel("確認密碼")).toHaveCount(0);
   await expect(page.getByRole("checkbox")).toHaveCount(0);

@@ -197,6 +197,7 @@ function CameraModal({
         </span>
       </div>
       <button
+        type="button"
         className="btn btn-dark full"
         onClick={countdown}
         disabled={!ready || count !== null || busy}
@@ -303,6 +304,7 @@ export default function PhotoCapture({
       />
       <div className="photo-actions">
         <button
+          type="button"
           className="btn btn-outline"
           onClick={() => setCamera(true)}
           disabled={busy}
@@ -311,6 +313,7 @@ export default function PhotoCapture({
           拍攝
         </button>
         <button
+          type="button"
           className="btn btn-outline"
           onClick={() => input.current?.click()}
           disabled={busy}
@@ -321,6 +324,7 @@ export default function PhotoCapture({
       </div>
       {value && !confirmed && (
         <button
+          type="button"
           className="confirm-photo"
           onClick={() => onChange({ ...value, confirmed: true })}
         >

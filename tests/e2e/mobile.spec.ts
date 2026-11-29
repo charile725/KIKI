@@ -12,7 +12,7 @@ test("手機優先：窄螢幕、首屏入口、底部導覽與鍵盤避讓", as
     [430, 932],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/explore");
     const nav = page.getByRole("navigation", { name: "手機底部導覽" });
     await expect(nav).toBeVisible();
     await expect(nav.getByRole("link")).toHaveCount(5);

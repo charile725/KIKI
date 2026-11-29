@@ -35,6 +35,7 @@ import {
 } from "./components/UI";
 const AuthPage = lazy(() => import("./pages/Auth"));
 const AvatarPage = lazy(() => import("./pages/Avatar"));
+const ModelPage = lazy(() => import("./pages/Model"));
 const CatalogPage = lazy(() => import("./pages/Catalog"));
 const ProductPage = lazy(() =>
   import("./pages/Catalog").then((module) => ({ default: module.ProductPage })),
@@ -87,7 +88,7 @@ function Header() {
         <nav className={open ? "nav open" : "nav"} aria-label="主選單">
           <NavLink to="/products">探索商品</NavLink>
           <NavLink to="/try-on">虛擬試穿間</NavLink>
-          <NavLink to="/avatar">
+          <NavLink to="/model">
             AI 分身工作室 <span className="tiny-new">NEW</span>
           </NavLink>
           <NavLink to="/wardrobe">我的衣櫃</NavLink>
@@ -137,7 +138,7 @@ function Header() {
   );
 }
 function Home() {
-  const { products, catalogError, refreshCatalog, avatar, session } = useApp();
+  const { products, catalogError, refreshCatalog, avatar } = useApp();
   return (
     <>
       <section className="hero page">
@@ -158,7 +159,7 @@ function Home() {
           <div className="hero-ctas">
             <Link
               className="btn btn-dark"
-              to={session ? (avatar ? "/products" : "/avatar") : "/auth?redirect=%2Favatar"}
+              to="/model"
             >
               {avatar ? "探索我的風格" : "建立我的 AI 分身"}
               <ArrowUpRight size={19} />
@@ -169,7 +170,7 @@ function Home() {
             <Link className="text-link" to="/try-on">
               立即體驗虛擬換裝 <Sparkles size={17} />
             </Link>
-            <Link className="text-link" to="/experience">從註冊開始完整體驗</Link>
+            <Link className="text-link" to="/experience">觀看示範流程</Link>
           </div>
           <div className="hero-proof">
             <div className="mini-avatars">
@@ -348,7 +349,7 @@ export default function App() {
   const location = useLocation();
   useMobileKeyboard();
   const onboarding =
-    location.pathname === "/avatar" || location.pathname === "/auth";
+    location.pathname === "/avatar" || location.pathname === "/auth" || location.pathname === "/model";
   const fitting = location.pathname.startsWith("/fitting/");
   const experienceFilm = location.pathname === "/experience" && (new URLSearchParams(location.search).has("film") || new URLSearchParams(location.search).has("capture"));
   useEffect(() => {
@@ -389,8 +390,10 @@ export default function App() {
           }
         >
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Navigate to="/model" replace />} />
+            <Route path="/explore" element={<Home />} />
             <Route path="/auth" element={<AuthPage />} />
+            <Route path="/model" element={<RequireAuth><ModelPage /></RequireAuth>} />
             <Route path="/products" element={<CatalogPage />} />
             <Route path="/try-on" element={<TryOnPage />} />
             <Route path="/experience" element={<ExperiencePage />} />

@@ -9,7 +9,7 @@ test("註冊 → 分身 → 偏好 → 推薦 → 試穿 → 保存 → 重整 �
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/explore");
   await expect(
     page.getByRole("heading", { name: /先試穿，\s*再心動\s*。/ }),
   ).toBeVisible();
@@ -18,7 +18,7 @@ test("註冊 → 分身 → 偏好 → 推薦 → 試穿 → 保存 → 重整 �
     path: `artifacts/home-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByRole("link", { name: "建立我的 AI 分身" }).click();
+  await page.goto("/auth?mode=register&redirect=%2Favatar");
   await page.getByLabel("你的暱稱").fill("小綺");
   await page
     .getByLabel("電子郵件")
@@ -201,7 +201,7 @@ test("商品篩選與手機選單", async ({ page }, info) => {
 test("照片缺漏、格式、解析度與相機拒絕／倒數拍攝（測試畫面串流）", async ({
   page,
 }, info) => {
-  await page.goto("/auth?redirect=%2Favatar");
+  await page.goto("/auth?mode=register&redirect=%2Favatar");
   await page.getByLabel("你的暱稱").fill("相機測試");
   await page
     .getByLabel("電子郵件")

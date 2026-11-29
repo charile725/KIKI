@@ -86,7 +86,7 @@ export function Modal({
     >
       <div className="modal-head">
         <h2>{title}</h2>
-        <button className="icon-btn" onClick={onClose} aria-label="關閉視窗">
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="關閉視窗">
           <X />
         </button>
       </div>

@@ -39,7 +39,7 @@ test("真實 Supabase：瀏覽器註冊登入、資料保存、雙帳號 RLS 與
     const page = await browser.newPage();
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
-    await page.goto(origin + "/auth");
+    await page.goto(origin + "/auth?mode=register");
     assert.equal(await page.getByLabel("確認密碼").count(), 0);
     assert.equal(await page.getByRole("checkbox").count(), 0);
     await page.getByLabel("電子郵件").fill(emails[0]);

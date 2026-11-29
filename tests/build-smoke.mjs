@@ -43,6 +43,9 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(origin);
+  await page.waitForURL(/\/auth\?redirect=%2Fmodel/);
+  assert.equal(await page.getByRole("button", { name: "登入 KIKI" }).isDisabled(), true);
+  await page.goto(origin + "/explore");
   await page.getByRole("heading", { name: /先試穿/ }).waitFor();
   await page
     .getByText("本機預覽 · 尚未連接 Supabase", { exact: false })
@@ -77,11 +80,11 @@ try {
     .getByText("先連接你的 Supabase 測試專案", { exact: true })
     .waitFor();
   assert.equal(
-    await page.getByRole("button", { name: "註冊並開始探索" }).isDisabled(),
+    await page.getByRole("button", { name: "登入 KIKI" }).isDisabled(),
     true,
   );
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(origin);
+  await page.goto(origin + "/explore");
   const nav = page.getByRole("navigation", { name: "手機底部導覽" });
   await nav.waitFor();
   assert.equal(await nav.getByRole("link").count(), 5);

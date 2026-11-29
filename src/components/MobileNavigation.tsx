@@ -41,7 +41,7 @@ export default function MobileNavigation() {
     pathname === "/products" &&
     new URLSearchParams(search).get("agent") === "1";
   const items = [
-    { to: "/", label: "首頁", Icon: Home, active: pathname === "/" },
+    { to: "/explore", label: "首頁", Icon: Home, active: pathname === "/explore" },
     {
       to: "/products",
       label: "選品",

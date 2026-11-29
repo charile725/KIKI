@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-for (const path of ["/", "/products", "/products/cloud-blazer"]) {
+for (const path of ["/explore", "/products", "/products/cloud-blazer"]) {
   test(`商品 API 失敗時可顯示錯誤並重試：${path}`, async ({ page }) => {
     let broken = true;
     await page.route("**/api/products", async (route) => {
@@ -23,7 +23,7 @@ for (const path of ["/", "/products", "/products/cloud-blazer"]) {
     broken = false;
     await alert.getByRole("button", { name: "重試" }).click();
     await expect(alert).toHaveCount(0);
-    if (path === "/") {
+    if (path === "/explore") {
       await expect(page.locator(".home-products .product-card")).toHaveCount(4);
     } else if (path === "/products") {
       await expect(page.locator(".product-grid .product-card")).toHaveCount(8);

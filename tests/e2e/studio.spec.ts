@@ -5,7 +5,7 @@ test("KIKI 原生試穿間：換裝、無圖提示、深連結和穿搭清單", 
 }, testInfo) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/explore");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("link", { name: "立即體驗虛擬換裝", exact: true }).click();
   await expect(page).toHaveURL(/\/try-on$/);

@@ -79,6 +79,7 @@ export interface AppConfig {
   supabaseKey: string;
   configured: boolean;
   instantSignup?: boolean;
+  modelMode?: "demo" | "ai";
   recommendationMode: "demo" | "ai";
   tryonMode: "demo" | "ai";
 }

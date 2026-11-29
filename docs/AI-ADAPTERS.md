@@ -9,6 +9,7 @@
 | `GET /api/health` | 否 | `{ok,database:"supabase",configured}`，僅代表程序可回應，不是資料庫健康保證 |
 | `GET /api/config` | 否 | 前端所需公開 Supabase URL / publishable key、模式與設定狀態；不回傳秘密 key |
 | `GET /api/products` | 否 | `{products,source}`；有設定時只讀 Supabase，不會在 DB 出錯時悄悄換假資料 |
+| `POST /api/models` | 是 | `{body:{height,weight,shoulder?,chest?,waist?,hip?},source_path?,consent?}` → `{avatar,mode}`；照片路徑須屬於本人私人空間 |
 | `POST /api/recommend` | 是 | `{prompt}` → `{mode,message,recommendations:[{product_id,reason}]}` |
 | `POST /api/tryons` | 是 | `{request_id,product_id,size,color}` → 已儲存的 tryon row；重複 request_id 回傳同筆紀錄 |
 
@@ -17,6 +18,12 @@ POST 必須使用 `Content-Type: application/json`、Supabase 使用者 Bearer J
 試穿資料狀態 `processing → completed / failed`，完成後存入 Private Storage，結果 row 包含模式、商品、尺寸、顏色、avatar_id。前端有處理中、完成、失敗、重試、重開結果與保存穿搭。載入條為不定進度，不假裝回報供應商完成百分比。同步 API 若服務或程序中斷，processing 記錄可能留下，可在衣櫃發起新試穿；正式環境建議改為帶 worker、逾時回收、webhook 和冪等任務的工作佇列。
 
 其他個人資料 API 透過 Supabase SDK 的受 RLS 保護 PostgREST / Storage API；沒有自行建立可公開讀取照片的路由。
+
+## 模特建立
+
+登入後預設開啟 `/model`，可拍照／上傳一張正面全身照，或只輸入身形。`MODEL_MODE=demo` 會整理照片為直式預覽，沒有照片時以 Sharp 繪製身形示意圖，介面明確標示非 AI 生成。`MODEL_MODE=ai` 使用現有 Gemini 圖片生成契約與後端 `GEMINI_API_KEY`、`GEMINI_IMAGE_MODEL`；每次提交須明確同意將本次照片或數據送往供應商。沒有照片時只生成匿名成年模特，不宣稱重建使用者長相。
+
+結果保存於 `<user-id>/results/<uuid>-model-<mode>.webp`，成功後才更新 `kiki_avatars`；單張模特使用同一張圖片作為 `front_path`、`side_path`，不宣稱提供另一個拍攝角度。重新登入會讀取已保存結果，原有試穿、衣櫃與私人資料刪除沿用現有流程。供應商失敗或缺少金鑰不會回傳成功或降級為示範圖；先前的模特仍然保留。
 
 ## 推薦 HTTP Adapter
 

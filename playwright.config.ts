@@ -51,6 +51,7 @@ export default defineConfig({
         APP_ORIGIN: "http://127.0.0.1:4179",
         RECOMMENDATION_MODE: "demo",
         TRYON_MODE: "demo",
+        MODEL_MODE: "demo",
       },
     },
   ],
