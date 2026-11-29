@@ -2,9 +2,17 @@
 
 預設流程：開啟網站 → 使用既有帳密登入 → 拍照、上傳照片或手動輸入身形 → 查看並保存模特 → 挑衣試穿。
 
+商品尺碼分析依所選尺寸表即時重算版型、肩寬、合身度、袖長與衣長。身形實填值優先，缺項使用 ANSUR II 公開量測資料中相近身高／體重族群補足；來源、樣本數、單位換算及估算規則可在「查看說明」讀取。估算資料只含六個匿名量測值，來源與檔案雜湊見 `data/anthropometry/provenance.json`，重建命令為 `node scripts/build-anthropometry.mjs`。八款商品肩寬及袖長為本站示範款設計規格，不宣稱實測庫存商品；升級時保留原本價格、庫存與胸圍／衣長。
+
+八張寫實正面平拍商品圖共用 `public/products/*.webp`，圖像為內建 imagegen 產生的寫實示意圖，沒有使用專案 OpenAI API 金鑰。提示與資產路徑記錄於 `data/product-photo-prompts.json`。只修改尺碼、偏好或保存身形量測不會觸發付費出圖。
+
 執行 `npm.cmd run demo:setup` 建立並驗證體驗帳號。預設信箱為 `demo@kiki.studio`、密碼為 `KikiDemo2026!`，可透過後端 `DEMO_EMAIL` / `DEMO_PASSWORD` 調整；再次執行不會覆寫既有密碼。登入頁預設為會員登入，仍可切換註冊。
 
-`/model` 是登入後的預設頁面；原首頁移至 `/explore`，原本的進階分身流程仍在 `/avatar`。`MODEL_MODE=demo` 只會整理上傳照片或繪製身形示意圖；啟用 AI 模特生成需設定 `MODEL_MODE=ai`、`GEMINI_API_KEY` 與可用的 `GEMINI_IMAGE_MODEL`。AI 模式會在提交前要求同意傳送本次照片或身形，失敗時可重試，且保留原本模特。生成結果透過登入者的 JWT 儲存至私人空間，重新登入後仍可查看。
+`/model` 是登入後的預設頁面；原首頁移至 `/explore`，進階分身流程仍在 `/avatar`。`MODEL_MODE=demo` 只整理照片或繪製身形示意圖。使用 OpenAI 出圖設定 `MODEL_MODE=ai`、`MODEL_PROVIDER=openai`、`TRYON_MODE=ai`、`AI_TRYON_PROVIDER=openai` 與後端 `OPENAI_API_KEY`。預設圖片模型 `gpt-image-2.6-sunburst`、品質 `high`、1024×1536，每次僅出一張，再完整置入直式畫框，保留人物頭腳。金鑰不得使用 `VITE_` 前綴。
+
+新環境執行 `npm.cmd run db:setup`；既有環境執行 `npm.cmd run db:upgrade`，新增受 RLS 保護的生成紀錄與原照參照，不改寫既有會員資料。模特與試穿都需在確認視窗明確送出；開啟商品頁、選色、改尺寸、重整、查詢進度都不會啟動圖片 API。相同帳號、原圖與設定共用已保存結果，資料庫唯一索引處理多分頁與多個伺服器的重複請求。已明確拒絕的請求可由使用者重新確認後重試；網路中斷或狀態不明時暫停重送，由管理員確認紀錄，不自動重試付費生成。
+
+生成紀錄由後端管理金鑰維護，使用者只能讀取自己的紀錄；照片、模特與衣櫃仍使用登入者 JWT 與私人 Storage。`GET /api/generations` 只查狀態，重新登入仍可查看已保存模特。這次依使用者要求未執行出圖或流程測試；建置只進行型別檢查與編譯，不呼叫 AI。
 
 繁體中文服飾購物 Demo。React + TypeScript + Vite、Node.js API、**Supabase Auth / PostgreSQL / Private Storage**。已接上指定的 Supabase 專案並建立資料表、私人 Storage 與八件示範商品；支援 Vercel 部署。
 

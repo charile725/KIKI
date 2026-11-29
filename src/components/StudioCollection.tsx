@@ -11,7 +11,7 @@ export default function StudioCollection() {
         <h2>把喜歡的風格，搭在一起。</h2>
         <p>9 件展示單品 · 18 套預覽 · 示範模特兒換裝</p>
         <Link className="text-link" to="/try-on">
-          進入虛擬試穿間 <ArrowUpRight size={14} />
+          觀看免費示範穿搭 <ArrowUpRight size={14} />
         </Link>
       </div>
       <div className="studio-collection-looks">

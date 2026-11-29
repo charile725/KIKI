@@ -21,6 +21,7 @@
     "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "db:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.supabase-admin scripts/setup-supabase.mjs",
     "demo:setup": "node --env-file-if-exists=.env scripts/setup-demo-account.mjs",
+    "db:upgrade": "node --env-file-if-exists=.env --env-file-if-exists=.env.supabase-admin scripts/upgrade-generation-storage.mjs",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "test:build": "node tests/build-smoke.mjs",

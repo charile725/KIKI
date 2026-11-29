@@ -1,5 +1,21 @@
 # 驗證紀錄與驗收邊界
 
+## 2026-11-30：尺碼重估與寫實商品圖
+
+補齊八款示範商品的 24 組尺碼肩寬、袖長及版型規格，保留原有胸圍、衣長、價格與庫存。五項版型分析以目前偏好為基準，使用同頁所選尺碼；肩寬使用窄／寬、袖長與衣長使用短／長描述。實填量測優先，缺項以 ANSUR II 的 6,068 筆匿名量測中相近身高、體重族群加權估算，所有來源與規則在查看說明中顯示。圓點連續反映差值、分數限制為五段，避免極端尺碼差被同分完全隱藏。缺貨尺碼可比較，仍阻擋無庫存的付費試穿。
+
+八張正面平拍 WebP 為內建 imagegen 建立的寫實商品示意，已檢視同一張聯絡表確認顏色、剪裁、紋理與一致背景。模特建立提示改為自然站姿，試穿仍保留人物特徵。來源、提示、匿名統計與新資料庫遷移均保留在工作區。依先前要求只進行編譯與靜態檢視，未執行付費模特／試穿生成，也未跑人員驗收流程；網站 OpenAI API 額度未用於這次素材製作。
+
+正式部署 `dpl_3C6Zy7QqkbCXRro3x2cXuJ1fWycC` 已為 READY，網址仍為 https://ai-sale-alpha.vercel.app 。同步後以唯讀商品 API 確認八件商品共 24 組尺碼均有肩寬、袖長，並確認八個 WebP 皆回傳 HTTP 200。同步期間的合併別名錯誤曾造成尺碼重複列，已以明確欄位別名修正並去除重複，保留原胸圍、衣長、價格與庫存；遷移可重複執行。
+
+## 2026-11-29：Vercel 正式部署與 OpenAI 設定
+
+已將本機連結至 `lineismylife-5341s-projects/ai-sale`，並部署本次程式至 https://ai-sale-alpha.vercel.app 。部署 ID：`dpl_Gi1kprNPmQ27aFRvhYLcfZuUsF1R`，狀態 READY。
+
+Production 與 Preview 均已設定 Supabase URL、publishable key、後端 secret key、OpenAI key、模特及試穿 AI 模式。兩個後端秘密使用 Vercel Secret 儲存，沒有寫入程式碼或部署檔案。圖片模型設定為 `gpt-image-2.6-sunburst`、品質 `high`，推薦仍採規則配對以避免額外語言模型費用。正式 `APP_ORIGIN` 為 https://ai-sale-alpha.vercel.app ，Vercel 提供的本次部署及分支網址可作為該部署的來源。
+
+Vercel 完成型別檢查及正式建置；僅讀取正式首頁、商品深連結、`/api/health` 與 `/api/config`，皆回傳 HTTP 200，公開設定顯示 Supabase 已連接、模特與試穿為 AI 模式。依使用者要求未執行登入／出圖流程測試，付費圖片 API 呼叫次數為零；實際生成效果留待人員驗收。
+
 ## 2026-11-15：Supabase 接線與簡化註冊
 
 已在使用者指定的 Supabase 專案建立六張網站資料表、owner RLS、註冊 profile trigger、私人 `kiki-private` bucket 與八件示範商品。資料庫連線使用 Supabase Root 2021 CA 驗證 TLS；公開憑證位於 `supabase/prod-supabase.cer`，SHA-256 指紋為 `80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA`。

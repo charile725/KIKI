@@ -198,7 +198,7 @@ function StyleAgent() {
   );
 }
 export default function CatalogPage() {
-  const { products, catalogError, catalogSource, refreshCatalog } = useApp();
+  const { products, catalogError, catalogSource, refreshCatalog, avatar } = useApp();
   const [params] = useSearchParams();
   const agent = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState("全部"),
@@ -255,7 +255,7 @@ export default function CatalogPage() {
       <div ref={agent} className="agent-anchor" hidden={!showAgent}>
         <StyleAgent />
       </div>
-      <StudioCollection />
+      {!avatar && <StudioCollection />}
       <div className="catalog-toolbar">
         <div className="category-tabs" aria-label="商品分類">
           {["全部", ...new Set(products.map((p) => p.category))].map((c) => (
@@ -400,7 +400,7 @@ export function ProductPage() {
         <div className="detail-visual">
           <span>THE KIKI EVERYDAY EDIT</span>
           <img src={product.image} alt={product.name} />
-          <small>{product.color} · 商品圖片為示意素材，其他色以色票為準</small>
+          <small>{product.color} · 寫實商品示意圖，其他色以色票為準</small>
         </div>
         <section className="detail-copy">
           <div className="eyebrow">{product.subtitle}</div>
@@ -436,8 +436,8 @@ export function ProductPage() {
               {product.sizes.map((s) => (
                 <button
                   key={s.label}
-                  disabled={!s.stock}
                   className={selectedSize === s.label ? "selected" : ""}
+                  aria-pressed={selectedSize === s.label}
                   onClick={() => setSize(s.label)}
                 >
                   {s.label}
@@ -499,15 +499,19 @@ export function ProductPage() {
                   <tr>
                     <th>尺寸</th>
                     <th>胸圍 cm</th>
+                    <th>肩寬 cm</th>
+                    <th>袖長 cm</th>
                     <th>衣長 cm</th>
                     <th>示範庫存</th>
                   </tr>
                 </thead>
                 <tbody>
                   {product.sizes.map((s) => (
-                    <tr key={s.label}>
+                    <tr key={s.label} className={s.label === selectedSize ? "is-selected-size" : ""} aria-current={s.label === selectedSize ? "true" : undefined}>
                       <th>{s.label}</th>
                       <td>{s.chest}</td>
+                      <td>{s.shoulder ?? "—"}</td>
+                      <td>{s.sleeve ?? "—"}</td>
                       <td>{s.length}</td>
                       <td>{s.stock > 0 ? `${s.stock} 件` : "缺貨"}</td>
                     </tr>
@@ -515,7 +519,7 @@ export function ProductPage() {
                 </tbody>
               </table>
             </div>
-            <p>數值為服裝尺寸，非人體尺寸。請依實際穿著需求與商品資訊評估。</p>
+            <p>本站示範款設計規格，單位 cm；肩寬為兩肩線間直量、袖長由肩線量至袖口、衣長由肩頸點量至下擺。胸圍為整圈。數值為服裝尺寸，非人體量測；缺貨尺碼仍可點選比較。</p>
           </details>
         </section>
       </div>

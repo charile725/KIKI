@@ -1,0 +1,45 @@
+{
+  "mode": "built-in image_gen; no project API key used",
+  "prompts": [
+    {
+      "id": "cloud-blazer",
+      "prompt": "Use case: product-mockup. Create ONE photorealistic minimalist clothing ecommerce product photograph, portrait 4:5 composition. Garment: an oatmeal grey (#a49e92) relaxed dropped-shoulder single-breasted blazer, softly tailored longline cut, notched lapels, two dark neutral buttons, two welt flap pockets, long sleeves. Polyester-viscose suiting fabric with visible fine woven texture and soft weight, subtle realistic folds at the underarms, natural drape, clean collar and cuff stitching. Laid perfectly front-facing on a warm off-white light studio surface, empty sleeves spread slightly downward, garment entirely visible centered with generous margins. Gentle diffuse daylight from upper left and delicate contact shadows, no dramatic contrast. Real catalog photography with fine tangible textile detail, accurate restrained color. No human, no mannequin, no hands, no hanger, no text, no branding, no accessories, no illustration, no 3D render. A single garment only. Save this as the KIKI cloud-blazer product image.",
+      "asset": "public/products/cloud-blazer.webp"
+    },
+    {
+      "id": "essential-tee",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A cream ivory (#e9e4d6) heavyweight 100% cotton crew-neck T-shirt, relaxed slightly dropped shoulders, short sleeves, straight hem. Dense cotton jersey grain, substantial ribbed round neck band, precise twin-needle stitching at hem and sleeve cuffs, gentle real creases.",
+      "asset": "public/products/essential-tee.webp"
+    },
+    {
+      "id": "sage-shirt",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A muted sage green (#9da68d) oversized cotton-linen button-front shirt, spread pointed collar, one chest patch pocket, dropped shoulders, long sleeves with button cuffs, softly curved long hem. Visible fine linen slubs and breathable light woven texture, pearlescent matching buttons, natural linen creases.",
+      "asset": "public/products/sage-shirt.webp"
+    },
+    {
+      "id": "knit-cardigan",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A cocoa brown (#89705c) regular-fit fine-knit cotton-viscose cardigan, V neckline with narrow ribbed placket, matching brown buttons, long sleeves, ribbed cuffs and straight ribbed hem. Fine closely knitted loops clearly visible, soft medium-light drape, not chunky cable knit.",
+      "asset": "public/products/knit-cardigan.webp"
+    },
+    {
+      "id": "midnight-jacket",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A midnight charcoal black with subtle green cast (#343b39) lightweight cropped technical nylon jacket, relaxed cut, full-length dark front zipper, clean short stand collar, two large practical patch pockets with flaps, long sleeves with elastic cuffs, straight short hem. Crisp fine nylon weave with subtle matte sheen and thin realistic crinkles, clearly differentiated seams. Not a blazer.",
+      "asset": "public/products/midnight-jacket.webp"
+    },
+    {
+      "id": "stripe-knit",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A sea-salt off-white (#ded9cb) relaxed cotton-knit pullover with evenly spaced thin dark charcoal horizontal stripes across torso and long sleeves. Round ribbed crew neck, slightly dropped shoulders, plain matching ribbed cuffs and straight ribbed hem, fine knit texture with soft comfortable medium-weight drape. Stripes follow the fabric folds, not a printed graphic.",
+      "asset": "public/products/stripe-knit.webp"
+    },
+    {
+      "id": "sculpt-top",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A muted stone grey (#8b8b83) fitted cotton-elastane fine-rib long-sleeve top, narrow shoulders, simple small round crew neckline, slim sleeves, neat straight hem. Closely spaced fine vertical ribs, soft stretchy thin jersey, realistic subtle fabric folds, close-cut silhouette, tidy neckline and cuff seams.",
+      "asset": "public/products/sculpt-top.webp"
+    },
+    {
+      "id": "weekend-hoodie",
+      "prompt": "Use case: product-mockup. ONE photorealistic minimalist ecommerce clothing product photograph, portrait 4:5. Front-facing garment laid flat on a warm off-white light studio surface, full garment centered with generous margins, sleeves spread slightly down. Soft diffuse daylight from upper left, subtle contact shadows. Show tangible textile fibers, fabric thickness, natural small folds, collar and cuff construction and neat stitching. Restrained true color, natural fabric drape. No human, no mannequin, no hands, no hanger, no text, no logos, no accessories. No illustration, vector or 3D render. Single garment only. A dusty mist blue (#9caeb4) oversized cotton-blend pullover hoodie, substantial double-layer hood with matching drawstrings, dropped shoulders, long roomy sleeves, large kangaroo pocket, thick ribbed cuffs and straight ribbed hem. Soft airy medium-heavy sweatshirt cotton with very fine knit grain, dense rib details and natural plush folds, no zipper.",
+      "asset": "public/products/weekend-hoodie.webp"
+    }
+  ]
+}

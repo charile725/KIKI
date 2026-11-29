@@ -48,7 +48,15 @@
 }
 .fit-analysis-axis > span { position: relative; width: 0; white-space: nowrap; font-size: 11px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .fit-analysis-axis b { font-size: 12px; font-weight: 500; }
-.fit-analysis-row { display: grid; grid-template-columns: var(--fit-label-width) minmax(0, 1fr); align-items: center; min-height: 52px; }
+.fit-analysis-row { display: grid; grid-template-columns: var(--fit-label-width) minmax(0, 1fr) 48px; align-items: center; min-height: 60px; }
+.fit-analysis-label small { display: block; margin-top: 3px; color: #7b786b; font-size: 9px; font-weight: 400; }
+.fit-analysis-verdict { font-size: 11px; text-align: right; color: #536046; }
+.fit-analysis-source-note { margin-top: 8px; font-size: 11px; color: #74796f; }
+.fit-analysis-axis { margin-right: 48px; }
+.fit-analysis-legend { margin-right: 48px; }
+.fit-analysis-marker { transition: left .25s ease; }
+.fit-analysis-help ul { margin: 10px 0 0; padding-left: 18px; font-size: 11px; line-height: 1.8; }
+.fit-analysis-help a { text-decoration: underline; text-underline-offset: 2px; }
 .fit-analysis-label { font-size: 13px; font-weight: 600; }
 .fit-analysis-track { position: relative; height: 2px; margin-inline: 16px; background: #e4e4e8; }
 .fit-analysis-track > i { position: absolute; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #c8c9cb; transform: translate(-50%, -50%); }
@@ -99,3 +107,7 @@
   .fit-analysis-shirt { display: none; }
   .fit-analysis-axis > span { font-size: 10px; }
 }
+.fit-analysis-legend { margin-right: 48px; }
+.size-table tr.is-selected-size { background: #eef2e5; font-weight: 600; }
+.fit-analysis-details a + a { margin-left: 16px; }
+@media (prefers-reduced-motion: reduce) { .fit-analysis-marker { transition: none; } }

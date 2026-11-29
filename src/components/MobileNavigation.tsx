@@ -55,10 +55,10 @@ export default function MobileNavigation() {
       active: agent,
     },
     {
-      to: "/try-on",
-      label: "試穿間",
+      to: "/model",
+      label: "我的模特",
       Icon: ScanLine,
-      active: pathname === "/try-on" || pathname.startsWith("/avatar") || pathname.startsWith("/fitting"),
+      active: pathname === "/model" || pathname.startsWith("/avatar") || pathname.startsWith("/fitting"),
     },
     {
       to: "/wardrobe",

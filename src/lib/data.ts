@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Avatar, Body, Fit, Profile } from "../../shared/types";
+import { api } from "./api";
 export const bucket = "kiki-private";
 export function ensure(error: { message: string } | null) {
   if (error) throw new Error(error.message);
@@ -45,6 +46,8 @@ export async function saveAvatar(
           chest: body.chest ?? null,
           waist: body.waist ?? null,
           hip: body.hip ?? null,
+          arm: body.arm ?? null,
+          torso: body.torso ?? null,
           front_path: paths.front,
           side_path: paths.side,
         },
@@ -112,6 +115,7 @@ export async function deletePrivateData(db: SupabaseClient, userId: string) {
     .update({ personalize: false, external_ai_consent: false })
     .eq("user_id", userId);
   ensure(pe);
+  await api("/api/generations/cleanup", { db, body: {} });
 }
 export async function updateProfile(
   db: SupabaseClient,

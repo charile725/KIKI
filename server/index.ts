@@ -12,8 +12,11 @@ import type { Avatar, Product, Profile, Tryon } from "../shared/types.js";
 import { recommendationSchema, registrationSchema, tryonSchema } from "../shared/validation.js";
 import { recommend } from "./recommend.js";
 import { getTryonAdapter } from "./tryon.js";
-import { generateModel, modelMode, modelSchema } from "./model.js";
+import { generateModel, modelMode, modelSchema, modelSettings, requireModelService } from "./model.js";
 import { randomUUID } from "node:crypto";
+import { ServiceError } from "./service-error.js";
+import { fingerprint, imageHash, runGeneration, readGeneration, findGeneration, clearGenerationHistory } from "./generation-jobs.js";
+import { garmentImage, openAIImageSettings } from "./openai-image.js";
 
 class HttpError extends Error {
   constructor(
@@ -127,12 +130,12 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     const pathname = new URL(req.url || "/", "http://localhost").pathname;
     if (pathname.startsWith("/api/")) {
-      if (
-        req.method === "POST" &&
-        req.headers.origin &&
-        req.headers.origin !==
-          (process.env.APP_ORIGIN || "http://127.0.0.1:5173")
-      )
+      const allowedOrigins = new Set([process.env.APP_ORIGIN || "http://127.0.0.1:5173"]);
+      if (process.env.VERCEL === "1") {
+        for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL])
+          if (host) allowedOrigins.add(`https://${host}`);
+      }
+      if (req.method === "POST" && req.headers.origin && !allowedOrigins.has(req.headers.origin))
         throw new HttpError(403, "請從網站內發起操作。");
       if (req.method === "GET" && pathname === "/api/config")
         return send(res, 200, {
@@ -151,6 +154,30 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
           database: "supabase",
           configured: configured(),
         });
+      if (req.method === "GET" && pathname === "/api/generations") {
+        const { user } = await authenticated(req);
+        const params = new URL(req.url || "/", "http://localhost").searchParams;
+        const id = params.get("id");
+        const requestId = params.get("request_id");
+        const kind = params.get("kind");
+        if (!(id || requestId)?.match(/^[a-f0-9-]{36}$/i) || (!id && kind !== "model" && kind !== "tryon"))
+          throw new HttpError(400, "無效的生成紀錄。");
+        const job = id ? await readGeneration(user.id, id) : await findGeneration(user.id, kind as "model" | "tryon", requestId!);
+        return send(res, 200, job ? { id: job.id, status: job.status, result: job.result, error: job.error, safe_to_retry: job.safe_to_retry } : { status: "not_found" });
+      }
+      if (req.method === "POST" && pathname === "/api/generations/cleanup") {
+        const { db, user } = await authenticated(req);
+        const payload = await json(req) as { tryon_id?: unknown };
+        const tryonId = payload?.tryon_id;
+        if (tryonId !== undefined && (typeof tryonId !== "string" || !/^[a-f0-9-]{36}$/i.test(tryonId))) throw new HttpError(400, "無效的試穿紀錄。");
+        const current = tryonId
+          ? await db.from("kiki_tryons").select("id").eq("user_id", user.id).eq("id", tryonId).maybeSingle()
+          : await db.from("kiki_avatars").select("id").eq("user_id", user.id).maybeSingle();
+        check(current.error);
+        if (current.data) throw new HttpError(409, "請先刪除對應的私人圖片與資料。");
+        await clearGenerationHistory(user.id, tryonId as string | undefined);
+        return send(res, 200, { deleted: true });
+      }
       if (req.method === "POST" && pathname === "/api/auth/register") {
         if (!instantSignup())
           throw new HttpError(503, "快速註冊尚未設定，請稍後重試。");
@@ -197,15 +224,14 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
         rate(user.id);
         const parsed = modelSchema.safeParse(await json(req));
         if (!parsed.success) throw new HttpError(400, parsed.error.issues[0].message);
-        const { body, source_path, consent } = parsed.data;
+        const { body, source_path, consent, confirmed, description } = parsed.data;
         if (source_path && (!source_path.startsWith(`${user.id}/photos/`) ||
           !/^[a-zA-Z0-9-]+\/photos\/[a-zA-Z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(source_path)))
           throw new HttpError(400, "請使用自己上傳的照片。");
         if (modelMode() === "ai" && !consent) throw new HttpError(400, "請先同意將照片或身形資料傳送至 AI 服務。");
-        if (modelMode() === "ai" && !process.env.GEMINI_API_KEY?.trim())
-          throw new HttpError(503, "尚未設定模特生成服務，請設定後端 GEMINI_API_KEY。");
+        if (modelMode() === "ai" && !confirmed) throw new HttpError(400, "請先確認本次生成內容，再送出一張圖片。");
+        requireModelService();
         const lock = `model:${user.id}`;
-        if (active.has(lock)) throw new HttpError(409, "模特正在建立中，請稍候。");
         active.add(lock);
         let resultPath: string | null = null;
         try {
@@ -216,24 +242,34 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
             if (!data) throw new HttpError(400, "照片不存在，請重新上傳。");
             photo = Buffer.from(await data.arrayBuffer());
           }
-          const image = await generateModel(body, photo, consent);
-          resultPath = `${user.id}/results/${randomUUID()}-model-${modelMode()}.webp`;
-          const { error: uploadError } = await db.storage.from("kiki-private").upload(resultPath, image, { contentType: "image/webp" });
-          check(uploadError);
-          const { data: avatar, error: saveError } = await db.from("kiki_avatars").upsert({
-            user_id: user.id,
-            ...body,
-            shoulder: body.shoulder ?? null, chest: body.chest ?? null,
-            waist: body.waist ?? null, hip: body.hip ?? null,
-            front_path: resultPath, side_path: resultPath,
-          }, { onConflict: "user_id" }).select().single();
-          if (saveError) {
-            // Check whether the write committed before removing the new image.
-            const { data: current, error: readError } = await db.from("kiki_avatars").select("front_path").eq("user_id", user.id).maybeSingle();
-            if (!readError && current?.front_path !== resultPath) await db.storage.from("kiki-private").remove([resultPath]);
-            check(saveError);
+          const saveModel = async (path: string) => {
+            const { data, error } = await db.from("kiki_avatars").upsert({
+              user_id: user.id, ...body,
+              shoulder: body.shoulder ?? null, chest: body.chest ?? null,
+              waist: body.waist ?? null, hip: body.hip ?? null,
+              arm: body.arm ?? null, torso: body.torso ?? null,
+              front_path: path, side_path: path, source_path: source_path || null,
+            }, { onConflict: "user_id" }).select().single();
+            check(error);
+            return data as Avatar;
+          };
+          const create = async (id: string) => {
+            const image = await generateModel(body, photo, consent, description);
+            resultPath = `${user.id}/results/${id}-model-${modelMode()}.webp`;
+            const { error } = await db.storage.from("kiki-private").upload(resultPath, image, { contentType: "image/webp", upsert: false });
+            check(error);
+            return { avatar: await saveModel(resultPath), mode: modelMode() };
+          };
+          if (modelMode() !== "ai") return send(res, 201, await create(randomUUID()));
+          const hash = fingerprint({ version: 3, body, description, photo: photo ? imageHash(photo) : null, settings: modelSettings() });
+          const outcome = await runGeneration(user.id, "model", hash, parsed.data.request_id || randomUUID(), create);
+          if (outcome.value.reused && outcome.value.avatar) {
+            const cached = outcome.value.avatar as Avatar;
+            const { data: image, error } = await db.storage.from("kiki-private").download(cached.front_path);
+            if (error || !image) throw new ServiceError(409, "原生成圖片已被刪除，請聯絡管理員清理這筆紀錄。");
+            outcome.value.avatar = await saveModel(cached.front_path);
           }
-          return send(res, 201, { avatar, mode: modelMode() });
+          return send(res, outcome.status, outcome.value);
         } finally {
           active.delete(lock);
         }
@@ -299,6 +335,28 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
         !(product as Product).colors.some((c) => c.name === color)
       )
         throw new HttpError(400, "選擇的尺寸缺貨或顏色不存在。");
+      if (process.env.TRYON_MODE === "ai") {
+        if (!parsed.data.confirmed) throw new HttpError(400, "請先確認尺寸、顏色，再生成一張試穿圖。");
+        if (!parsed.data.consent && !profile.external_ai_consent) throw new HttpError(400, "請先同意將本次照片傳送至 AI 服務。");
+        const { data: photo, error } = await db.storage.from("kiki-private").download(avatar.front_path);
+        check(error);
+        if (!photo) throw new HttpError(400, "找不到分身照片，請重新建立模特。");
+        const person = Buffer.from(await photo.arrayBuffer());
+        const garment = await garmentImage(product.image);
+        const provider = process.env.AI_TRYON_PROVIDER || "http";
+        const settings = provider === "openai" ? openAIImageSettings() : { model: process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-2.1" };
+        const hash = fingerprint({ version: 2, avatar_id: avatar.id, photo: imageHash(person), garment: imageHash(garment), product_id, size, color, provider, settings });
+        const outcome = await runGeneration(user.id, "tryon", hash, request_id, async (generationId) => {
+          const path = `${user.id}/results/${generationId}-tryon.webp`;
+          const image = await getTryonAdapter().generate({ photo: person, product, size, color, profile: { ...profile, external_ai_consent: true } });
+          const uploaded = await db.storage.from("kiki-private").upload(path, image, { contentType: "image/webp", upsert: false });
+          check(uploaded.error);
+          const saved = await db.from("kiki_tryons").insert({ id: generationId, user_id: user.id, avatar_id: avatar.id, product_id, size, color, mode: "ai", status: "completed", result_path: path }).select().single();
+          check(saved.error);
+          return saved.data as Record<string, unknown>;
+        });
+        return send(res, outcome.status, outcome.value);
+      }
       const { data: existing, error: ee } = await db
         .from("kiki_tryons")
         .select("*")
@@ -418,9 +476,9 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
       res.end();
       return;
     }
-    send(res, error instanceof HttpError ? error.status : 500, {
+    send(res, error instanceof HttpError || error instanceof ServiceError ? error.status : 500, {
       error:
-        error instanceof HttpError
+        error instanceof HttpError || error instanceof ServiceError
           ? error.message
           : "服務暫時無法完成操作，請稍後重試或確認 AI 設定。",
     });

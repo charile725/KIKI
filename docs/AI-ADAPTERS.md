@@ -1,6 +1,6 @@
 # API 與正式 AI 串接
 
-目前正式 AI 沒有設定、沒有發送真實照片至供應商；預設為 Demo。外部服務失敗會顯示失敗，不會偷偷改成 Demo。
+支援 OpenAI 與 Gemini 圖片服務，使用 `.env` 選擇。外部服務失敗會顯示錯誤，不會降為示範圖或自動重試付費請求。開發與建置不呼叫圖片服務。
 
 ## 網站 API
 
@@ -10,18 +10,23 @@
 | `GET /api/config` | 否 | 前端所需公開 Supabase URL / publishable key、模式與設定狀態；不回傳秘密 key |
 | `GET /api/products` | 否 | `{products,source}`；有設定時只讀 Supabase，不會在 DB 出錯時悄悄換假資料 |
 | `POST /api/models` | 是 | `{body:{height,weight,shoulder?,chest?,waist?,hip?},source_path?,consent?}` → `{avatar,mode}`；照片路徑須屬於本人私人空間 |
+| `GET /api/generations` | 是 | 依 `id` 或 `kind`＋`request_id` 讀取本人生成進度；沒有圖片生成呼叫 |
 | `POST /api/recommend` | 是 | `{prompt}` → `{mode,message,recommendations:[{product_id,reason}]}` |
 | `POST /api/tryons` | 是 | `{request_id,product_id,size,color}` → 已儲存的 tryon row；重複 request_id 回傳同筆紀錄 |
 
-POST 必須使用 `Content-Type: application/json`、Supabase 使用者 Bearer JWT，且通過 Origin 檢查。後端以 `auth.getUser(token)` 驗證，使用相同 JWT 建立受 RLS 保護的 client。登入者每分鐘最多 20 次 AI 請求，一人同時最多一張試穿（本機單程序限制）。商品、尺寸、庫存與顏色由後端重新查資料庫驗證，不信任前端傳入名稱／價格。
+POST 必須使用 `Content-Type: application/json`、Supabase 使用者 Bearer JWT，且通過 Origin 檢查。後端以 `auth.getUser(token)` 驗證，使用相同 JWT 建立受 RLS 保護的 client。登入者每分鐘最多 20 次 AI 請求，資料庫唯一索引限制一人同時只處理一張付費圖片。商品、尺寸、庫存與顏色由後端重新查資料庫驗證，不信任前端傳入名稱／價格。
 
-試穿資料狀態 `processing → completed / failed`，完成後存入 Private Storage，結果 row 包含模式、商品、尺寸、顏色、avatar_id。前端有處理中、完成、失敗、重試、重開結果與保存穿搭。載入條為不定進度，不假裝回報供應商完成百分比。同步 API 若服務或程序中斷，processing 記錄可能留下，可在衣櫃發起新試穿；正式環境建議改為帶 worker、逾時回收、webhook 和冪等任務的工作佇列。
+生成紀錄使用 `processing → completed / failed / uncertain`，完成後圖片存入 Private Storage，試穿 row 包含模式、商品、尺寸、顏色、avatar_id。前端有處理中、完成、錯誤、人工確認、重開結果與保存穿搭。載入條為不定進度，不假裝回報供應商完成百分比。同步 API 若服務或程序中斷，紀錄可能停留 processing，十分鐘後讀取時改為 uncertain，阻止相同設定再次付費；管理員先查圖片與供應商紀錄後再處理。
 
 其他個人資料 API 透過 Supabase SDK 的受 RLS 保護 PostgREST / Storage API；沒有自行建立可公開讀取照片的路由。
 
 ## 模特建立
 
 登入後預設開啟 `/model`，可拍照／上傳一張正面全身照，或只輸入身形。`MODEL_MODE=demo` 會整理照片為直式預覽，沒有照片時以 Sharp 繪製身形示意圖，介面明確標示非 AI 生成。`MODEL_MODE=ai` 使用現有 Gemini 圖片生成契約與後端 `GEMINI_API_KEY`、`GEMINI_IMAGE_MODEL`；每次提交須明確同意將本次照片或數據送往供應商。沒有照片時只生成匿名成年模特，不宣稱重建使用者長相。
+
+OpenAI 設定：`MODEL_PROVIDER=openai`、`AI_TRYON_PROVIDER=openai`、`OPENAI_API_KEY`、`OPENAI_IMAGE_MODEL=gpt-image-2.6-sunburst`、`OPENAI_IMAGE_QUALITY=high`。文字生成用 `/v1/images/generations`；人物參照與服裝試穿用 `/v1/images/edits`，人物在第一張、服裝在第二張，`n=1`。所有來源參照限制為受控本機商品圖片或本人私人上傳，結果只接受受限大小的 base64 圖片，不讀取供應商回傳的任意網址。1024×1536 完整置入 9:16 畫框，不裁掉頭腳。
+
+AI 請求還須包含 `request_id`、`confirmed:true`，模特可另傳 `description`。`kiki_generation_jobs` 先以唯一索引取得本人的生成名額，再呼叫供應商；相同原圖內容、設定、模型與品質共用結果，不受檔名、重傳 UUID 或伺服器重啟影響。已完成回傳原結果，處理中回傳 HTTP 202 與 `generation_id`；前端只讀取狀態，不自動重送。暫時斷線、回應遺失或保存狀態不明會標成 `uncertain` 並停止同一組設定的新付費請求；明確的額度或授權拒絕才允許下一次人工確認重試。這個保護不代表供應商在網路中斷時一定未計費，因此不自動重試。
 
 結果保存於 `<user-id>/results/<uuid>-model-<mode>.webp`，成功後才更新 `kiki_avatars`；單張模特使用同一張圖片作為 `front_path`、`side_path`，不宣稱提供另一個拍攝角度。重新登入會讀取已保存結果，原有試穿、衣櫃與私人資料刪除沿用現有流程。供應商失敗或缺少金鑰不會回傳成功或降級為示範圖；先前的模特仍然保留。
 

@@ -4,6 +4,7 @@ await mkdir("public/products", { recursive: true });
 const shortSleeve =
   "M177 104 L130 121 L69 239 L117 268 L154 196 L143 449 Q250 472 357 449 L346 196 L383 268 L431 239 L370 121 L323 104 Q303 133 250 135 Q197 133 177 104Z";
 for (const p of catalog) {
+  if (!p.image.endsWith(".svg")) continue;
   const torso =
     p.id === "essential-tee"
       ? shortSleeve

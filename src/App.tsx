@@ -87,7 +87,7 @@ function Header() {
         </Link>
         <nav className={open ? "nav open" : "nav"} aria-label="主選單">
           <NavLink to="/products">探索商品</NavLink>
-          <NavLink to="/try-on">虛擬試穿間</NavLink>
+          <NavLink to="/try-on">示範試穿間</NavLink>
           <NavLink to="/model">
             AI 分身工作室 <span className="tiny-new">NEW</span>
           </NavLink>

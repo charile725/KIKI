@@ -4,6 +4,8 @@ export interface ProductSize {
   label: string;
   chest: number;
   length: number;
+  shoulder?: number;
+  sleeve?: number;
   waist?: number;
   stock: number;
 }
@@ -22,6 +24,10 @@ export interface Product {
   tags: string[];
   description: string;
   material: string;
+  sleeve_type?: "short" | "long";
+  length_style?: "cropped" | "regular" | "long";
+  shoulder_style?: "set-in" | "drop";
+  fit_ease_adjustment?: number;
 }
 export interface Body {
   height: number;
@@ -30,6 +36,8 @@ export interface Body {
   chest?: number;
   waist?: number;
   hip?: number;
+  arm?: number;
+  torso?: number;
 }
 export interface Profile {
   user_id: string;
@@ -43,7 +51,22 @@ export interface Avatar extends Body {
   user_id: string;
   front_path: string;
   side_path: string;
+  source_path?: string | null;
   created_at: string;
+}
+export interface GenerationResult {
+  avatar?: Avatar;
+  mode?: "demo" | "ai";
+  pending?: boolean;
+  reused?: boolean;
+  generation_id?: string;
+}
+export interface GenerationStatus {
+  id?: string;
+  status: "not_found" | "processing" | "completed" | "failed" | "uncertain";
+  result?: Record<string, unknown> | null;
+  error?: string | null;
+  safe_to_retry?: boolean;
 }
 export interface Tryon {
   id: string;

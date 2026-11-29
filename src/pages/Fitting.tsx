@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useApp } from "../context";
 import FitAnalysis from "../components/FitAnalysis";
-import { api } from "../lib/api";
+import { useGeneration } from "../lib/generation";
 import { ensure } from "../lib/data";
 import type { Product, Tryon } from "../../shared/types";
 import { errorText } from "../../shared/validation";
@@ -23,6 +23,7 @@ import {
   money,
   PrivateImage,
   Spinner,
+  Modal,
 } from "../components/UI";
 
 export default function FittingPage() {
@@ -38,7 +39,7 @@ export default function FittingPage() {
   if (!app.avatar)
     return (
       <Navigate
-        to={`/avatar?next=${encodeURIComponent(location.pathname + location.search)}`}
+        to="/model"
         replace
       />
     );
@@ -57,7 +58,7 @@ function FittingStudio({ product }: { product: Product }) {
   const { db, session, avatar, profile, config, products, toast } = useApp();
   const [params, setParams] = useSearchParams();
   const [size, setSize] = useState(
-    product.sizes.find((s) => s.label === params.get("size") && s.stock > 0)
+    product.sizes.find((s) => s.label === params.get("size"))
       ?.label ||
       product.sizes.find((s) => s.stock > 0)?.label ||
       "",
@@ -67,56 +68,52 @@ function FittingStudio({ product }: { product: Product }) {
       product.color,
   );
   const [job, setJob] = useState<Tryon | null>(null),
-    [status, setStatus] = useState<
+    [localStatus, setStatus] = useState<
       "idle" | "generating" | "completed" | "failed"
     >("idle"),
-    [error, setError] = useState(""),
+    [localError, setError] = useState(""),
     [saved, setSaved] = useState(false),
     [saving, setSaving] = useState(false),
     [name, setName] = useState(`${product.name} · 我的日常`);
   const initialized = useRef(false),
-    mounted = useRef(true),
-    inFlight = useRef(false);
+    mounted = useRef(true);
   const [compare, setCompare] = useState(false);
+  const selectedAvailable = product.sizes.some(item => item.label === size && item.stock > 0);
+  const [confirming, setConfirming] = useState(false);
+  const [consent, setConsent] = useState(!!profile?.external_ai_consent);
+  const generation = useGeneration<Tryon & { reused?: boolean }>("tryon", (result) => {
+    if (result.product_id !== product.id) {
+      toast("上一張試穿已保存，可到衣櫃查看。");
+      return;
+    }
+    setJob(result);
+    setSize(result.size);
+    setColor(result.color);
+    setStatus("completed");
+    setSaved(false);
+    setError("");
+    setParams({ look: result.id }, { replace: true });
+    if (result.reused) toast("已沿用這組設定的試穿圖，這次沒有重新出圖。");
+  });
+  const status = generation.busy ? "generating" : generation.error ? "failed" : localStatus;
+  const error = localError || generation.error;
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
     };
   }, []);
-  async function generate() {
-    if (!db || !session || !avatar || inFlight.current) return;
-    inFlight.current = true;
+  function generate() {
+    if (!db || !session || !avatar || generation.busy) return;
     setError("");
-    setStatus("generating");
-    setSaved(false);
-    setJob(null);
-    try {
-      const result = await api<Tryon>("/api/tryons", {
-        body: {
-          request_id: crypto.randomUUID(),
-          product_id: product.id,
-          size,
-          color,
-        },
-        db,
-      });
-      if (!mounted.current) return;
-      setJob(result);
-      if (result.status === "failed")
-        throw new Error(result.error || "試穿未完成，請重試。");
-      if (result.status !== "completed")
-        throw new Error("試穿仍在處理中，請稍後於衣櫃查看。");
-      setStatus("completed");
-      setParams({ look: result.id }, { replace: true });
-    } catch (e) {
-      if (mounted.current) {
-        setStatus("failed");
-        setError(errorText(e));
-      }
-    } finally {
-      inFlight.current = false;
-    }
+    generation.setError("");
+    setConfirming(true);
+  }
+  async function confirmGenerate() {
+    if (!selectedAvailable || generation.busy || (config?.tryonMode === "ai" && !consent)) return;
+    setConfirming(false);
+    setError("");
+    await generation.submit("/api/tryons", { product_id: product.id, size, color, consent });
   }
   useEffect(() => {
     if (initialized.current || !db || !session) return;
@@ -164,10 +161,8 @@ function FittingStudio({ product }: { product: Product }) {
             setError(errorText(e));
           }
         });
-    } else if (config?.tryonMode !== "ai" || profile?.external_ai_consent) {
-      void generate();
     }
-    // 初次進入只啟動一次；之後變更顏色、尺寸需手動重新生成。
+    // Opening a product only reads saved results. Paid generation always requires explicit confirmation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db, session]);
   async function save() {
@@ -330,8 +325,9 @@ function FittingStudio({ product }: { product: Product }) {
             {product.sizes.map((s) => (
               <button
                 key={s.label}
-                disabled={!s.stock || status === "generating"}
+                disabled={status === "generating"}
                 className={size === s.label ? "selected" : ""}
+                aria-pressed={size === s.label}
                 onClick={() => setSize(s.label)}
               >
                 {s.label}
@@ -364,7 +360,7 @@ function FittingStudio({ product }: { product: Product }) {
               {profile?.fit_preference}
             </small>
             <Link
-              to={`/avatar?next=${encodeURIComponent(`/fitting/${product.id}`)}`}
+              to="/model"
             >
               調整分身 <ArrowUpRight size={13} />
             </Link>
@@ -377,17 +373,15 @@ function FittingStudio({ product }: { product: Product }) {
             personalized={!!profile?.personalize}
             compact
           />
-          {config?.tryonMode === "ai" && !profile?.external_ai_consent && (
-            <ErrorBox message="正式 AI 試穿需要外部資料傳送授權，請到個人衣櫃開啟。" />
-          )}
+          <p className="fine-print">選好尺寸、顏色後再確認出圖。每次只生成一張，相同設定會優先沿用已保存結果。</p>
+          {!selectedAvailable && <p className="fine-print">此尺碼目前缺貨，仍可比較尺寸分析；請選擇有庫存尺碼再生成試穿。</p>}
           {error && <ErrorBox message={error} />}
           <button
             className="btn btn-dark full"
             onClick={() => void generate()}
             disabled={
               status === "generating" ||
-              !size ||
-              (config?.tryonMode === "ai" && !profile?.external_ai_consent)
+              !selectedAvailable
             }
           >
             {status === "generating" ? (
@@ -398,9 +392,9 @@ function FittingStudio({ product }: { product: Product }) {
                 {changed
                   ? "以新選項重新生成"
                   : job
-                    ? "重新生成試穿"
+                    ? "查看這組試穿設定"
                     : config?.tryonMode === "ai"
-                      ? "生成 AI 試穿"
+                      ? "確認試穿設定"
                       : "生成 Demo 試穿"}
               </>
             )}
@@ -514,8 +508,7 @@ function FittingStudio({ product }: { product: Product }) {
             onClick={() => void generate()}
             disabled={
               status === "generating" ||
-              !size ||
-              (config?.tryonMode === "ai" && !profile?.external_ai_consent)
+              !selectedAvailable
             }
           >
             {status === "generating" ? (
@@ -529,6 +522,13 @@ function FittingStudio({ product }: { product: Product }) {
           </button>
         )}
       </div>
+      {confirming && <Modal title="確認這次試穿" onClose={() => setConfirming(false)}>
+        <div className="fitting-product"><img src={product.image} alt={product.name} /><div><h2>{product.name}</h2><p>{size} 號 · {color}</p></div></div>
+        <p>沿用你的模特，生成一張試穿圖。相同模特、衣服與選項已有結果時，會直接開啟原圖。</p>
+        {config?.tryonMode === "ai" && <label className="checkbox-label"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>同意將本次模特照片傳送至 AI 服務，並確認生成一張試穿圖。</span></label>}
+        <button type="button" className="btn btn-dark full" disabled={generation.busy || (config?.tryonMode === "ai" && !consent)} onClick={() => void confirmGenerate()}><Sparkles size={17} />確認並生成一張試穿圖</button>
+        <button type="button" className="btn btn-outline full" onClick={() => setConfirming(false)}>返回選衣</button>
+      </Modal>}
     </div>
   );
 }

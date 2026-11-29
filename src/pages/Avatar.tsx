@@ -35,6 +35,8 @@ export default function AvatarPage() {
       ...(avatar?.chest ? { chest: avatar.chest } : {}),
       ...(avatar?.waist ? { waist: avatar.waist } : {}),
       ...(avatar?.hip ? { hip: avatar.hip } : {}),
+      ...(avatar?.arm ? { arm: avatar.arm } : {}),
+      ...(avatar?.torso ? { torso: avatar.torso } : {}),
     });
   const [front, setFront] = useState<PhotoValue | null>(null),
     [side, setSide] = useState<PhotoValue | null>(null);
@@ -338,6 +340,8 @@ export default function AvatarPage() {
                       ["chest", "胸圍", 50, 200],
                       ["waist", "腰圍", 40, 200],
                       ["hip", "臀圍", 50, 200],
+                      ["arm", "臂長（肩點至手腕）", 30, 100],
+                      ["torso", "背長（頸點至腰線）", 25, 80],
                     ] as const
                   ).map(([key, label, min, max]) => (
                     <label key={key}>

@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { z } from "zod";
 import type { Product, Profile } from "../shared/types.js";
 import { GeminiTryonAdapter } from "./gemini-tryon.js";
+import { OpenAITryonAdapter } from "./openai-image.js";
 
 export interface TryonInput {
   photo: Buffer;
@@ -40,7 +41,7 @@ export class DemoTryonAdapter implements TryonAdapter {
 }
 async function garmentAsset(product: Product) {
   // 商品圖片只讀取專案白名單內的本機素材，避免路徑穿越與 SSRF。
-  if (!/^\/products\/[a-z0-9-]+\.svg$/.test(product.image))
+  if (!/^\/products\/[a-z0-9-]+\.(?:svg|png|jpe?g|webp)$/.test(product.image))
     throw new Error("商品素材不在支援的圖片清單中。");
   return readFile(resolve("public", product.image.slice(1)));
 }
@@ -56,6 +57,7 @@ export class HttpTryonAdapter implements TryonAdapter {
       throw new Error("請先在衣櫃設定授權將照片傳送至外部 AI 服務。");
     if (!process.env.AI_TRYON_URL || !process.env.AI_TRYON_KEY)
       throw new Error("尚未完成正式試穿 API 設定。");
+    const garment = await sharp(await garmentAsset(product)).png().toBuffer();
     const response = await fetch(process.env.AI_TRYON_URL, {
       method: "POST",
       signal: AbortSignal.timeout(60000),
@@ -65,8 +67,8 @@ export class HttpTryonAdapter implements TryonAdapter {
       },
       body: JSON.stringify({
         person_image_base64: photo.toString("base64"),
-        garment_image_base64: (await garmentAsset(product)).toString("base64"),
-        garment_mime: "image/svg+xml",
+        garment_image_base64: garment.toString("base64"),
+        garment_mime: "image/png",
         product_id: product.id,
         size,
         color,
@@ -112,6 +114,7 @@ export async function boundedResponse(
 }
 export function getTryonAdapter(): TryonAdapter {
   if (process.env.TRYON_MODE !== "ai") return new DemoTryonAdapter();
+  if (process.env.AI_TRYON_PROVIDER === "openai") return new OpenAITryonAdapter();
   return process.env.AI_TRYON_PROVIDER === "gemini"
     ? new GeminiTryonAdapter()
     : new HttpTryonAdapter();

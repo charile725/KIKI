@@ -13,6 +13,8 @@ export const bodySchema = z.object({
   chest: z.number().min(50).max(200).optional(),
   waist: z.number().min(40).max(200).optional(),
   hip: z.number().min(50).max(200).optional(),
+  arm: z.number().min(30).max(100).optional(),
+  torso: z.number().min(25).max(80).optional(),
 });
 export const profileSchema = z.object({
   display_name: z.string().trim().min(1).max(40),
@@ -32,6 +34,8 @@ export const tryonSchema = z.object({
   product_id: z.string().min(1).max(64),
   size: z.string().min(1).max(12),
   color: z.string().min(1).max(30),
+  consent: z.boolean().default(false),
+  confirmed: z.boolean().default(false),
 });
 export const authSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email("請輸入有效的電子郵件")),

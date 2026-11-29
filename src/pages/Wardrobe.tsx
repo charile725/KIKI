@@ -18,6 +18,7 @@ import { useApp } from "../context";
 import { fits, type Fit, type Outfit, type Tryon } from "../../shared/types";
 import { deletePrivateData, ensure, updateProfile, bucket } from "../lib/data";
 import { errorText } from "../../shared/validation";
+import { api } from "../lib/api";
 import {
   ErrorBox,
   Modal,
@@ -120,6 +121,7 @@ export default function WardrobePage() {
       }
       const { error } = await db.from("kiki_tryons").delete().eq("id", t.id);
       ensure(error);
+      await api("/api/generations/cleanup", { db, body: { tryon_id: t.id } });
       await load();
       toast("已刪除試穿圖片與相關收藏");
     } catch (e) {
