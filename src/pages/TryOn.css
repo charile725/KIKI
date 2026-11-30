@@ -650,3 +650,14 @@
     top: auto;
   }
 }
+.studio-identity { margin-bottom: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: left; scroll-margin-top: 100px; }
+.studio-identity-link { display: flex; justify-content: center; margin-top: 8px; font-size: 12px; }
+.studio-identity-heading { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.studio-identity p { margin: 10px 0; font-size: 12px; line-height: 1.8; }
+.studio-identity-source { display: flex; align-items: center; gap: 12px; margin: 14px 0; }
+.studio-identity-source > img, .studio-identity-source > .skeleton { width: 52px; height: 72px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.studio-model-frame.has-identity > .studio-outfit { visibility: hidden; }
+.studio-identity-outfit { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: contain; }
+.studio-identity-review { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.studio-identity-review > img { width: 100%; height: 220px; object-fit: contain; background: #f5f4ef; border-radius: 8px; }
+@media (max-width: 720px) { .studio-identity { scroll-margin-top: 370px; } }

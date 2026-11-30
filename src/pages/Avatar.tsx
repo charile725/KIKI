@@ -165,7 +165,7 @@ export default function AvatarPage() {
   return (
     <div className="page studio-page">
       <div className="page-heading">
-        <div className="eyebrow">YOUR DIGITAL SELF / KIKI STUDIO</div>
+        <div className="eyebrow">YOUR DIGITAL SELF / 衣拍即合 STUDIO</div>
         <h1>{avatar ? "讓分身，更接近你。" : "一點一點，認識你的輪廓。"}</h1>
         <p>3 個小步驟，開啟你的專屬風格空間。</p>
       </div>

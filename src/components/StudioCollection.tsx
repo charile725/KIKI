@@ -5,9 +5,9 @@ import "../pages/TryOn.css";
 
 export default function StudioCollection() {
   return (
-    <section className="studio-collection" aria-label="KIKI 虛擬試穿體驗系列">
+    <section className="studio-collection" aria-label="衣拍即合 虛擬試穿體驗系列">
       <div>
-        <span className="eyebrow">KIKI / TRY BEFORE YOU CHOOSE</span>
+        <span className="eyebrow">衣拍即合 / TRY BEFORE YOU CHOOSE</span>
         <h2>把喜歡的風格，搭在一起。</h2>
         <p>9 件展示單品 · 18 套預覽 · 示範模特兒換裝</p>
         <Link className="text-link" to="/try-on">

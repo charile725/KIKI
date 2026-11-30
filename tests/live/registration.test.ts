@@ -66,7 +66,7 @@ test("真實 Supabase：瀏覽器註冊登入、資料保存、雙帳號 RLS 與
     await page.getByRole("button", { name: "會員登入" }).click();
     await page.getByLabel("電子郵件").fill(emails[0]);
     await page.getByLabel("密碼", { exact: true }).fill(password);
-    await page.getByRole("button", { name: "登入 KIKI" }).click();
+    await page.getByRole("button", { name: "登入 衣拍即合" }).click();
     await page.waitForURL(origin + "/wardrobe");
     assert.deepEqual(pageErrors, []);
 

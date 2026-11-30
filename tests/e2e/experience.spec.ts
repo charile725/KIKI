@@ -29,7 +29,7 @@ test("完整示範：註冊、三視圖、建立固定模特兒與約會 AI 換�
   await expect(page.getByRole("button", { name: "試穿奶油白羅紋上衣", exact: true })).toBeEnabled();
   await expect(page.getByRole("meter", { name: "造型完整度", exact: true })).toHaveAttribute("aria-valuenow", "72");
   await page.getByRole("button", { name: "詢問 AI 穿搭助理", exact: true }).click();
-  const chat = page.getByRole("dialog", { name: "KIKI 穿搭助理", exact: true });
+  const chat = page.getByRole("dialog", { name: "衣拍即合 穿搭助理", exact: true });
   await expect(chat).toBeVisible();
   await page.getByLabel("告訴 AI 助理你的穿搭需求").fill("幫我搭一套適合約會的氣質套裝");
   await page.getByRole("button", { name: "送出試穿需求", exact: true }).click();

@@ -68,6 +68,12 @@ export interface GenerationStatus {
   error?: string | null;
   safe_to_retry?: boolean;
 }
+export interface StudioIdentityResult {
+  type: "studio-identity";
+  result_path: string;
+  source_path: string;
+  outfit: string;
+}
 export interface Tryon {
   id: string;
   user_id: string;
@@ -103,6 +109,7 @@ export interface AppConfig {
   configured: boolean;
   instantSignup?: boolean;
   modelMode?: "demo" | "ai";
+  studioIdentityAvailable?: boolean;
   recommendationMode: "demo" | "ai";
   tryonMode: "demo" | "ai";
 }

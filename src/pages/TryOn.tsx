@@ -25,6 +25,8 @@ import {
 } from "../../shared/studio";
 import { useApp } from "../context";
 import StudioAgent from "../components/StudioAgent";
+import { PrivateImage } from "../components/UI";
+import { useStudioIdentity } from "../components/StudioIdentity";
 import { experienceFrame, studioMetrics } from "../../shared/experience";
 import "./TryOn.css";
 
@@ -217,6 +219,11 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
     (change && studioFile(change.to) === file ? change : null);
   const renderProgress = scripted?.change?.progress ?? progress;
   const mask = activeChange ? reveal(activeChange.kind, renderProgress) : null;
+  const identity = useStudioIdentity(look, !isScripted, () => {
+    stopAgentChanges();
+    setPlaying(false);
+    setChange(null);
+  });
   function applyAgentLook(next: StudioLook) {
     if (!validStudioLook(next) || assetState !== "ready" || scripted) return;
     setPlaying(false);
@@ -247,7 +254,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
           <img src={`/try-on/${item.id}.jpg`} alt="" />
           <div>
             <strong>{item.name}</strong>
-            <small>KIKI STUDIO · {categories[item.category]}</small>
+            <small>衣拍即合 STUDIO · {categories[item.category]}</small>
           </div>
           <span>{studioMoney(item.price)}</span>
         </div>
@@ -258,7 +265,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
     <div className="page tryon-page">
       <header className="studio-heading">
         <div>
-          <span className="eyebrow">KIKI / THE INTERACTIVE EDIT</span>
+          <span className="eyebrow">衣拍即合 / THE INTERACTIVE EDIT</span>
           <h1>你的風格，現在試穿。</h1>
           <p>先選喜歡的單品，再看看它們一起穿上的樣子。</p>
         </div>
@@ -273,9 +280,9 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
       <div className="studio-mode">
         <span>
           <i className="status-dot" />
-          虛擬試穿間 · 示範模特兒
+          {identity.path ? "虛擬試穿間 · 已同步你的照片臉孔" : "虛擬試穿間 · 示範模特兒"}
         </span>
-        <p>以預先生成的穿搭圖探索款式；個人照片試穿請進入分身工作室。</p>
+        <p>選好喜歡的搭配，可將已上傳照片的臉孔同步到示範模特兒。</p>
       </div>
       <div className="studio-layout">
         <section className="studio-selection" aria-label="試穿單品">
@@ -349,7 +356,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
               : "YOUR EVERYDAY, REIMAGINED."}
           </div>
           <div className="studio-stage" aria-busy={assetState === "loading"}>
-            <div className="studio-model-frame" data-outfit={file}>
+            <div className={`studio-model-frame${identity.path ? " has-identity" : ""}`} data-outfit={file} data-identity={identity.path ? "personal" : "demo"}>
               {studioImages.map((name) => {
                 const overlay = name === file;
                 const base =
@@ -360,7 +367,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
                     src={`/try-on/${name}`}
                     alt={
                       overlay
-                        ? `KIKI 示範模特兒：${selected.map((i) => i.name).join("、")}`
+                        ? `衣拍即合 示範模特兒：${selected.map((i) => i.name).join("、")}`
                         : ""
                     }
                     aria-hidden={!overlay}
@@ -373,7 +380,8 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
                   />
                 );
               })}
-              {mask && (
+              {identity.path && <PrivateImage key={identity.path} path={identity.path} alt={`你的照片臉孔穿搭預覽：${selected.map(i => i.name).join("、")}`} className="studio-identity-outfit" />}
+              {mask && !identity.path && (
                 <div
                   className="studio-scan"
                   style={{
@@ -458,8 +466,10 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
           <p className="studio-note">
             AI 款式試穿預覽 · 不代表個人身形或實際尺碼效果
           </p>
+          {!isScripted && <a className="text-link studio-identity-link" href="#studio-identity"><Sparkles size={14} />{identity.path ? "查看照片臉孔同步" : "同步我的照片臉孔"}</a>}
         </section>
         <aside className="studio-details">
+          {identity.controls}
           <div className="studio-section-title">
             <h2>你的穿搭</h2>
             <ShoppingBag size={18} />
@@ -534,7 +544,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
           </div>
           <div className="studio-explore-actions">
             <Link className="text-link studio-explore" to="/products">
-              探索更多 KIKI 商品
+              探索更多 衣拍即合 商品
               <ArrowUpRight size={14} />
             </Link>
             <button
@@ -606,13 +616,13 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
         >
           <X />
         </button>
-        <span className="eyebrow">KIKI / YOUR LOOK</span>
+        <span className="eyebrow">衣拍即合 / YOUR LOOK</span>
         <h2 id="studio-dialog-title">把喜歡的搭配記下來。</h2>
-        <img
+        {identity.path ? <PrivateImage path={identity.path} className="studio-dialog-preview" alt="目前已同步臉孔的整套穿搭" /> : <img
           className="studio-dialog-preview"
           src={`/try-on/${file}`}
           alt="目前的整套穿搭"
-        />
+        />}
         <div>
           {summary}
           <div className="studio-total">

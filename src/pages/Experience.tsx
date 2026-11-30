@@ -260,7 +260,7 @@ export default function ExperiencePage() {
         <div className="page experience-page">
           <div className="experience-top">
             <div>
-              <span className="eyebrow">KIKI / FROM YOU TO YOUR LOOK</span>
+              <span className="eyebrow">衣拍即合 / FROM YOU TO YOUR LOOK</span>
               <h1>把風格，穿成自己的樣子。</h1>
             </div>
             {!film && (
@@ -387,7 +387,7 @@ export default function ExperiencePage() {
                 <small>
                   示範帳號僅用於這次流程；真實會員請使用原本登入入口。
                 </small>
-                <Link to="/auth">已有正式帳號？登入 KIKI</Link>
+                <Link to="/auth">已有正式帳號？登入 衣拍即合</Link>
               </form>
             </div>
           )}
@@ -526,7 +526,7 @@ export default function ExperiencePage() {
                   src="/try-on/T01_S01_00.jpg"
                   alt="已完成的 Kiki 虛擬模特兒"
                 />
-                <span>KIKI / YOUR DIGITAL SELF</span>
+                <span>衣拍即合 / YOUR DIGITAL SELF</span>
               </div>
               <div>
                 <span className="experience-ready-badge">
@@ -581,7 +581,7 @@ export default function ExperiencePage() {
                     : time < 26000
                       ? "04 / 模特兒與身形數字已就緒"
                       : time < 30000
-                        ? "05 / 進入 KIKI 虛擬試穿間"
+                        ? "05 / 進入 衣拍即合 虛擬試穿間"
                         : time < 37500
                           ? "06 / 告訴 AI：幫我搭約會的氣質套裝"
                           : time < 42500

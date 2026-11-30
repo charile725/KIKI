@@ -13,16 +13,24 @@ function readPending(key: string): Pending | null {
 }
 
 // Restoring a page only reads status. It never submits or retries a paid request.
-export function useGeneration<T>(kind: "model" | "tryon", onComplete: (value: T) => void) {
+export function useGeneration<T>(kind: "model" | "tryon", onComplete: (value: T) => void, scope?: string) {
   const { db, session } = useApp();
-  const storageKey = `kiki-generation:${session?.user.id}:${kind}`;
+  const storageKey = `kiki-generation:${session?.user.id}:${kind}${scope ? `:${scope}` : ""}`;
   const [pending, setPending] = useState<Pending | null>(() => readPending(storageKey));
   const [error, setError] = useState("");
   const active = useRef(pending?.requestId || "");
+  const currentStorageKey = useRef(storageKey);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const complete = useRef(onComplete);
   complete.current = onComplete;
+  useEffect(() => {
+    currentStorageKey.current = storageKey;
+    const restored = readPending(storageKey);
+    active.current = restored?.requestId || "";
+    setPending(restored);
+    setError("");
+  }, [storageKey]);
   function remember(value: Pending | null) {
     try {
       if (value) sessionStorage.setItem(storageKey, JSON.stringify(value));
@@ -71,12 +79,13 @@ export function useGeneration<T>(kind: "model" | "tryon", onComplete: (value: T)
   async function submit(path: string, payload: Record<string, unknown>) {
     if (!db || active.current) return;
     const requestId = crypto.randomUUID();
+    const submittedKey = storageKey;
     const submittedAt = Date.now();
     remember({ requestId, submittedAt });
     setError("");
     try {
       const value = await api<T & { pending?: boolean; generation_id?: string }>(path, { db, body: { ...payload, request_id: requestId, confirmed: true } });
-      if (!mounted.current || active.current !== requestId) return;
+      if (!mounted.current || currentStorageKey.current !== submittedKey || active.current !== requestId) return;
       if (value.pending) remember({ requestId, generationId: value.generation_id, submittedAt });
       else finish(requestId, value);
     } catch (cause) {

@@ -44,7 +44,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(origin);
   await page.waitForURL(/\/auth\?redirect=%2Fmodel/);
-  assert.equal(await page.getByRole("button", { name: "登入 KIKI" }).isDisabled(), true);
+  assert.equal(await page.getByRole("button", { name: "登入 衣拍即合" }).isDisabled(), true);
   await page.goto(origin + "/explore");
   await page.getByRole("heading", { name: /先試穿/ }).waitFor();
   await page
@@ -72,7 +72,7 @@ try {
   await page.evaluate(async () => { await window.KIKI_EXPERIENCE_READY; await window.KIKI_EXPERIENCE.renderAt(46500); });
   assert.equal(await page.locator(".studio-model-frame").getAttribute("data-outfit"), "T03_S03_B01.jpg");
   assert.equal(await page.getByRole("meter", { name: "造型完整度", exact: true }).getAttribute("aria-valuenow"), "95");
-  assert.equal(await page.getByRole("dialog", { name: "KIKI 穿搭助理", exact: true }).isVisible(), true);
+  assert.equal(await page.getByRole("dialog", { name: "衣拍即合 穿搭助理", exact: true }).isVisible(), true);
   assert.equal((await fetch(origin + "/demo-model/side.jpg")).status, 200);
   await page.goto(origin + "/wardrobe");
   await page.waitForURL(/\/auth/);
@@ -80,7 +80,7 @@ try {
     .getByText("先連接你的 Supabase 測試專案", { exact: true })
     .waitFor();
   assert.equal(
-    await page.getByRole("button", { name: "登入 KIKI" }).isDisabled(),
+    await page.getByRole("button", { name: "登入 衣拍即合" }).isDisabled(),
     true,
   );
   await page.setViewportSize({ width: 390, height: 844 });

@@ -81,8 +81,8 @@ function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <Link className="brand" to="/" aria-label="KIKI 首頁">
-          kiki<span>✳</span>
+        <Link className="brand" to="/" aria-label="衣拍即合 首頁">
+          衣拍即合<span>✳</span>
           <small>YOUR STYLE, REIMAGINED.</small>
         </Link>
         <nav className={open ? "nav open" : "nav"} aria-label="主選單">
@@ -193,7 +193,7 @@ function Home() {
           />
           <div className="image-shade" />
           <div className="image-corner">
-            KIKI STUDIO
+            衣拍即合 STUDIO
             <br />
             <span>COLLECTION / 2026</span>
           </div>
@@ -313,7 +313,7 @@ function Footer() {
       <div className="page footer-main">
         <div>
           <Link className="brand" to="/">
-            kiki<span>✳</span>
+            衣拍即合<span>✳</span>
           </Link>
           <p>
             一點科技，一點直覺。
@@ -337,7 +337,7 @@ function Footer() {
         </div>
       </div>
       <div className="page footer-bottom">
-        <span>© 2026 KIKI STUDIO</span>
+        <span>© 2026 衣拍即合 STUDIO</span>
         <span>YOUR STYLE. YOUR SPACE. YOUR RULES.</span>
         <span>MADE TO BE YOU ↗</span>
       </div>

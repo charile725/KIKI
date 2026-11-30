@@ -28,7 +28,7 @@ export class DemoTryonAdapter implements TryonAdapter {
       .png()
       .toBuffer();
     const label = Buffer.from(
-      '<svg width="700" height="70"><rect width="700" height="70" fill="#222b24" fill-opacity=".9"/><text x="24" y="43" fill="#e0eabd" font-family="sans-serif" font-size="19">KIKI / DEMO COMPOSITE / NOT AI GENERATED</text></svg>',
+      '<svg width="700" height="70"><rect width="700" height="70" fill="#222b24" fill-opacity=".9"/><text x="24" y="43" fill="#e0eabd" font-family="Microsoft JhengHei, sans-serif" font-size="19">衣拍即合 / DEMO COMPOSITE / NOT AI GENERATED</text></svg>',
     );
     return sharp(base)
       .composite([

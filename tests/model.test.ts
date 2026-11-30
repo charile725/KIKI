@@ -51,7 +51,7 @@ test("模特 API：登入保護、照片歸屬、輸入驗證、真實圖片保�
     process.env.MODEL_MODE = "ai";
     delete process.env.GEMINI_API_KEY;
     assert.equal((await post({ body, consent: false })).status, 400);
-    assert.equal((await post({ body, consent: true })).status, 503);
+    assert.equal((await post({ body, consent: true, confirmed: true })).status, 503);
     assert.equal(fixture.tables.kiki_avatars[0].front_path, saved.front_path);
   } finally {
     for (const key of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "MODEL_MODE", "GEMINI_API_KEY"]) {
@@ -84,7 +84,7 @@ test("AI 模特生成：照片參考與純身形輸入都使用真實生成契�
   assert.equal((await sharp(await generateModel({ height: 165, weight: 58 }, null, true)).metadata()).format, "webp");
   await generateModel({ height: 165, weight: 58 }, photo, true);
   assert.equal(inputs[0].length, 1);
-  assert.match(inputs[0][0].text!, /anonymous adult/);
+  assert.match(inputs[0][0].text!, /anonymous photorealistic adult/);
   assert.equal(inputs[1].length, 2);
   assert.match(inputs[1][0].text!, /Preserve the same face/);
   mock.mock.mockImplementation(async () => Response.json({}, { status: 429 }));

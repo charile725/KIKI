@@ -114,7 +114,7 @@ export default function ModelPage() {
   }
   return <div className="page model-page">
     <div className="page-heading">
-      <div className="eyebrow">YOUR PERSONAL MODEL / KIKI STUDIO</div>
+      <div className="eyebrow">YOUR PERSONAL MODEL / 衣拍即合 STUDIO</div>
       <h1>{busy ? "正在準備你的專屬模特。" : editing ? "建立你的專屬模特。" : "你的模特，準備好了。"}</h1>
       <p>{editing ? "拍照、上傳或輸入身形，確認後才會開始生成。" : "你的模特已保存，隨時回來都能繼續挑衣試穿。"}</p>
     </div>
@@ -148,8 +148,8 @@ export default function ModelPage() {
         </div>
       </fieldset>
     </form> : !busy && result && <section className="model-result" aria-label="我的模特">
-      <div className="model-portrait"><PrivateImage path={compare && result.source_path ? result.source_path : result.front_path} alt={compare ? "原始全身照片" : "我的專屬模特"} /><span>{compare ? "YOUR ORIGINAL PHOTO" : "KIKI / YOUR PERSONAL MODEL"}</span></div>
-      <div className="model-result-copy"><span className="eyebrow"><Check size={16} /> 已儲存至你的帳號</span><h2>你的風格，從這裡開始。</h2><p>直接使用這個模特挑選衣服，查看已保存圖片不會重新生成。</p><div className="model-measurements"><div><small>身高</small><strong>{result.height}<em>cm</em></strong></div><div><small>體重</small><strong>{result.weight}<em>kg</em></strong></div></div><Link className="btn btn-dark" to="/products">使用這個模特，開始選衣 <ArrowUpRight size={18} /></Link>{result.source_path && <button className="btn btn-outline" onClick={() => setCompare(!compare)}>{compare ? "查看生成模特" : "對照原始照片"}</button>}<button className="text-link" onClick={() => { setEditing(true); setLocalError(""); generation.setError(""); }}>修改照片或資料</button><p className="model-note">{mode === "ai" ? "AI 圖片供穿搭參考，實際尺寸仍請對照商品尺碼表。" : "此為照片整理或身形示意預覽，尚未啟用 AI 模特生成。"}</p></div>
+      <div className="model-portrait"><PrivateImage path={compare && result.source_path ? result.source_path : result.front_path} alt={compare ? "原始全身照片" : "我的專屬模特"} /><span>{compare ? "YOUR ORIGINAL PHOTO" : "衣拍即合 / YOUR PERSONAL MODEL"}</span></div>
+      <div className="model-result-copy"><span className="eyebrow"><Check size={16} /> 已儲存至你的帳號</span><h2>你的風格，從這裡開始。</h2><p>直接使用這個模特挑選衣服，查看已保存圖片不會重新生成。</p><div className="model-measurements"><div><small>身高</small><strong>{result.height}<em>cm</em></strong></div><div><small>體重</small><strong>{result.weight}<em>kg</em></strong></div></div><Link className="btn btn-dark" to="/products">使用這個模特，開始選衣 <ArrowUpRight size={18} /></Link>{result.source_path && <Link className="btn btn-outline" to="/try-on">將照片臉孔同步到示範試穿間 <ArrowUpRight size={18} /></Link>}{result.source_path && <button className="btn btn-outline" onClick={() => setCompare(!compare)}>{compare ? "查看生成模特" : "對照原始照片"}</button>}<button className="text-link" onClick={() => { setEditing(true); setLocalError(""); generation.setError(""); }}>修改照片或資料</button><p className="model-note">{mode === "ai" ? "AI 圖片供穿搭參考，實際尺寸仍請對照商品尺碼表。" : "此為照片整理或身形示意預覽，尚未啟用 AI 模特生成。"}</p></div>
     </section>}
     {confirming && <Modal title="確認這次模特設定" onClose={() => setConfirming(false)}>
       {method === "photo" && photo && <img className="model-confirm-photo" src={photo.url} alt="本次生成使用的照片" />}

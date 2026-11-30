@@ -14,10 +14,10 @@ test("預設登入 → 手動輸入或上傳 → 顯示模特 → 重整與重�
   await expect(page.getByLabel("你的暱稱（選填）")).toHaveCount(0);
   await page.getByLabel("電子郵件").fill(email);
   await page.getByLabel("密碼", { exact: true }).fill("WrongPassword!");
-  await page.getByRole("button", { name: "登入 KIKI" }).click();
+  await page.getByRole("button", { name: "登入 衣拍即合" }).click();
   await expect(page.getByRole("alert")).toContainText("信箱或密碼不正確");
   await page.getByLabel("密碼", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "登入 KIKI" }).click();
+  await page.getByRole("button", { name: "登入 衣拍即合" }).click();
   await expect(page).toHaveURL(/\/model$/);
   await page.getByRole("button", { name: "建立我的模特" }).click();
   await expect(page.getByRole("alert")).toContainText("請先拍照或上傳照片");
@@ -49,7 +49,7 @@ test("預設登入 → 手動輸入或上傳 → 顯示模特 → 重整與重�
   await expect(page).toHaveURL(/\/auth/);
   await page.getByLabel("電子郵件").fill(email);
   await page.getByLabel("密碼", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "登入 KIKI" }).click();
+  await page.getByRole("button", { name: "登入 衣拍即合" }).click();
   await expect(page.getByAltText("我的專屬模特")).toBeVisible();
   expect(errors).toEqual([]);
 });

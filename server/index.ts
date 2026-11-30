@@ -15,8 +15,10 @@ import { getTryonAdapter } from "./tryon.js";
 import { generateModel, modelMode, modelSchema, modelSettings, requireModelService } from "./model.js";
 import { randomUUID } from "node:crypto";
 import { ServiceError } from "./service-error.js";
-import { fingerprint, imageHash, runGeneration, readGeneration, findGeneration, clearGenerationHistory } from "./generation-jobs.js";
+import { fingerprint, imageHash, runGeneration, readGeneration, findGeneration, findGenerationByFingerprint, clearGenerationHistory } from "./generation-jobs.js";
 import { garmentImage, openAIImageSettings } from "./openai-image.js";
+import { generateStudioIdentity, studioIdentityInput, studioIdentitySchema, studioIdentitySource } from "./studio-identity.js";
+import { studioFile } from "../shared/studio.js";
 
 class HttpError extends Error {
   constructor(
@@ -142,6 +144,7 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
           configured: configured(),
           instantSignup: instantSignup(),
           modelMode: modelMode(),
+          studioIdentityAvailable: modelMode() === "ai",
           supabaseUrl: process.env.SUPABASE_URL || "",
           supabaseKey: configured() ? process.env.SUPABASE_PUBLISHABLE_KEY : "",
           recommendationMode:
@@ -218,6 +221,44 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
           .order("price");
         check(error);
         return send(res, 200, { products: data, source: "supabase" });
+      }
+      if ((req.method === "GET" || req.method === "POST") && pathname === "/api/studio/identity") {
+        const { db, user } = await authenticated(req);
+        const writing = req.method === "POST";
+        if (writing) rate(user.id);
+        const payload = writing ? await json(req) : Object.fromEntries(new URL(req.url!, "http://localhost").searchParams);
+        const parsed = studioIdentitySchema.safeParse(payload);
+        if (!parsed.success) throw new HttpError(400, "請選擇有效的示範穿搭。");
+        if (modelMode() !== "ai") {
+          if (!writing) return send(res, 200, { result: null });
+          throw new HttpError(503, "臉孔同步服務尚未啟用，請稍後再試。");
+        }
+        if (writing && (!parsed.data.confirmed || !parsed.data.consent))
+          throw new HttpError(400, "請先同意使用本次照片，並確認同步一張穿搭圖。");
+        const { data: avatar, error } = await db.from("kiki_avatars").select("*").eq("user_id", user.id).maybeSingle();
+        check(error);
+        const source = avatar ? studioIdentitySource(avatar as Avatar) : null;
+        if (!source) {
+          if (!writing) return send(res, 200, { result: null });
+          throw new HttpError(409, "請先在分身工作室上傳你的照片，再同步臉孔。");
+        }
+        const downloaded = await db.storage.from("kiki-private").download(source);
+        check(downloaded.error);
+        if (!downloaded.data) throw new HttpError(400, "找不到原始照片，請重新上傳。");
+        const input = await studioIdentityInput(Buffer.from(await downloaded.data.arrayBuffer()), parsed.data, source);
+        if (!writing) {
+          const job = await findGenerationByFingerprint(user.id, "tryon", input.hash);
+          return send(res, 200, { result: job?.status === "completed" ? job.result : null });
+        }
+        requireModelService();
+        const outcome = await runGeneration(user.id, "tryon", input.hash, parsed.data.request_id || randomUUID(), async id => {
+          const image = await generateStudioIdentity(input);
+          const path = `${user.id}/results/${id}-studio-identity.webp`;
+          const uploaded = await db.storage.from("kiki-private").upload(path, image, { contentType: "image/webp", upsert: false });
+          check(uploaded.error);
+          return { type: "studio-identity", result_path: path, source_path: source, outfit: studioFile(parsed.data) };
+        });
+        return send(res, outcome.status, outcome.value);
       }
       if (req.method === "POST" && pathname === "/api/models") {
         const { db, user } = await authenticated(req);

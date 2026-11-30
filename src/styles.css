@@ -265,10 +265,11 @@ input[type="range"] {
   gap: 30px;
 }
 .brand {
-  font-family: Arial, sans-serif;
-  font-size: 39px;
+  font-family: "Microsoft JhengHei", sans-serif;
+  font-size: 32px;
   font-weight: 800;
-  letter-spacing: -3.8px;
+  letter-spacing: .02em;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -4159,8 +4160,8 @@ label > input:focus,
     height: 67px;
   }
   .brand {
-    font-size: 35px;
-    letter-spacing: -3.5px;
+    font-size: 27px;
+    letter-spacing: .02em;
   }
   .brand > span {
     font-size: 24px;

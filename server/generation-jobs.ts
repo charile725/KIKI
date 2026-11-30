@@ -48,6 +48,12 @@ export async function findGeneration(userId: string, kind: "model" | "tryon", re
   return data ? readGeneration(userId, data.id) : null;
 }
 
+export async function findGenerationByFingerprint(userId: string, kind: "model" | "tryon", hash: string) {
+  const { data, error } = await jobs().select("id").eq("user_id", userId).eq("kind", kind).eq("fingerprint", hash).maybeSingle();
+  if (error) throw new ServiceError(503, "暫時無法讀取已保存的穿搭，請稍後再試。", true);
+  return data ? readGeneration(userId, data.id) : null;
+}
+
 export async function clearGenerationHistory(userId: string, tryonId?: string) {
   const active = await jobs().select("id").eq("user_id", userId).eq("status", "processing").limit(1);
   if (active.error) throw new ServiceError(503, "暫時無法確認生成紀錄，請稍後重試。", true);

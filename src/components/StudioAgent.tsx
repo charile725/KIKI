@@ -112,7 +112,7 @@ export default function StudioAgent({
           <Sparkles size={21} />
         </span>
         <div>
-          <h2 id="studio-agent-title">KIKI 穿搭助理</h2>
+          <h2 id="studio-agent-title">衣拍即合 穿搭助理</h2>
           <p>示範模式 · 幫你搭好，也幫你換上</p>
         </div>
         <button onClick={onClose} aria-label="關閉 AI 穿搭助理">

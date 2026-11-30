@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("KIKI 原生試穿間：換裝、無圖提示、深連結和穿搭清單", async ({
+test("衣拍即合 原生試穿間：換裝、無圖提示、深連結和穿搭清單", async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];

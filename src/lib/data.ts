@@ -50,6 +50,7 @@ export async function saveAvatar(
           torso: body.torso ?? null,
           front_path: paths.front,
           side_path: paths.side,
+          source_path: files.front ? paths.front : existing?.source_path || null,
         },
         { onConflict: "user_id" },
       )

@@ -18,6 +18,6 @@ test("簡單註冊與登入：暱稱選填、不重複輸入密碼、不強制�
   await page.getByRole("button", { name: "會員登入" }).click();
   await page.getByLabel("電子郵件").fill(email);
   await page.getByLabel("密碼", { exact: true }).fill("123456");
-  await page.getByRole("button", { name: "登入 KIKI" }).click();
+  await page.getByRole("button", { name: "登入 衣拍即合" }).click();
   await expect(page).toHaveURL(/\/wardrobe$/);
 });

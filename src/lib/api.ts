@@ -1,22 +1,23 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 export async function api<T>(
   path: string,
-  options?: { body: unknown; db?: SupabaseClient | null },
+  options?: { body?: unknown; db?: SupabaseClient | null },
 ): Promise<T> {
   const token = options?.db
     ? (await options.db.auth.getSession()).data.session?.access_token
     : undefined;
   let response: Response;
   let text: string;
+  const posting = !!options && "body" in options;
   try {
     response = await fetch(path, {
-      method: options ? "POST" : "GET",
+      method: posting ? "POST" : "GET",
       headers: {
         Accept: "application/json",
-        ...(options ? { "Content-Type": "application/json" } : {}),
+        ...(posting ? { "Content-Type": "application/json" } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: options ? JSON.stringify(options.body) : undefined,
+      body: posting ? JSON.stringify(options.body) : undefined,
     });
     text = await response.text();
   } catch (cause) {

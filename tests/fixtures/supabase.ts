@@ -27,6 +27,7 @@ export function createSupabaseFixture() {
     kiki_tryons: [],
     kiki_favorites: [],
     kiki_outfits: [],
+    kiki_generation_jobs: [],
   };
   function send(
     res: ServerResponse,
@@ -139,13 +140,14 @@ export function createSupabaseFixture() {
       if (path === "/auth/v1/logout") return send(res, 204, null);
       if (path.startsWith("/rest/v1/")) {
         const table = path.split("/").at(-1)!;
+        const generationAdmin = table === "kiki_generation_jobs" && !!process.env.SUPABASE_SECRET_KEY && req.headers.authorization === `Bearer ${process.env.SUPABASE_SECRET_KEY}`;
         if (!tables[table])
           return send(res, 404, { message: "Table not found" });
-        if (table !== "kiki_products" && !user)
+        if (table !== "kiki_products" && !user && !generationAdmin)
           return send(res, 401, { message: "Unauthorized" });
         const visible = () =>
           tables[table].filter(
-            (row) => table === "kiki_products" || row.user_id === user?.id,
+            (row) => table === "kiki_products" || generationAdmin || row.user_id === user?.id,
           );
         const matches = (row: Row) =>
           [...url.searchParams].every(
@@ -154,8 +156,11 @@ export function createSupabaseFixture() {
           );
         let rows = visible().filter(matches);
         if (req.method === "POST") {
-          if (table === "kiki_products" || body.user_id !== user?.id)
+          if (table === "kiki_products" || (!generationAdmin && body.user_id !== user?.id))
             return send(res, 403, { message: "RLS denied" });
+          if (generationAdmin && tables[table].some(row => row.user_id === body.user_id &&
+            (row.status === "processing" || (row.kind === body.kind && row.fingerprint === body.fingerprint))))
+            return send(res, 409, { code: "23505", message: "Duplicate generation" });
           const conflict =
             url.searchParams.get("on_conflict")?.split(",") ||
             (table === "kiki_favorites" ? ["user_id", "product_id"] : ["id"]);
@@ -169,6 +174,7 @@ export function createSupabaseFixture() {
             : {
                 id: randomUUID(),
                 created_at: new Date().toISOString(),
+                ...(generationAdmin ? { status: "processing", safe_to_retry: false, result: null, error: null, updated_at: new Date().toISOString() } : {}),
                 ...body,
               };
           if (!old) tables[table].push(row);

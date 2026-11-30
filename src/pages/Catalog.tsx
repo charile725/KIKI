@@ -78,7 +78,7 @@ function StyleAgent() {
           <Sparkles size={23} />
         </div>
         <div>
-          <span className="eyebrow">KIKI STYLE COMPANION</span>
+          <span className="eyebrow">衣拍即合 STYLE COMPANION</span>
           <h2>今天，想成為哪一種自己？</h2>
         </div>
         <ModeBadge mode={config?.recommendationMode} />
@@ -398,7 +398,7 @@ export function ProductPage() {
       </Link>
       <div className="product-detail">
         <div className="detail-visual">
-          <span>THE KIKI EVERYDAY EDIT</span>
+          <span>THE 衣拍即合 EVERYDAY EDIT</span>
           <img src={product.image} alt={product.name} />
           <small>{product.color} · 寫實商品示意圖，其他色以色票為準</small>
         </div>

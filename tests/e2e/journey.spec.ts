@@ -128,7 +128,7 @@ test("註冊 → 分身 → 偏好 → 推薦 → 試穿 → 保存 → 重整 �
     .getByLabel("電子郵件")
     .fill(`kiki-${info.project.name}@example.com`);
   await page.getByLabel("密碼", { exact: true }).fill("StyleDemo2026!");
-  await page.getByRole("button", { name: "登入 KIKI" }).click();
+  await page.getByRole("button", { name: "登入 衣拍即合" }).click();
   await expect(page).toHaveURL(/\/wardrobe/);
   await expect(page.getByAltText("我的分身正面照片")).toBeVisible();
   if (info.project.name === "mobile")

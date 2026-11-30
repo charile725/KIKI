@@ -44,7 +44,7 @@ export function analyzeFit(product: Product, sizeLabel: string, preference: Fit 
   const source = (keys: MeasurementKey[]) => keys.map(key => human.sources[key] === "provided" ? "實際填寫" : "依身高體重估算").filter((value, index, all) => all.indexOf(value) === index).join("＋");
   function metric(key: string, label: string, raw: number | null, levels: readonly string[], keys: MeasurementKey[], reason: string): FitMetric {
     const score = raw === null ? null : Math.max(-2, Math.min(2, Math.round(raw))) as FitScore;
-    return { key, label, score, position: raw === null ? 50 : 50 + Math.atan(raw) * 100 / Math.PI,
+    return { key, label, score, position: score === null ? 50 : (score + 2) * 25,
       description: score === null ? "尚無尺寸資料" : levels[score + 2], levels,
       estimated: keys.some(item => human.sources[item] === "estimated"),
       reason: `${reason}${raw === null ? "" : `；身形來源：${source(keys)}。`}` };

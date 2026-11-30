@@ -147,7 +147,7 @@ export default function AuthPage() {
         </div>
       </aside>
       <section className="auth-form">
-        <div className="eyebrow">WELCOME TO KIKI</div>
+        <div className="eyebrow">WELCOME TO 衣拍即合</div>
         <h2>
           {mode === "register"
             ? "建立你的風格帳號"
@@ -266,7 +266,7 @@ export default function AuthPage() {
               </>
             ) : mode === "login" ? (
               <>
-                登入 KIKI <ArrowUpRight size={18} />
+                登入 衣拍即合 <ArrowUpRight size={18} />
               </>
             ) : mode === "reset" ? (
               "寄送重設郵件"
