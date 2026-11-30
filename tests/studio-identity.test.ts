@@ -13,7 +13,7 @@ import type { Avatar } from "../shared/types";
 const listen = (server: Server) => new Promise<string>(resolve => server.listen(0, "127.0.0.1", () => resolve(`http://127.0.0.1:${(server.address() as AddressInfo).port}`)));
 const close = (server: Server) => new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 
-test("臉孔同步：使用原始照片與指定穿搭、保存與快取、隔離帳號與照片、不自動重送 AI 請求", async t => {
+test("個人分身試穿：沿用既有分身與整套商品、保存與快取、隔離帳號、不自動重送 AI 請求", async t => {
   const previous = { ...process.env };
   const fixture = createSupabaseFixture();
   const supabase = await listen(fixture.server);
@@ -40,7 +40,9 @@ test("臉孔同步：使用原始照片與指定穿搭、保存與快取、隔�
     const userId = data.user!.id;
     const source = `${userId}/photos/original.png`;
     fixture.files.set(source, image);
-    const avatar = { id: randomUUID(), user_id: userId, height: 165, weight: 58, front_path: `${userId}/results/model.webp`, side_path: `${userId}/results/model.webp`, source_path: source };
+    const avatar = { id: randomUUID(), user_id: userId, height: 165, weight: 58, front_path: `${userId}/results/model.webp`, side_path: `${userId}/results/model.webp`, source_path: source as string | null };
+    const modelImage = await sharp(image).tint("#ea9673").png().toBuffer();
+    fixture.files.set(avatar.front_path, modelImage);
     fixture.tables.kiki_avatars.push(avatar);
     const headers = { "Content-Type": "application/json", Authorization: `Bearer ${data.session!.access_token}` };
     const look = { top: "T01", skirt: "S01", bag: "00" };
@@ -56,14 +58,16 @@ test("臉孔同步：使用原始照片與指定穿搭、保存與快取、隔�
     assert.equal(response.status, 201);
     const result = await response.json();
     assert.equal(result.type, "studio-identity");
-    assert.equal(result.source_path, source);
+    assert.equal(result.source_path, avatar.front_path);
     assert.equal(result.outfit, "T01_S01_00.jpg");
     assert.ok(result.result_path.startsWith(`${userId}/results/`));
     assert.equal((await sharp(fixture.files.get(result.result_path)!).metadata()).format, "webp");
     assert.equal(providerCalls, 1);
     assert.equal(providerRequests[0].getAll("image[]").length, 2);
-    assert.match(String(providerRequests[0].get("prompt")), /IMAGE 1 is ONLY the identity reference/);
-    assert.match(String(providerRequests[0].get("prompt")), /Preserve IMAGE 2's exact clothing/);
+    assert.deepEqual(Buffer.from(await (providerRequests[0].getAll("image[]")[0] as Blob).arrayBuffer()), modelImage);
+    assert.match(String(providerRequests[0].get("prompt")), /user's already established full-body avatar/);
+    assert.match(String(providerRequests[0].get("prompt")), /Copy IMAGE 2's exact clothing/);
+    assert.match(String(providerRequests[0].get("prompt")), /body proportions/);
     assert.deepEqual((await (await get()).json()).result.result_path, result.result_path);
     const repeated = await post({ ...look, consent: true, confirmed: true, request_id: randomUUID() });
     assert.equal(repeated.status, 200);
@@ -72,10 +76,13 @@ test("臉孔同步：使用原始照片與指定穿搭、保存與快取、隔�
     const changedLook = await fetch(`${origin}/api/studio/identity?top=T02&skirt=S01&bag=00`, { headers });
     assert.equal((await changedLook.json()).result, null);
     assert.equal(providerCalls, 1);
-    avatar.source_path = `${userId}/photos/replacement.png`;
-    fixture.files.set(avatar.source_path, await sharp(image).tint("#ea9673").png().toBuffer());
+    // Updating the original photo alone must not change the already established avatar.
+    avatar.source_path = null;
+    assert.equal((await (await get()).json()).result.result_path, result.result_path);
+    avatar.front_path = `${userId}/results/replacement.webp`;
+    fixture.files.set(avatar.front_path, image);
     assert.equal((await (await get()).json()).result, null);
-    avatar.source_path = `other-user/photos/private.png`;
+    avatar.front_path = `other-user/results/private.webp`;
     assert.equal((await post({ ...look, consent: true, confirmed: true })).status, 409);
     assert.equal(providerCalls, 1);
     const other = await db.auth.signUp({ email: "studio-other@example.com", password: "StyleDemo2026!" });

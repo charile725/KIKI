@@ -12,15 +12,15 @@ import {
   PartyPopper,
 } from "lucide-react";
 import { useApp } from "../context";
-import { fits, type Body, type Fit } from "../../shared/types";
+import { fits, fitDescriptions, type Body, type Fit } from "../../shared/types";
 import { bodySchema, errorText } from "../../shared/validation";
 import { saveAvatar } from "../lib/data";
 import { ErrorBox, Spinner } from "../components/UI";
 import BodyPreview from "../components/BodyPreview";
 import PhotoCapture, { type PhotoValue } from "../components/PhotoCapture";
 const fitDetails = [
-  ["貼身", "貼合線條，俐落有型", "FITTED"],
-  ["合身", "剛剛好的活動空間", "REGULAR"],
+  ["緊身", fitDescriptions.緊身, "FITTED"],
+  ["合身", fitDescriptions.合身, "REGULAR"],
   ["微寬鬆", "自然放鬆，留一點餘裕", "RELAXED"],
   ["Oversized", "大一點，更有自己的輪廓", "OVERSIZED"],
 ];

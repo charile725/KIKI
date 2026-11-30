@@ -15,7 +15,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useApp } from "../context";
-import { fits, type Fit, type Outfit, type Tryon } from "../../shared/types";
+import { fits, fitDescriptions, type Fit, type Outfit, type Tryon } from "../../shared/types";
 import { deletePrivateData, ensure, updateProfile, bucket } from "../lib/data";
 import { errorText } from "../../shared/validation";
 import { api } from "../lib/api";
@@ -243,7 +243,8 @@ export default function WardrobePage() {
               <div className="no-avatar">
                 <ScanLine size={55} />
                 <h3>你的分身，等你啟動。</h3>
-                <p>先建立分身，就能開始試穿。</p>
+                <p>可直接用預設虛擬模特換搭配，也能選擇建立分身。</p>
+                <Link className="text-link" to="/try-on">進入試穿間</Link>
               </div>
             )}
             {avatar && (
@@ -283,12 +284,17 @@ export default function WardrobePage() {
                 {fits.map((f) => (
                   <button
                     key={f}
+                    aria-pressed={fit === f}
                     className={fit === f ? "selected" : ""}
                     onClick={() => setFit(f)}
                   >
                     {f === fit && <Check size={12} />} {f}
                   </button>
                 ))}
+              </div>
+              <div className="preference-help">
+                <p>緊身｜{fitDescriptions.緊身}</p>
+                <p>合身｜{fitDescriptions.合身}</p>
               </div>
               <label className="checkbox-label">
                 <input

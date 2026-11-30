@@ -1,0 +1,15 @@
+{
+  "origin": "https://ai-sale-alpha.vercel.app",
+  "checks": [
+    {
+      "device": "desktop",
+      "navigation": true,
+      "menu": true,
+      "noPhotoTryon": true,
+      "personalTryon": true,
+      "preference": true
+    }
+  ],
+  "generated": true,
+  "temporaryAccountsRemoved": true
+}

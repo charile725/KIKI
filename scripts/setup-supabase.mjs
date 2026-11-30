@@ -37,6 +37,7 @@ try {
   await client.query(await readFile(new URL("../supabase/migrations/202611140002_demo_catalog.sql", import.meta.url), "utf8"));
   await client.query(await readFile(new URL("../supabase/migrations/202611290001_generation_jobs.sql", import.meta.url), "utf8"));
   await client.query(await readFile(new URL("../supabase/migrations/202611300001_fit_specs.sql", import.meta.url), "utf8"));
+  await client.query(await readFile(new URL("../supabase/migrations/202611300002_fit_preference.sql", import.meta.url), "utf8"));
   await client.query("notify pgrst, 'reload schema'");
   const products = await client.query("select count(*)::int as count from public.kiki_products");
   const policies = await client.query(

@@ -45,9 +45,7 @@
       var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px)
     );
   }
-  .app-shell.is-onboarding {
-    padding-bottom: 0;
-  }
+  .app-shell.is-onboarding { padding-bottom: 0; }
   .page,
   .header-inner {
     width: calc(100% - 32px);
@@ -2067,6 +2065,39 @@
     padding-top: 20px;
     margin-top: 28px;
   }
+}
+
+/* Shared primary tabs and a collapsed function menu on every screen. */
+.header { height: auto; }
+.header-inner { height: 76px; }
+.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.function-menu-toggle { display: flex; width: 44px; height: 44px; flex-shrink: 0; }
+.header .nav.open {
+  position: absolute; top: 76px; left: max(16px, calc((100% - 1328px) / 2)); right: auto;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0;
+  width: min(320px, calc(100vw - 32px)); padding: 12px 20px;
+  border: 1px solid var(--line); border-radius: 0 0 16px 16px;
+  background: #fafbf4; box-shadow: 0 15px 25px #0002; z-index: 50;
+}
+.header .nav > a { height: auto; min-height: 48px; padding: 10px 0; font-size: 15px; }
+.header .nav > a.active:after { display: none; }
+.desktop-primary-nav { display: flex; justify-content: center; gap: 12px; border-top: 1px solid var(--line); }
+.desktop-primary-nav > a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; min-height: 52px; color: #69765d; border-bottom: 3px solid transparent; }
+.desktop-primary-nav strong { font-size: 14px; font-weight: 500; }
+.desktop-primary-nav > a.active { color: #3e5728; border-color: #8ea85f; background: #e2eccf55; }
+.desktop-primary-nav > a > span { display: flex; }
+@media (min-width: 721px) {
+  .agent-anchor { scroll-margin-top: 150px; }
+}
+.preference-help { font-size: 14px; line-height: 1.7; margin: 12px 0; }
+.preference-help p { margin: 5px 0; }
+@media (max-width: 720px) {
+  .desktop-primary-nav { display: none; }
+  .header-inner { height: 60px; gap: 6px; }
+  .header-brand { gap: 4px; }
+  .header .brand { font-size: 23px; }
+  .header .brand > span { margin-left: 2px; font-size: 21px; }
+  .header .nav.open { top: var(--mobile-header-height); left: 16px; }
 }
 
 @media (max-width: 360px) {

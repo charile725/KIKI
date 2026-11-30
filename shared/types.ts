@@ -1,5 +1,13 @@
-export const fits = ["貼身", "合身", "微寬鬆", "Oversized"] as const;
+export const fits = ["緊身", "合身", "微寬鬆", "Oversized"] as const;
 export type Fit = (typeof fits)[number];
+// Profile preferences are independent of product labels, which may still say 貼身.
+export function normalizeFit(fit: Fit | "貼身"): Fit {
+  return fit === "貼身" ? "緊身" : fit;
+}
+export const fitDescriptions: Partial<Record<Fit, string>> = {
+  緊身: "衣服貼著身體，能看出身形線條。",
+  合身: "衣服順著身形，還留有一點活動空間。",
+};
 export interface ProductSize {
   label: string;
   chest: number;
@@ -19,7 +27,7 @@ export interface Product {
   color: string;
   color_hex: string;
   colors: { name: string; hex: string }[];
-  fit: Fit;
+  fit: Fit | "貼身";
   sizes: ProductSize[];
   tags: string[];
   description: string;

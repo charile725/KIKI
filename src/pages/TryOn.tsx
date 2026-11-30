@@ -269,8 +269,8 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
           <h1>你的風格，現在試穿。</h1>
           <p>先選喜歡的單品，再看看它們一起穿上的樣子。</p>
         </div>
-        <Link className="text-link" to={avatar ? "/products" : "/avatar"}>
-          {avatar ? "使用我的分身試穿" : "建立我的照片分身"}
+        <Link className="text-link" to="/model">
+          {avatar ? "查看我的分身" : "建立我的分身"}
           <ArrowUpRight size={16} />
         </Link>
         <Link className="text-link" to="/experience">
@@ -280,9 +280,9 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
       <div className="studio-mode">
         <span>
           <i className="status-dot" />
-          {identity.path ? "虛擬試穿間 · 已同步你的照片臉孔" : "虛擬試穿間 · 示範模特兒"}
+          {identity.path ? "虛擬試穿間 · 我的分身" : "虛擬試穿間 · 預設虛擬模特"}
         </span>
-        <p>選好喜歡的搭配，可將已上傳照片的臉孔同步到示範模特兒。</p>
+        <p>免上傳照片，即可自由換搭配；已有分身，也能試穿目前選好的整套商品。</p>
       </div>
       <div className="studio-layout">
         <section className="studio-selection" aria-label="試穿單品">
@@ -380,7 +380,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
                   />
                 );
               })}
-              {identity.path && <PrivateImage key={identity.path} path={identity.path} alt={`你的照片臉孔穿搭預覽：${selected.map(i => i.name).join("、")}`} className="studio-identity-outfit" />}
+              {identity.path && <PrivateImage key={identity.path} path={identity.path} alt={`我的分身試穿預覽：${selected.map(i => i.name).join("、")}`} className="studio-identity-outfit" />}
               {mask && !identity.path && (
                 <div
                   className="studio-scan"
@@ -466,7 +466,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
           <p className="studio-note">
             AI 款式試穿預覽 · 不代表個人身形或實際尺碼效果
           </p>
-          {!isScripted && <a className="text-link studio-identity-link" href="#studio-identity"><Sparkles size={14} />{identity.path ? "查看照片臉孔同步" : "同步我的照片臉孔"}</a>}
+          {!isScripted && <a className="text-link studio-identity-link" href="#studio-identity"><Sparkles size={14} />{identity.path ? "查看我的試穿預覽" : "個人分身試穿（選用）"}</a>}
         </section>
         <aside className="studio-details">
           {identity.controls}
@@ -618,7 +618,7 @@ export default function TryOnPage({ filmTime }: { filmTime?: number }) {
         </button>
         <span className="eyebrow">衣拍即合 / YOUR LOOK</span>
         <h2 id="studio-dialog-title">把喜歡的搭配記下來。</h2>
-        {identity.path ? <PrivateImage path={identity.path} className="studio-dialog-preview" alt="目前已同步臉孔的整套穿搭" /> : <img
+        {identity.path ? <PrivateImage path={identity.path} className="studio-dialog-preview" alt="我的分身與目前整套搭配" /> : <img
           className="studio-dialog-preview"
           src={`/try-on/${file}`}
           alt="目前的整套穿搭"

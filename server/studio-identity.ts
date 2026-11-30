@@ -17,9 +17,9 @@ export const studioIdentitySchema = z.object({
 }).refine(validStudioLook, { message: "請選擇有效的示範穿搭。" });
 
 export function studioIdentitySource(avatar: Avatar): string | null {
-  const path = avatar.source_path || avatar.front_path;
-  return path.startsWith(`${avatar.user_id}/photos/`) &&
-    /^[a-zA-Z0-9-]+\/photos\/[a-zA-Z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(path) ? path : null;
+  const path = avatar.front_path;
+  return path.startsWith(`${avatar.user_id}/`) &&
+    /^[a-zA-Z0-9-]+\/(?:photos|results)\/[a-zA-Z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(path) ? path : null;
 }
 
 export async function studioIdentityInput(photo: Buffer, look: { top: string; skirt: string; bag: string }, sourcePath: string) {
@@ -29,17 +29,17 @@ export async function studioIdentityInput(photo: Buffer, look: { top: string; sk
   if (!["jpeg", "png", "webp"].includes(meta.format || "") || !meta.width || !meta.height || Math.min(meta.width, meta.height) < 400)
     throw new ServiceError(400, "請提供至少 400 × 400 的 JPG、PNG 或 WebP 照片。", true);
   const outfit = await readFile(resolve("public/try-on", studioFile(look)));
-  const hash = fingerprint({ version: 1, type: "studio-identity", source: sourcePath, photo: imageHash(photo), outfit: imageHash(outfit), settings: modelSettings() });
+  const hash = fingerprint({ version: 2, type: "studio-identity", source: sourcePath, photo: imageHash(photo), outfit: imageHash(outfit), settings: modelSettings() });
   return { hash, photo, outfit };
 }
 
 export async function generateStudioIdentity(input: { photo: Buffer; outfit: Buffer }): Promise<Buffer> {
-  if (modelMode() !== "ai") throw new ServiceError(503, "臉孔同步服務尚未啟用，請稍後再試。", true);
+  if (modelMode() !== "ai") throw new ServiceError(503, "個人分身試穿暫時無法使用，請稍後再試。", true);
   requireModelService();
   const prompt = [
-    "Edit IMAGE 2, the full-body studio outfit photograph. IMAGE 1 is ONLY the identity reference uploaded by the user.",
-    "Replace the studio model's face with the identity from IMAGE 1. Preserve the reference person's facial features, skin tone and recognizable identity. Blend the face naturally with the target head angle and lighting. Do not beautify or change age.",
-    "Preserve IMAGE 2's exact clothing, neckline, seams, fabric, colors, accessories, bag, pose, body proportions, hair framing, camera framing, lighting and background. Do not copy clothing or background from IMAGE 1. Do not change the studio model's body to imply the user's measurements.",
+    "Edit IMAGE 1, the user's already established full-body avatar. IMAGE 2 is ONLY the reference for the currently selected complete outfit.",
+    "Dress the avatar from IMAGE 1 in the complete outfit from IMAGE 2. Preserve IMAGE 1's identity, facial features, skin tone, hair, body proportions, pose and framing. Do not replace the avatar with the studio model. Do not beautify or change age.",
+    "Copy IMAGE 2's exact clothing, neckline, seams, fabric, colors, accessories and bag onto the avatar. Include every selected garment and bag; if IMAGE 2 has no bag, do not add one. Adapt garment drape naturally to the avatar while preserving product details. Do not keep clothing or accessories from IMAGE 1.",
     "Return exactly one photorealistic full-body portrait with the entire head and shoes visible. No text, logos, extra people or extra accessories.",
   ].join("\n");
   if (modelProvider() === "openai") return generateOpenAIImage(prompt, [input.photo, input.outfit]);

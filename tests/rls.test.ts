@@ -30,7 +30,16 @@ test("PostgreSQL Migration 與資料／Storage RLS 隔離（PGlite；非 Supabas
         "utf8",
       ),
     );
-    await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${a}','{"display_name":"A"}'),('${b}','{"display_name":"B"}');
+    await db.exec(`insert into auth.users(id,raw_user_meta_data) values ('${a}','{"display_name":"A"}'),('${b}','{"display_name":"B"}');`);
+    await db.exec(`update public.kiki_profiles set fit_preference='貼身' where user_id='${a}';`);
+    const preferenceMigration = await readFile("supabase/migrations/202611300002_fit_preference.sql", "utf8");
+    await db.exec(preferenceMigration);
+    await db.exec(preferenceMigration); // Reapplying an upgrade is safe.
+    assert.equal((await db.query<{ fit_preference: string }>(`select fit_preference from public.kiki_profiles where user_id='${a}'`)).rows[0].fit_preference, "緊身");
+    await db.exec(`update public.kiki_profiles set fit_preference='貼身' where user_id='${b}';`);
+    assert.equal((await db.query<{ fit_preference: string }>(`select fit_preference from public.kiki_profiles where user_id='${b}'`)).rows[0].fit_preference, "緊身");
+    assert.equal((await db.query<{ fit: string }>(`select fit from public.kiki_products where id='sculpt-top'`)).rows[0].fit, "貼身");
+    await db.exec(`
       insert into public.kiki_avatars(id,user_id,front_path,side_path,height,weight) values('${a}','${a}','${a}/photos/front.jpg','${a}/photos/side.jpg',165,58);
       insert into storage.objects(bucket_id,name) values('kiki-private','${a}/photos/front.jpg');
       set role authenticated; select set_config('request.jwt.claim.sub','${b}',false);`);

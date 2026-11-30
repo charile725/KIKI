@@ -1,4 +1,5 @@
 import type { Body, Fit, Product } from "./types";
+import { normalizeFit } from "./types";
 import { estimateBody, type MeasurementKey } from "./body-estimation";
 
 export type FitScore = -2 | -1 | 0 | 1 | 2;
@@ -15,13 +16,14 @@ export interface FitMetric {
 const tightness = ["偏緊", "稍緊", "剛剛好", "稍鬆", "偏鬆"] as const;
 const breadth = ["偏窄", "稍窄", "剛好", "稍寬", "偏寬"] as const;
 const length = ["偏短", "稍短", "剛好", "稍長", "偏長"] as const;
-const ease: Record<Fit, number> = { 貼身: 4, 合身: 10, 微寬鬆: 16, Oversized: 24 };
-const shoulderEase: Record<Fit, number> = { 貼身: 0, 合身: 1, 微寬鬆: 3, Oversized: 6 };
-const lengthEase: Record<Fit, number> = { 貼身: -1, 合身: 0, 微寬鬆: 2, Oversized: 4 };
+const ease: Record<Fit, number> = { 緊身: 4, 合身: 10, 微寬鬆: 16, Oversized: 24 };
+const shoulderEase: Record<Fit, number> = { 緊身: 0, 合身: 1, 微寬鬆: 3, Oversized: 6 };
+const lengthEase: Record<Fit, number> = { 緊身: -1, 合身: 0, 微寬鬆: 2, Oversized: 4 };
 const r = (value: number) => Math.round(value * 10) / 10;
 const n = (value: number) => value > 0 ? `+${r(value)}` : `${r(value)}`;
 
-export function analyzeFit(product: Product, sizeLabel: string, preference: Fit = "合身", body: Body | null = null) {
+export function analyzeFit(product: Product, sizeLabel: string, savedPreference: Fit | "貼身" = "合身", body: Body | null = null) {
+  const preference = normalizeFit(savedPreference);
   const size = product.sizes.find(item => item.label === sizeLabel);
   const human = estimateBody(body);
   const actual = human.measurements;

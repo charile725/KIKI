@@ -35,7 +35,7 @@ export function useMobileKeyboard() {
   }, []);
 }
 
-export default function MobileNavigation() {
+export default function MobileNavigation({ placement = "mobile" }: { placement?: "mobile" | "desktop" }) {
   const { pathname, search } = useLocation();
   const agent =
     pathname === "/products" &&
@@ -68,7 +68,7 @@ export default function MobileNavigation() {
     },
   ];
   return (
-    <nav className="mobile-bottom-nav" aria-label="手機底部導覽">
+    <nav className={placement === "desktop" ? "desktop-primary-nav" : "mobile-bottom-nav"} aria-label={placement === "desktop" ? "電腦頂部導覽" : "手機底部導覽"}>
       {items.map(({ to, label, Icon, active }) => (
         <Link
           key={to}

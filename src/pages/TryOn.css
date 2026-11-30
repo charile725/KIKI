@@ -650,7 +650,7 @@
     top: auto;
   }
 }
-.studio-identity { margin-bottom: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: left; scroll-margin-top: 100px; }
+.studio-identity { margin-bottom: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: left; scroll-margin-top: 150px; }
 .studio-identity-link { display: flex; justify-content: center; margin-top: 8px; font-size: 12px; }
 .studio-identity-heading { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .studio-identity p { margin: 10px 0; font-size: 12px; line-height: 1.8; }

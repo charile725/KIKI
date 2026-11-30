@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { fits } from "./types.js";
+import { fits, normalizeFit } from "./types.js";
 export const bodySchema = z.object({
   height: z
     .number()
@@ -18,7 +18,7 @@ export const bodySchema = z.object({
 });
 export const profileSchema = z.object({
   display_name: z.string().trim().min(1).max(40),
-  fit_preference: z.enum(fits),
+  fit_preference: z.union([z.enum(fits), z.literal("貼身")]).transform(normalizeFit),
   personalize: z.boolean(),
   external_ai_consent: z.boolean(),
 });

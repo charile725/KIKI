@@ -77,22 +77,38 @@ function Header() {
   const { session, profile, db, toast } = useApp();
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => setOpen(false), [location.pathname, location.search]);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
   return (
     <header className="header">
       <div className="header-inner">
-        <Link className="brand" to="/" aria-label="衣拍即合 首頁">
-          衣拍即合<span>✳</span>
-          <small>YOUR STYLE, REIMAGINED.</small>
-        </Link>
-        <nav className={open ? "nav open" : "nav"} aria-label="主選單">
+        <div className="header-brand">
+          <button
+            className="icon-btn function-menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "關閉選單" : "開啟選單"}
+            aria-expanded={open}
+            aria-controls="function-menu"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+          <Link className="brand" to="/" aria-label="衣拍即合 首頁">
+            衣拍即合<span>✳</span>
+            <small>YOUR STYLE, REIMAGINED.</small>
+          </Link>
+        </div>
+        {open && <nav id="function-menu" className="nav open" aria-label="功能選單" onClick={() => setOpen(false)}>
           <NavLink to="/products">探索商品</NavLink>
           <NavLink to="/try-on">示範試穿間</NavLink>
           <NavLink to="/model">
             AI 分身工作室 <span className="tiny-new">NEW</span>
           </NavLink>
           <NavLink to="/wardrobe">我的衣櫃</NavLink>
-        </nav>
+        </nav>}
         <div className="header-actions">
           <Link
             className="closet-icon icon-btn"
@@ -124,16 +140,9 @@ function Header() {
               登入 / 註冊 <ArrowUpRight size={15} />
             </Link>
           )}
-          <button
-            className="icon-btn mobile-menu"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "關閉選單" : "開啟選單"}
-            aria-expanded={open}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </div>
       </div>
+      <MobileNavigation placement="desktop" />
     </header>
   );
 }
@@ -321,12 +330,6 @@ function Footer() {
             更多你自己的樣子。
           </p>
         </div>
-        <div className="footer-links">
-          <Link to="/try-on">虛擬試穿間</Link>
-          <Link to="/products">探索商品</Link>
-          <Link to="/avatar">分身工作室</Link>
-          <Link to="/wardrobe">我的衣櫃</Link>
-        </div>
         <div>
           <ModeBadge />{" "}
           <p className="disclaimer">
@@ -349,7 +352,7 @@ export default function App() {
   const location = useLocation();
   useMobileKeyboard();
   const onboarding =
-    location.pathname === "/avatar" || location.pathname === "/auth" || location.pathname === "/model";
+    location.pathname === "/avatar" || location.pathname === "/auth";
   const fitting = location.pathname.startsWith("/fitting/");
   const experienceFilm = location.pathname === "/experience" && (new URLSearchParams(location.search).has("film") || new URLSearchParams(location.search).has("capture"));
   useEffect(() => {

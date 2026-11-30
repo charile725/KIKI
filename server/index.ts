@@ -231,20 +231,20 @@ export async function handler(req: IncomingMessage, res: ServerResponse) {
         if (!parsed.success) throw new HttpError(400, "請選擇有效的示範穿搭。");
         if (modelMode() !== "ai") {
           if (!writing) return send(res, 200, { result: null });
-          throw new HttpError(503, "臉孔同步服務尚未啟用，請稍後再試。");
+          throw new HttpError(503, "個人分身試穿暫時無法使用，請稍後再試。");
         }
         if (writing && (!parsed.data.confirmed || !parsed.data.consent))
-          throw new HttpError(400, "請先同意使用本次照片，並確認同步一張穿搭圖。");
+          throw new HttpError(400, "請先同意使用本次分身圖片，並確認製作一張試穿預覽。");
         const { data: avatar, error } = await db.from("kiki_avatars").select("*").eq("user_id", user.id).maybeSingle();
         check(error);
         const source = avatar ? studioIdentitySource(avatar as Avatar) : null;
         if (!source) {
           if (!writing) return send(res, 200, { result: null });
-          throw new HttpError(409, "請先在分身工作室上傳你的照片，再同步臉孔。");
+          throw new HttpError(409, "請先建立我的分身，或繼續使用預設虛擬模特換搭配。");
         }
         const downloaded = await db.storage.from("kiki-private").download(source);
         check(downloaded.error);
-        if (!downloaded.data) throw new HttpError(400, "找不到原始照片，請重新上傳。");
+        if (!downloaded.data) throw new HttpError(400, "找不到分身圖片，請至我的模特確認。");
         const input = await studioIdentityInput(Buffer.from(await downloaded.data.arrayBuffer()), parsed.data, source);
         if (!writing) {
           const job = await findGenerationByFingerprint(user.id, "tryon", input.hash);

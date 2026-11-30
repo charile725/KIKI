@@ -10,9 +10,9 @@ import { errorText } from "../../shared/validation";
 import { ErrorBox, Modal, PrivateImage, Spinner } from "./UI";
 
 export function useStudioIdentity(look: StudioLook, enabled: boolean, onStart: () => void) {
-  const { db, session, avatar, config, toast } = useApp();
-  const photoPath = avatar?.source_path || avatar?.front_path;
-  const source = photoPath?.startsWith(`${session?.user.id}/photos/`) ? photoPath : "";
+  const { db, session, avatar, config } = useApp();
+  const avatarPath = avatar?.front_path;
+  const source = avatarPath?.startsWith(`${session?.user.id}/`) ? avatarPath : "";
   const file = studioFile(look);
   const owner = `${session?.user.id}:${source}`;
   const currentOwner = useRef(owner);
@@ -26,7 +26,6 @@ export function useStudioIdentity(look: StudioLook, enabled: boolean, onStart: (
   const generation = useGeneration<StudioIdentityResult>("tryon", result => {
     if (result.type !== "studio-identity" || result.source_path !== source) return;
     setResults(previous => ({ ...previous, [`${owner}:${result.outfit}`]: result.result_path }));
-    toast("照片臉孔已同步到這套穿搭。");
   }, "studio-identity");
   const path = enabled ? results[`${owner}:${file}`] || "" : "";
   const available = config?.studioIdentityAvailable;
@@ -50,27 +49,27 @@ export function useStudioIdentity(look: StudioLook, enabled: boolean, onStart: (
     return () => { live = false; };
   }, [db, enabled, owner, source, file, available, look.top, look.skirt, look.bag]);
 
-  const controls = enabled && <section className="studio-identity" id="studio-identity" aria-label="照片臉孔同步">
-    <div className="studio-identity-heading"><Sparkles size={17} /><strong>把你的樣貌，帶進試穿間。</strong></div>
+  const controls = enabled && <section className="studio-identity" id="studio-identity" aria-label="我的分身試穿">
+    <div className="studio-identity-heading"><Sparkles size={17} /><strong>{source ? "在自己的分身上，看看這套搭配。" : "先用預設模特，自由試搭。"}</strong></div>
     {source ? <>
-      <div className="studio-identity-source"><PrivateImage path={source} alt="已連結的原始照片" /><p>已連結你上傳的照片。<br />{path ? "這套穿搭已同步你的臉孔。" : "選好搭配後，將模特臉孔換成你的樣貌。"}</p></div>
-      {checking && <Spinner label="正在讀取已同步的穿搭" />}
-      {generation.busy ? <div role="status"><Spinner label="正在同步照片臉孔" /><p>完成後會保存這套穿搭，重新整理可繼續查看。</p></div> : available && !path && <button className="btn btn-dark full" disabled={checking} onClick={() => {
+      <div className="studio-identity-source"><PrivateImage path={source} alt="我的分身" /><p>{path ? "這套搭配的試穿預覽已準備好。" : "沿用你的分身與目前選好的整套商品，看看穿在自己身上的效果。"}</p></div>
+      {checking && <Spinner label="正在準備試穿預覽…" />}
+      {generation.busy ? <div role="status"><Spinner label="正在準備試穿預覽…" /></div> : available && !path && <button className="btn btn-dark full" disabled={checking} onClick={() => {
         onStart(); setConsent(false); setReviewedFile(file); setConfirming(true); generation.setError("");
-      }}><Sparkles size={16} />同步照片臉孔到這套穿搭</button>}
-      {!available && <p className="studio-note">臉孔同步服務尚未啟用。</p>}
-      <Link className="text-link" to="/model">更新我的照片 →</Link>
-    </> : <><p>先在分身工作室上傳照片，這裡會自動連結同一張照片。</p><Link className="text-link" to="/model">上傳我的照片 →</Link></>}
+      }}><Sparkles size={16} />用我的分身試穿</button>}
+      {!available && <p className="studio-note">個人分身試穿暫時無法使用，你可以繼續用預設虛擬模特換搭配。</p>}
+      <Link className="text-link" to="/model">查看我的分身</Link>
+    </> : <><p>直接用預設虛擬模特選商品、換搭配，查看整套效果，不需要上傳照片。也可以選擇建立自己的分身。</p><Link className="text-link" to="/model">建立我的分身</Link></>}
     {(loadError || generation.error) && <ErrorBox message={loadError || generation.error} />}
-    <p className="studio-note">換搭配後可同步新穿搭；已保存的結果會直接載入。臉孔預覽不代表個人身形或實際尺寸。</p>
-    {confirming && <Modal title="同步你的照片臉孔" onClose={() => setConfirming(false)}>
-      <p>使用已上傳的原始照片，將臉孔同步到目前這套穿搭，保留衣服、包包與示範站姿。</p>
-      <div className="studio-identity-review"><PrivateImage path={source} alt="本次臉孔參考照片" /><img src={`/try-on/${reviewedFile}`} alt="本次同步的示範穿搭" /></div>
-      <label className="checkbox-label"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /><span>同意將這張照片傳送至 AI 服務，並同步一張穿搭圖。</span></label>
+    <p className="studio-note">試穿預覽供搭配參考，實際尺寸請對照商品尺碼表。</p>
+    {confirming && <Modal title="用我的分身試穿" onClose={() => setConfirming(false)}>
+      <p>使用已建立的分身，試穿目前選好的整套搭配。請確認以下分身與商品。</p>
+      <div className="studio-identity-review"><PrivateImage path={source} alt="本次試穿的分身" /><img src={`/try-on/${reviewedFile}`} alt="本次選好的整套搭配" /></div>
+      <label className="checkbox-label"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /><span>同意將分身圖片（可能包含我的照片樣貌）及這套搭配傳送至 AI 服務，製作一張試穿預覽。</span></label>
       <button className="btn btn-dark full" disabled={!consent || generation.busy || reviewedFile !== file} onClick={() => {
         setConfirming(false);
         void generation.submit("/api/studio/identity", { ...look, consent: true });
-      }}>確認並同步這套穿搭</button>
+      }}>確認並試穿這套搭配</button>
     </Modal>}
   </section>;
   return { path, controls, busy: generation.busy };

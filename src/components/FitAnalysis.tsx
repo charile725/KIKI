@@ -27,7 +27,7 @@ export default function FitAnalysis({ product, size, preference, body, personali
     {showHelp && <div className="fit-analysis-help" id={`${id}-help`}>
       <p><strong>如何估算身形</strong>：使用 ANSUR II 的 6,068 筆公開成年人體量測（4,082 男、1,986 女）。先選身高 ±4 cm、體重 ±5 kg 的族群；不足 20 人時取標準化距離最近的 40 人，以 1／(1＋距離平方) 加權平均。身高差除以 4、體重差除以 5；不從照片推測性別。原始長度 mm 與體重 0.1 kg 均除以 10。</p>
       <p>本次參考 {human.cohort.count} 人：身高 {human.cohort.heightRange.map(value => value.toFixed(1)).join("–")} cm、體重 {human.cohort.weightRange.map(value => value.toFixed(1)).join("–")} kg{human.cohort.nearestFallback ? "，採最近鄰補足" : ""}。來源是美軍成年族群，並非台灣一般人口；估算不是個人量測{human.cohort.outOfRange ? "，你的身高體重與樣本較遠，建議補填實際數據" : ""}。</p>
-      <p><strong>比較方法</strong>：合身度比較服裝胸圍與身體胸圍加偏好鬆量（貼身 4、合身 10、微寬鬆 16、Oversized 24 cm），每 6 cm 為一分；本款設計修正 {product.fit_ease_adjustment || 0} cm。肩寬比較肩點寬度，加入偏好空間 0／1／3／6 cm，落肩款另加 4 cm 設計空間，每 2.5 cm 為一分。版型以胸圍 75% 與肩寬 25% 合計，隨尺碼重新計算。</p>
+      <p><strong>比較方法</strong>：合身度比較服裝胸圍與身體胸圍加偏好鬆量（緊身 4、合身 10、微寬鬆 16、Oversized 24 cm），每 6 cm 為一分；本款設計修正 {product.fit_ease_adjustment || 0} cm。肩寬比較肩點寬度，加入偏好空間 0／1／3／6 cm，落肩款另加 4 cm 設計空間，每 2.5 cm 為一分。版型以胸圍 75% 與肩寬 25% 合計，隨尺碼重新計算。</p>
       <p>袖長以肩點到手腕臂長為基準，補上「商品肩寬減身體肩寬」的一半作為肩線位移；短袖目標為臂長 36%。長袖每 2.5 cm、短袖每 2 cm 為一分。衣長以頸點至腰線背長，加短版 12／一般 20／長版 26 cm 與偏好修正 −1／0／2／4 cm，每 3 cm 為一分。以上鬆量與覆蓋長度為本站選碼規則，並非統計資料直接定義的合身保證。</p>
       <p>分數四捨五入至 −2～+2；0 為符合基準。肩寬以窄／寬、袖長與衣長以短／長描述。圓點對齊上方同分數的刻度；每項下方列出實際差值。服裝尺寸使用本頁尺寸表；示範商品規格不是實測商品。此分析完全在本機計算，切換尺寸不呼叫出圖 API。</p>
       <ul>{anthropometrySources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul>

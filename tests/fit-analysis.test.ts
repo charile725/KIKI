@@ -2,10 +2,29 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { analyzeFit } from "../shared/fit-analysis";
 import { catalog } from "../shared/catalog";
+import { profileSchema } from "../shared/validation";
+import { demoRecommend } from "../server/recommend";
+import type { Profile } from "../shared/types";
 
 const blazer = catalog[0];
 const body = { height: 168, weight: 60, chest: 92 };
 const chestScore = (size: string) => analyzeFit(blazer, size, "微寬鬆", body).metrics[2].score;
+
+test("舊貼身偏好與緊身計算一致，與合身有不同鬆量，推薦仍匹配商品貼身版型", () => {
+  const legacy = analyzeFit(blazer, "S", "貼身", body);
+  const current = analyzeFit(blazer, "S", "緊身", body);
+  assert.deepEqual(legacy, current);
+  assert.equal(current.targets.chest, body.chest + 4);
+  assert.equal(analyzeFit(blazer, "S", "合身", body).targets.chest, body.chest + 10);
+  const profile = profileSchema.parse({ display_name: "測試", fit_preference: "貼身", personalize: true, external_ai_consent: false });
+  assert.equal(profile.fit_preference, "緊身");
+  const recommendation = demoRecommend("推薦上衣", catalog, { ...profile, user_id: "test" }, null);
+  const match = recommendation.recommendations.find(item => item.product_id === "sculpt-top");
+  assert.ok(match);
+  assert.match(match.reason, /符合你偏好的緊身/);
+  assert.equal(catalog.find(item => item.id === "sculpt-top")!.fit, "貼身");
+  assert.deepEqual(recommendation, demoRecommend("推薦上衣", catalog, { ...profile, fit_preference: "貼身" } as unknown as Profile, null));
+});
 
 test("胸圍分析隨尺寸變更，正負方向符合鬆緊且限制在五個刻度", () => {
   assert.equal(chestScore("S"), -1);

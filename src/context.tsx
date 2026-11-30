@@ -13,6 +13,7 @@ import {
   type SupabaseClient,
 } from "@supabase/supabase-js";
 import type { AppConfig, Avatar, Product, Profile } from "../shared/types";
+import { normalizeFit } from "../shared/types";
 import { api } from "./lib/api";
 import { ensure } from "./lib/data";
 import { errorText } from "../shared/validation";
@@ -151,7 +152,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ensure(error);
       return refresh();
     }
-    setProfile(p.data as Profile);
+    setProfile({ ...p.data, fit_preference: normalizeFit(p.data.fit_preference) } as Profile);
     setAvatar(a.data as Avatar | null);
     setFavorites((f.data || []).map((x) => x.product_id));
     setUserError("");

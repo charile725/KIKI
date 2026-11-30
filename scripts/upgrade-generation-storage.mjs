@@ -16,5 +16,6 @@ try {
   await client.connect();
   await client.query(await readFile(new URL("../supabase/migrations/202611290001_generation_jobs.sql", import.meta.url), "utf8"));
   await client.query(await readFile(new URL("../supabase/migrations/202611300001_fit_specs.sql", import.meta.url), "utf8"));
+  await client.query(await readFile(new URL("../supabase/migrations/202611300002_fit_preference.sql", import.meta.url), "utf8"));
   console.log("Generation records, body measurements and garment fit specifications are ready. Existing user data preserved. No image API called.");
 } finally { await client.end(); }
