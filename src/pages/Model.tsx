@@ -4,10 +4,10 @@ import { ArrowUpRight, Camera, Check, SlidersHorizontal, Sparkles } from "lucide
 import { useApp } from "../context";
 import { ErrorBox, Modal, PrivateImage, Spinner } from "../components/UI";
 import PhotoCapture, { type PhotoValue } from "../components/PhotoCapture";
-import { bucket, ensure } from "../lib/data";
+import { bucket, ensure, updateProfile } from "../lib/data";
 import { useGeneration } from "../lib/generation";
 import { bodySchema, errorText } from "../../shared/validation";
-import type { Avatar, Body, GenerationResult } from "../../shared/types";
+import { fits, normalizeFit, type Avatar, type Body, type Fit, type GenerationResult } from "../../shared/types";
 import "./Model.css";
 
 const fields: Array<[keyof Body, string, string, number, number]> = [
@@ -18,7 +18,12 @@ const fields: Array<[keyof Body, string, string, number, number]> = [
 ];
 
 export default function ModelPage() {
-  const { db, session, avatar, config, refresh, toast } = useApp();
+  const { db, session, avatar, profile, config, refresh, toast } = useApp();
+  const savedFit = profile?.fit_preference ? normalizeFit(profile.fit_preference) : "";
+  // New profiles have a database default; creating a model still requires an explicit choice.
+  const [fit, setFit] = useState<Fit | "">(avatar && fits.includes(savedFit as Fit) ? savedFit : "");
+  const [fitError, setFitError] = useState(false);
+  const firstFitRef = useRef<HTMLInputElement>(null);
   const [method, setMethod] = useState<"photo" | "body">("photo");
   const [photo, setPhoto] = useState<PhotoValue | null>(null);
   const photoRef = useRef<PhotoValue | null>(null);
@@ -60,23 +65,32 @@ export default function ModelPage() {
     setPhoto(value);
     setLocalError("");
   }
+  function requireFit() {
+    setFitError(!fit);
+    if (!fit) firstFitRef.current?.focus();
+    return fit;
+  }
   function review(event: FormEvent) {
     event.preventDefault();
     if (busy || uploadingRef.current) return;
     setLocalError("");
     generation.setError("");
+    if (!requireFit()) return;
     if (method === "photo" && !photo?.confirmed) { setLocalError("請先拍照或上傳照片，並確認使用這張照片。"); return; }
     try { bodySchema.parse(body); setConfirming(true); }
     catch (cause) { setLocalError(errorText(cause)); }
   }
   async function saveMeasurements() {
     if (!db || !session || !result || busy || uploadingRef.current) return;
+    const selectedFit = requireFit();
+    if (!selectedFit) return;
     uploadingRef.current = true;
     setSavingMeasurements(true);
     setLocalError("");
     generation.setError("");
     try {
       const parsed = bodySchema.parse(body);
+      await updateProfile(db, session.user.id, { fit_preference: selectedFit });
       const { data, error } = await db.from("kiki_avatars").update({
         ...parsed, shoulder: parsed.shoulder ?? null, chest: parsed.chest ?? null,
         waist: parsed.waist ?? null, hip: parsed.hip ?? null, arm: parsed.arm ?? null, torso: parsed.torso ?? null,
@@ -91,6 +105,8 @@ export default function ModelPage() {
   }
   async function generate() {
     if (!db || !session || busy || uploadingRef.current) return;
+    const selectedFit = requireFit();
+    if (!selectedFit) { setConfirming(false); return; }
     if (config?.modelMode === "ai" && !consent) return;
     uploadingRef.current = true;
     setUploading(true);
@@ -107,6 +123,7 @@ export default function ModelPage() {
         }
         sourcePath = uploadRef.current!.path;
       }
+      await updateProfile(db, session.user.id, { fit_preference: selectedFit });
       setConfirming(false);
       await generation.submit("/api/models", { body: parsed, source_path: sourcePath, description, consent });
     } catch (cause) { setLocalError(errorText(cause)); }
@@ -138,10 +155,23 @@ export default function ModelPage() {
           {method === "photo" && <PhotoCapture kind="front" value={photo} onChange={changePhoto} />}
           <div className="model-details">
             <h2>{method === "photo" ? "一張清楚的全身照，就從你開始。" : "輸入你的身形。"}</h2>
-            <p className="muted">{method === "photo" ? "正面站立、光線均勻，讓頭頂到鞋底完整入鏡。避免厚外套、遮擋或美顏濾鏡，生成效果會更穩定。下方身形資料可調整。" : "身高與體重為必填，其餘選填。沒有照片時會生成一般成年模特，不會還原你的個人長相。"}</p>
+            <p className="muted">{method === "photo" ? "正面站立、光線均勻，讓頭頂到鞋底完整入鏡。避免厚外套、遮擋或美顏濾鏡，生成效果會更穩定。身高、體重與穿著偏好為必填，其餘身體數據選填。" : "身高、體重與穿著偏好為必填，其餘身體數據選填。沒有照片時會生成一般成年模特，不會還原你的個人長相。"}</p>
             <div className="two-fields">
-              {fields.filter((_, index) => method === "body" || measurementsOpen || index < 2).map(([key, label, unit, min, max]) => <label key={key}>{label}{key !== "height" && key !== "weight" ? "（選填）" : ""}<div className="unit-input"><input type="number" aria-label={label} min={min} max={max} step="0.1" required={key === "height" || key === "weight"} value={body[key] ?? ""} onChange={(event) => setBody({ ...body, [key]: event.target.value === "" ? undefined : Number(event.target.value) })} /><span>{unit}</span></div></label>)}
+              {fields.slice(0, 2).map(([key, label, unit, min, max]) => <label key={key}>{label}（必填）<div className="unit-input"><input type="number" aria-label={label} min={min} max={max} step="0.1" required value={body[key] ?? ""} onChange={(event) => setBody({ ...body, [key]: event.target.value === "" ? undefined : Number(event.target.value) })} /><span>{unit}</span></div></label>)}
             </div>
+            <fieldset className="model-fit" role="radiogroup" aria-labelledby="model-fit-label" aria-required="true" aria-invalid={fitError} aria-describedby={fitError ? "model-fit-error" : undefined}>
+              <legend id="model-fit-label">穿著偏好（必填）</legend>
+              <div className="model-fit-options">
+                {fits.map((option, index) => <label key={option} className={fit === option ? "selected" : ""}>
+                  <input ref={index === 0 ? firstFitRef : undefined} type="radio" name="fit-preference" value={option} checked={fit === option} onChange={() => { setFit(option); setFitError(false); }} />
+                  <span>{option}</span>
+                </label>)}
+              </div>
+              {fitError && <p id="model-fit-error" className="model-fit-error" role="alert">請選擇你的穿著偏好</p>}
+            </fieldset>
+            {(method === "body" || measurementsOpen) && <div className="two-fields">
+              {fields.slice(2).map(([key, label, unit, min, max]) => <label key={key}>{label}（選填）<div className="unit-input"><input type="number" aria-label={label} min={min} max={max} step="0.1" value={body[key] ?? ""} onChange={(event) => setBody({ ...body, [key]: event.target.value === "" ? undefined : Number(event.target.value) })} /><span>{unit}</span></div></label>)}
+            </div>}
             {method === "photo" && <button type="button" className="text-link" aria-expanded={measurementsOpen} onClick={() => setMeasurementsOpen(!measurementsOpen)}>{measurementsOpen ? "收合實際量測" : "補充肩寬、胸圍與臂長等實際量測（選填）"}</button>}
             <label className="model-description">穿搭風格（選填）<textarea value={description} onChange={(event) => setDescription(event.target.value)} maxLength={400} rows={3} placeholder="例如：簡單白上衣、深色長褲、自然站姿。" /></label>
             <p className="model-note">拍照、換照片及修改資料都不會出圖。下一步先確認內容，再生成一張模特。</p>
@@ -161,17 +191,18 @@ export default function ModelPage() {
           <div><small>身高</small><strong>{result.height}<em>cm</em></strong></div>
           <div><small>體重</small><strong>{result.weight}<em>kg</em></strong></div>
         </div>
+        {savedFit && <p className="model-saved-fit">穿著偏好：{savedFit}</p>}
         <Link className="btn btn-dark" to="/products">使用這個模特，開始選衣 <ArrowUpRight size={18} /></Link>
         <Link className="btn btn-outline" to="/try-on">進入試穿間 <ArrowUpRight size={18} /></Link>
         {result.source_path && <button className="btn btn-outline" onClick={() => setCompare(!compare)}>{compare ? "查看生成模特" : "對照原始照片"}</button>}
-        <button className="text-link" onClick={() => { setEditing(true); setLocalError(""); generation.setError(""); }}>修改照片或資料</button>
+        <button className="text-link" onClick={() => { setFit(fits.includes(savedFit as Fit) ? savedFit : ""); setFitError(false); setEditing(true); setLocalError(""); generation.setError(""); }}>修改照片或資料</button>
         <p className="model-note">{mode === "ai" ? "AI 圖片供穿搭參考，實際尺寸仍請對照商品尺碼表。" : "此為照片整理或身形示意預覽，尚未啟用 AI 模特生成。"}</p>
       </div>
     </section>}
     {confirming && <Modal title="確認這次模特設定" onClose={() => setConfirming(false)}>
       {method === "photo" && photo && <img className="model-confirm-photo" src={photo.url} alt="本次生成使用的照片" />}
       <p>{method === "photo" ? "使用這張照片建立專屬模特，保留你的臉部與身形特徵。" : "依身形資料建立一般成年模特，不會還原本人長相。"}</p>
-      <p className="model-confirm-summary">{body.height} cm · {body.weight} kg{description ? ` · ${description}` : ""}</p>
+      <p className="model-confirm-summary">{body.height} cm · {body.weight} kg · {fit}{description ? ` · ${description}` : ""}</p>
       <p className="model-note">只生成一張。相同照片與設定已有結果時會直接沿用；修改資料不會自動出圖。</p>
       {config?.modelMode === "ai" ? <label className="checkbox-label"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>同意將本次照片或身形資料傳送至 AI 服務，並確認生成一張圖片。</span></label> : <p className="model-note">目前是預覽模式。</p>}
       <button type="button" className="btn btn-dark full" disabled={busy || (config?.modelMode === "ai" && !consent)} onClick={() => void generate()}><Sparkles size={18} />確認並生成一張模特</button>
